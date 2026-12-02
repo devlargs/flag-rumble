@@ -9,7 +9,7 @@
     "bundle-core": {
       "executor": "nx:run-commands",
       "cache": true,
-      "inputs": ["{workspaceRoot}/libs/game-core/src/**/*", "{workspaceRoot}/libs/flag-data/src/**/*", "{workspaceRoot}/tools/scripts/bundle-game-core.mjs"],
+      "inputs": ["{workspaceRoot}/libs/game-core/src/**/*", "{workspaceRoot}/libs/flag-data/src/**/*", "{workspaceRoot}/tools/scripts/bundle-game-core.mjs", "{workspaceRoot}/tools/scripts/game-core-entry.ts"],
       "outputs": ["{projectRoot}/functions/_shared/game-core.js"],
       "options": { "command": "node tools/scripts/bundle-game-core.mjs" }
     },

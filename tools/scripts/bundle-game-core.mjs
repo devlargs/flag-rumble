@@ -3,7 +3,7 @@
 import { build } from 'esbuild';
 
 await build({
-  entryPoints: ['libs/game-core/src/index.ts'],
+  entryPoints: ['tools/scripts/game-core-entry.ts'],
   outfile: 'supabase/functions/_shared/game-core.js',
   bundle: true,
   format: 'esm',

@@ -66,6 +66,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Supabase migrations for battles and accounts: rooms, seats, answers, join attempts, profiles,
   stats and history with RLS on every table, a heartbeat RPC, members-only Realtime topics,
   account data that cascades on delete, and `pg_cron` sweep/cleanup jobs; pgTAP tests.
+- `battle` Edge Function: rooms (create, join by code with rate limit, rejoin, leave), settings,
+  start, server-scored answers, deadline ticks, rematch, clock sync, the cron sweep, and account
+  routes (13+ sign-up that converts the guest session, password reset, profile, stats, history,
+  in-app account deletion). History and totals are saved only for confirmed accounts.
 - Mobile app linked to its EAS project (`extra.eas.projectId`, owner `devlargs`).
 
 ### Changed
