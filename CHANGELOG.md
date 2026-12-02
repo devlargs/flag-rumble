@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 1v1 battle plan refresh: constitution v2.0.0 check now passes; design for in-app account
   deletion, 13+ sign-up gate, play-before-email-confirmation, guest-leaves rule and cancelled
   battles (research R18–R22, guarantee B18, new account API routes).
+- 1v1 battle task list (`specs/002-1v1-flag-battle/tasks.md`): 93 tasks across setup, foundations,
+  five user stories (guest battles first, then results, settings and accounts) and polish.
 - Nx workspace (pnpm, Node 24, strict TypeScript) with `game-core`, `flag-data` and `kid-copy`
   libraries, a Next.js web app, Playwright e2e project and an Expo mobile app.
 - Lint guards for shared libraries (no UI/platform imports, no `any`, no `Date.now`/`Math.random`
