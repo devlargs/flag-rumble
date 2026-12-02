@@ -1,18 +1,16 @@
-'use client';
-
 import { getCountry } from '@flag-rumble/flag-data';
 import { currentQuestion, remainingMs, type Question } from '@flag-rumble/game-core';
 import { feedbackLine, format, messages, streakLine } from '@flag-rumble/kid-copy';
-import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { Flag } from '../../components/Flag';
-import { AnswerButton, type AnswerState } from '../../features/solo/components/AnswerButton';
-import { Celebration } from '../../features/solo/components/Celebration';
-import { FeedbackPanel } from '../../features/solo/components/FeedbackPanel';
-import { StreakBadge } from '../../features/solo/components/StreakBadge';
-import { TimerRing } from '../../features/solo/components/TimerRing';
-import { useSolo } from '../../features/solo/RoundProvider';
-import styles from '../../features/solo/solo.module.css';
+import { Flag } from '../../../components/Flag';
+import { AnswerButton, type AnswerState } from '../components/AnswerButton';
+import { Celebration } from '../components/Celebration';
+import { FeedbackPanel } from '../components/FeedbackPanel';
+import { StreakBadge } from '../components/StreakBadge';
+import { TimerRing } from '../components/TimerRing';
+import { useSolo } from '../RoundProvider';
+import { playSound } from '../sound';
+import styles from '../solo.module.css';
 
 function answerState(question: Question, code: string): AnswerState {
   const result = question.result;
@@ -22,17 +20,24 @@ function answerState(question: Question, code: string): AnswerState {
   return 'other';
 }
 
-export default function PlayScreen() {
-  const router = useRouter();
-  const { round, now, dispatch } = useSolo();
+export function PlayScreen() {
+  const { round, now, dispatch, profile } = useSolo();
+  const muted = profile?.muted ?? false;
 
+  // Start the clock only once the first question is on screen (FR-019).
   useEffect(() => {
-    if (!round || round.phase === 'abandoned') router.replace('/');
-    else if (round.phase === 'created') dispatch({ type: 'START', now: Date.now() });
-    else if (round.phase === 'finished') router.replace('/play/summary');
-  }, [round, router, dispatch]);
+    if (round?.phase === 'created') dispatch({ type: 'START', now: Date.now() });
+  }, [round?.phase, dispatch]);
 
   const question = round ? currentQuestion(round) : null;
+  const resultKey = question?.result ? `${question.index}:${question.result.feedback}:${question.result.milestone ?? ''}` : null;
+
+  // One sound per answer: chime when right, a soft neutral tone otherwise (never a buzzer).
+  useEffect(() => {
+    if (!resultKey || muted) return;
+    const [, feedback, milestone] = resultKey.split(':');
+    playSound(milestone ? 'cheer' : feedback === 'correct' ? 'correct' : 'reveal');
+  }, [resultKey, muted]);
   if (!round || !question) return <main className={styles.screen} aria-busy="true" />;
 
   const total = round.questions.length;
@@ -86,10 +91,7 @@ export default function PlayScreen() {
         <button
           type="button"
           className={styles.secondary}
-          onClick={() => {
-            dispatch({ type: 'ABANDON' });
-            router.replace('/');
-          }}
+          onClick={() => dispatch({ type: 'ABANDON' })}
         >
           {messages.ui.quit}
         </button>

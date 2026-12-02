@@ -4,7 +4,7 @@ import { feedbackLine, format, messages, streakLine } from '@flag-rumble/kid-cop
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
 import { useEffect, useRef } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { AccessibilityInfo, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { Flag } from '../src/components/Flag';
 import { AnswerButton, type AnswerState } from '../src/features/solo/components/AnswerButton';
 import { Celebration } from '../src/features/solo/components/Celebration';
@@ -12,6 +12,8 @@ import { StreakBadge } from '../src/features/solo/components/StreakBadge';
 import { FeedbackPanel } from '../src/features/solo/components/FeedbackPanel';
 import { TimerRing } from '../src/features/solo/components/TimerRing';
 import { useSolo } from '../src/features/solo/RoundProvider';
+import { playSound } from '../src/features/solo/sound';
+import { useScreenReader } from '../src/platform/a11y';
 import { Screen, SecondaryButton, ui } from '../src/features/solo/ui';
 import { sizes } from '../src/theme/tokens';
 
@@ -26,7 +28,9 @@ function answerState(question: Question, code: string): AnswerState {
 export default function PlayScreen() {
   const router = useRouter();
   const { width } = useWindowDimensions();
-  const { round, now, dispatch } = useSolo();
+  const { round, now, dispatch, profile } = useSolo();
+  const muted = profile?.muted ?? false;
+  const screenReader = useScreenReader();
   const lastBuzz = useRef<number | null>(null);
 
   useEffect(() => {
@@ -45,6 +49,43 @@ export default function PlayScreen() {
       void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
     }
   }, [justCorrect]);
+
+  const feedbackText = question?.result
+    ? [
+        feedbackLine(question.result.feedback, getCountry(question.answer).name, (round?.seed ?? 0) + question.index),
+        question.result.milestone ? streakLine(question.result.milestone) : '',
+      ].join(' ')
+    : null;
+  const resultKey = question?.result ? `${question.index}:${question.result.feedback}:${question.result.milestone ?? ''}` : null;
+
+  // One sound per answer: chime when right, a soft neutral tone otherwise (never a buzzer).
+  useEffect(() => {
+    if (!resultKey || muted) return;
+    const [, feedback, milestone] = resultKey.split(':');
+    playSound(milestone ? 'cheer' : feedback === 'correct' ? 'correct' : 'reveal');
+  }, [resultKey, muted]);
+
+  // With VoiceOver/TalkBack on, hold the 3 s auto-advance until the feedback has been spoken
+  // (FR-019). iOS reports when an announcement ends; Android falls back to an estimate.
+  useEffect(() => {
+    if (!screenReader || !resultKey || !feedbackText) return;
+    dispatch({ type: 'PAUSE', now: Date.now() });
+    let resumed = false;
+    const resume = () => {
+      if (resumed) return;
+      resumed = true;
+      dispatch({ type: 'RESUME', now: Date.now() });
+    };
+    const sub = AccessibilityInfo.addEventListener('announcementFinished', resume);
+    const words = feedbackText.split(/\s+/).length;
+    const fallback = setTimeout(resume, 1000 + words * 450);
+    return () => {
+      sub.remove();
+      clearTimeout(fallback);
+    };
+    // feedbackText is derived from resultKey; re-running on it would double-pause.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [screenReader, resultKey, dispatch]);
 
   if (!round || !question) return <Screen>{null}</Screen>;
 

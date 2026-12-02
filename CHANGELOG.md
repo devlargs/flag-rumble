@@ -31,8 +31,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   "No timer" settings, remembered on the device.
 - End-of-round summary: score, "X out of 10", the flags to learn with their names, a perfect-round
   celebration, and Play again / Change game.
+- Sound effects (cheerful chimes and a soft neutral tone, never a buzzer) with a Sound switch;
+  generated in-repo, no third-party audio.
+- Mobile: with VoiceOver/TalkBack on, the 3-second auto-advance waits until the feedback has been
+  spoken.
+- Checks: offline full-round, axe accessibility, keyboard-only, 200% zoom, tab-pause and
+  no-external-requests Playwright tests; mobile accessibility tests; a Maestro flow; a
+  forbidden-dependency check (ads, trackers, chat SDKs); 90% coverage gate for `game-core`.
+- README with setup, run and test commands.
 
 ### Changed
 
+- Web quiz is now a single page whose screen follows the round state (was `/`, `/play`,
+  `/play/summary`), so a round keeps working offline.
 - SC-008 now promises a higher score for answers at least 0.2 s sooner (was 0.1 s), matching the
   1-point-per-0.2-s bonus.
+
+### Fixed
+
+- "Play again" on the summary screen sent players back to Start instead of a new round.

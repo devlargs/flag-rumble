@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import countries from '../../../libs/flag-data/src/data/countries.json' with { type: 'json' };
+import { COUNTRIES as countries } from '@flag-rumble/flag-data';
 import { answerButtons, currentAnswer, next, pickCorrect } from './support';
 
 const european = new Set(countries.filter((c) => c.region === 'Europe').map((c) => c.code));
@@ -9,7 +9,7 @@ test.describe('User Story 3 — region, difficulty and Relaxed', () => {
     await page.goto('/');
     await expect(page.locator('button[data-region="World"]')).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('button[data-difficulty="easy"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('switch')).not.toBeChecked();
+    await expect(page.getByRole('switch', { name: /No timer/ })).not.toBeChecked();
   });
 
   test('Europe + Hard only shows European flags and choices (FR-007)', async ({ page }) => {
@@ -34,7 +34,7 @@ test.describe('User Story 3 — region, difficulty and Relaxed', () => {
     await page.goto('/');
     await page.getByLabel('Your name').fill('Mia');
     await page.locator('button[data-region="Asia"]').click();
-    await page.getByRole('switch').check();
+    await page.getByRole('switch', { name: /No timer/ }).check();
     await page.getByRole('button', { name: 'Play!' }).click();
 
     await expect(page.getByText('Question 1 of 10')).toBeVisible();
@@ -46,6 +46,6 @@ test.describe('User Story 3 — region, difficulty and Relaxed', () => {
 
     await page.reload();
     await expect(page.locator('button[data-region="Asia"]')).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.getByRole('switch')).toBeChecked();
+    await expect(page.getByRole('switch', { name: /No timer/ })).toBeChecked();
   });
 });

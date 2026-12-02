@@ -66,6 +66,18 @@ export function DifficultyToggle({ value, onChange }: { value: Difficulty; onCha
   );
 }
 
+/** Sound effects on/off (stored with the local profile). */
+export function SoundSwitch({ muted, onChange }: { muted: boolean; onChange: (muted: boolean) => void }) {
+  return (
+    <label className={styles.toggleRow}>
+      <input type="checkbox" role="switch" checked={!muted} onChange={(e) => onChange(!e.target.checked)} />
+      <span>
+        <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span> {messages.ui.sound}
+      </span>
+    </label>
+  );
+}
+
 /** "No timer" (FR-009a), off by default. */
 export function RelaxedSwitch({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
   return (

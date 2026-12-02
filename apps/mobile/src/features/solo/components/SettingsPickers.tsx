@@ -75,6 +75,23 @@ export function DifficultyToggle({ value, onChange }: { value: Difficulty; onCha
   );
 }
 
+export function SoundSwitch({ muted, onChange }: { muted: boolean; onChange: (muted: boolean) => void }) {
+  return (
+    <View style={styles.switchRow}>
+      <Text style={ui.label}>
+        {muted ? '🔇' : '🔊'} {messages.ui.sound}
+      </Text>
+      <Switch
+        testID="sound"
+        value={!muted}
+        onValueChange={(on) => onChange(!on)}
+        accessibilityLabel={messages.ui.sound}
+        trackColor={{ true: colors.primary, false: colors.border }}
+      />
+    </View>
+  );
+}
+
 export function RelaxedSwitch({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
   return (
     <View style={styles.switchRow}>

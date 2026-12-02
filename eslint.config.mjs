@@ -85,6 +85,7 @@ const eslintConfig = [
           allow: ['^.*/eslint(\\.base)?\\.config\\.[cm]?[jt]s$'],
           depConstraints: [
             { sourceTag: 'type:app', onlyDependOnLibsWithTags: ['scope:shared'] },
+            { sourceTag: 'type:e2e', onlyDependOnLibsWithTags: ['scope:shared'] },
             { sourceTag: 'type:core', onlyDependOnLibsWithTags: ['type:data'] },
             { sourceTag: 'type:data', onlyDependOnLibsWithTags: [] },
             { sourceTag: 'type:copy', onlyDependOnLibsWithTags: [] },

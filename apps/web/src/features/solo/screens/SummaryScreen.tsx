@@ -1,25 +1,14 @@
-'use client';
-
 import { getCountry } from '@flag-rumble/flag-data';
 import { summary } from '@flag-rumble/game-core';
 import { format, messages } from '@flag-rumble/kid-copy';
-import { useRouter } from 'next/navigation';
-import { useEffect } from 'react';
 import { Flag } from '../../../components/Flag';
-import { Celebration } from '../../../features/solo/components/Celebration';
-import { useSolo } from '../../../features/solo/RoundProvider';
-import styles from '../../../features/solo/solo.module.css';
+import { Celebration } from '../components/Celebration';
+import { useSolo } from '../RoundProvider';
+import styles from '../solo.module.css';
 
-export default function SummaryScreen() {
-  const router = useRouter();
-  const { round, newRound } = useSolo();
+export function SummaryScreen() {
+  const { round, newRound, clear } = useSolo();
   const result = round ? summary(round) : null;
-
-  // No finished round: a new one just started (Play again) → /play; nothing to show → start.
-  useEffect(() => {
-    if (!round || round.phase === 'abandoned') router.replace('/');
-    else if (round.phase !== 'finished') router.replace('/play');
-  }, [round, router]);
 
   if (!round || !result) return <main className={styles.screen} aria-busy="true" />;
 
@@ -69,14 +58,11 @@ export default function SummaryScreen() {
           type="button"
           className={styles.primary}
           autoFocus
-          onClick={() => {
-            newRound(round.nickname, round.settings);
-            router.replace('/play');
-          }}
+          onClick={() => newRound(round.nickname, round.settings)}
         >
           {messages.ui.playAgain}
         </button>
-        <button type="button" className={styles.secondary} onClick={() => router.replace('/')}>
+        <button type="button" className={styles.secondary} onClick={clear}>
           {messages.ui.changeSettings}
         </button>
       </div>

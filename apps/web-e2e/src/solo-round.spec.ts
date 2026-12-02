@@ -39,7 +39,7 @@ test.describe('User Story 1 — play a 10-question round', () => {
       else await page.clock.runFor(3_100); // auto-advance after 3 s (FR-019)
     }
 
-    await expect(page).toHaveURL(/\/play\/summary/);
+    await expect(page.getByRole('heading', { name: /Round done/ })).toBeVisible();
     await expect(page.getByTestId('final-score')).toContainText('points');
   });
 

@@ -10,7 +10,7 @@ async function playPattern(page: Page, misses: number[]): Promise<string[]> {
     else await pickCorrect(page);
     await next(page);
   }
-  await expect(page).toHaveURL(/\/play\/summary/);
+  await expect(page.getByRole('heading', { name: /Round done/ })).toBeVisible();
   return missed;
 }
 
