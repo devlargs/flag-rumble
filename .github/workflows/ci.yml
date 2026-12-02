@@ -70,6 +70,11 @@ jobs:
 
   e2e-web:
     runs-on: ubuntu-latest
+    # Browsers and their system libraries come preinstalled in this image, so
+    # we skip `playwright install --with-deps` (its apt step took ~6 min on the
+    # runner mirror). Keep the tag in sync with @playwright/test in package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -78,5 +83,4 @@ jobs:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm exec nx e2e web-e2e
