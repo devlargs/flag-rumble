@@ -165,16 +165,16 @@ celebration appears at 3/5/10; nothing negative after a miss.
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T065 [P] [US2] Tests for `pointsFor`: timed correct ∈ [100,200], wrong = 0, non-decreasing in remainingMs and strictly greater for ≥100 ms difference (G8, SC-008), fast-check property, in `libs/game-core/src/__tests__/scoring.spec.ts`
-- [ ] T066 [P] [US2] Tests for streaks: `streakAfter`, `bestStreak`, `milestone` set exactly at 3/5/10, miss resets to 0 with no streak-lost message (G10, FR-014), score never decreases across random event sequences (G9) in `libs/game-core/src/__tests__/streak.spec.ts`
+- [X] T065 [P] [US2] Tests for `pointsFor`: timed correct ∈ [100,200], wrong = 0, non-decreasing in remainingMs and strictly greater for ≥100 ms difference (G8, SC-008), fast-check property, in `libs/game-core/src/__tests__/scoring.spec.ts`
+- [X] T066 [P] [US2] Tests for streaks: `streakAfter`, `bestStreak`, `milestone` set exactly at 3/5/10, miss resets to 0 with no streak-lost message (G10, FR-014), score never decreases across random event sequences (G9) in `libs/game-core/src/__tests__/streak.spec.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T067 [US2] Add speed bonus `BASE_POINTS + round(MAX_SPEED_BONUS × remainingMs / QUESTION_TIME_MS)` to `pointsFor` in `libs/game-core/src/scoring.ts`; make T065 pass
-- [ ] T068 [US2] Track `streak`, `bestStreak`, `milestone` and `streak.*` message ids in `libs/game-core/src/round/reducer.ts`; make T066 pass
-- [ ] T069 [P] [US2] Web: show "+N" points in FeedbackPanel, `StreakBadge` (shown when streak ≥2) and `Celebration` overlay for milestones (CSS confetti; static badge under `prefers-reduced-motion`) in `apps/web/src/features/solo/components/StreakBadge.tsx` and `apps/web/src/features/solo/components/Celebration.tsx`, wired in `apps/web/src/app/play/page.tsx`
-- [ ] T070 [P] [US2] Mobile: "+N" points, `StreakBadge`, `Celebration` with Reanimated (static when reduce motion), light haptic on correct via `expo-haptics`, in `apps/mobile/src/features/solo/components/StreakBadge.tsx` and `apps/mobile/src/features/solo/components/Celebration.tsx`, wired in `apps/mobile/app/play.tsx`
-- [ ] T071 [US2] Playwright e2e: fast vs slow all-correct rounds with `page.clock`; milestone celebration visible at 3 in a row; no celebration/negative text after miss, in `apps/web-e2e/src/scoring-streaks.spec.ts`
+- [X] T067 [US2] Add speed bonus `BASE_POINTS + round(MAX_SPEED_BONUS × remainingMs / QUESTION_TIME_MS)` to `pointsFor` in `libs/game-core/src/scoring.ts`; make T065 pass
+- [X] T068 [US2] Track `streak`, `bestStreak`, `milestone` and `streak.*` message ids in `libs/game-core/src/round/reducer.ts`; make T066 pass
+- [X] T069 [P] [US2] Web: show "+N" points in FeedbackPanel, `StreakBadge` (shown when streak ≥2) and `Celebration` overlay for milestones (CSS confetti; static badge under `prefers-reduced-motion`) in `apps/web/src/features/solo/components/StreakBadge.tsx` and `apps/web/src/features/solo/components/Celebration.tsx`, wired in `apps/web/src/app/play/page.tsx`
+- [X] T070 [P] [US2] Mobile: "+N" points, `StreakBadge`, `Celebration` with Reanimated (static when reduce motion), light haptic on correct via `expo-haptics`, in `apps/mobile/src/features/solo/components/StreakBadge.tsx` and `apps/mobile/src/features/solo/components/Celebration.tsx`, wired in `apps/mobile/app/play.tsx`
+- [X] T071 [US2] Playwright e2e: fast vs slow all-correct rounds with `page.clock`; milestone celebration visible at 3 in a row; no celebration/negative text after miss, in `apps/web-e2e/src/scoring-streaks.spec.ts`
 
 **Checkpoint**: US1 + US2 work together; scoring and celebrations verified.
 

@@ -276,7 +276,7 @@ with their names.
   review of all feedback copy and sounds.
 - **SC-007**: Solo mode works identically with no network connection (verified on web and mobile
   in offline mode).
-- **SC-008**: In timed rounds, a correct answer given at least 0.1 seconds sooner than another
+- **SC-008**: In timed rounds, a correct answer given at least 0.2 seconds sooner than another
   correct answer to the same question always scores more points; in Relaxed rounds every correct
   answer scores the same.
 

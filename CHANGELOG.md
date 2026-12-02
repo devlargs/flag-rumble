@@ -25,3 +25,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Web: offline-ready solo quiz (Start, Play, end screens) with a precaching service worker.
 - Mobile: Expo Router solo quiz (Start, Play, end screens) with bundled SVG flags, background
   pause and screen-reader announcements.
+- Speed scoring (100 base + up to 100 bonus, 1 point per 0.2 s) and streak celebrations at 3, 5
+  and 10 in a row on web and mobile; streaks reset quietly after a miss.
+
+### Changed
+
+- SC-008 now promises a higher score for answers at least 0.2 s sooner (was 0.1 s), matching the
+  1-point-per-0.2-s bonus.

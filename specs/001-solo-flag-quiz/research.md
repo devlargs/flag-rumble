@@ -67,9 +67,9 @@ tooling that every later feature inherits. Each item: Decision / Rationale / Alt
 
 - **Decision**: Timed correct: `100 + round(100 × remainingMs / 20000)` → 100…200. Relaxed
   correct: 100. Wrong/timeout: 0. Score is monotonic non-decreasing.
-- **Rationale**: Matches spec default; strictly increasing in remaining time at ms resolution,
-  so "faster scores more" (SC-008) holds except within the same rounding bucket (tests assert
-  `>=` per ms and `>` across ≥100 ms differences; see contract).
+- **Rationale**: Matches spec default. The bonus is 1 point per 200 ms, so scores never decrease
+  as time left grows and an answer ≥ 0.2 s sooner always scores more (SC-008; tests assert `>=`
+  per ms and `>` across ≥ 200 ms differences; see contract G8).
 - **Alternatives**: Stepped tiers (less satisfying, coarser).
 
 ## R7. Flag assets

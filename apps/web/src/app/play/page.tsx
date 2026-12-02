@@ -2,12 +2,14 @@
 
 import { getCountry } from '@flag-rumble/flag-data';
 import { currentQuestion, remainingMs, type Question } from '@flag-rumble/game-core';
-import { feedbackLine, format, messages } from '@flag-rumble/kid-copy';
+import { feedbackLine, format, messages, streakLine } from '@flag-rumble/kid-copy';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
 import { Flag } from '../../components/Flag';
 import { AnswerButton, type AnswerState } from '../../features/solo/components/AnswerButton';
+import { Celebration } from '../../features/solo/components/Celebration';
 import { FeedbackPanel } from '../../features/solo/components/FeedbackPanel';
+import { StreakBadge } from '../../features/solo/components/StreakBadge';
 import { TimerRing } from '../../features/solo/components/TimerRing';
 import { useSolo } from '../../features/solo/RoundProvider';
 import styles from '../../features/solo/solo.module.css';
@@ -38,13 +40,16 @@ export default function PlayScreen() {
   const result = question.result;
   const remaining = remainingMs(round, now);
   const answerName = getCountry(question.answer).name;
+  const cheer = result?.milestone ? streakLine(result.milestone) : null;
 
   return (
     <main className={styles.screen}>
       <header className={styles.header}>
         <span>{format(messages.ui.questionOf, { n, total })}</span>
+        <StreakBadge streak={round.streak} />
         <span aria-live="off">{format(messages.ui.scoreLabel, { score: round.score })}</span>
       </header>
+      {cheer ? <Celebration key={question.index} text={cheer} /> : null}
 
       <section className={styles.stage}>
         <div className={styles.flagRow}>
@@ -71,6 +76,7 @@ export default function PlayScreen() {
             kind={result.feedback}
             line={feedbackLine(result.feedback, answerName, round.seed + question.index)}
             points={result.points}
+            cheer={cheer}
             onNext={() => dispatch({ type: 'ADVANCE', now: Date.now() })}
           />
         ) : null}

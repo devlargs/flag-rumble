@@ -67,7 +67,7 @@ export const DEFAULT_SETTINGS: RoundSettings;                 // World / easy / 
 | G5 | Easy regional pool size ≥ 10 for every region; World Easy = union. | FR-025a |
 | G6 | Only the first `ANSWER` per question changes state; later events are no-ops. | FR-011 |
 | G7 | Timed: `ANSWER` with remaining > 0 is accepted; remaining ≤ 0 → timeout (0 pts). | FR-010 |
-| G8 | `pointsFor` ∈ [100, 200] when correct+timed; 100 when relaxed; 0 when wrong. Non-decreasing in remainingMs; strictly greater for ≥ 100 ms difference. | FR-012, SC-008 |
+| G8 | `pointsFor` ∈ [100, 200] when correct+timed; 100 when relaxed; 0 when wrong. Non-decreasing in remainingMs; strictly greater for ≥ 200 ms difference (1 bonus point per 200 ms). | FR-012, SC-008 |
 | G9 | `score` never decreases across any event sequence. | FR-012 |
 | G10 | Milestone emitted exactly when streak hits 3, 5, 10; miss resets streak to 0 with no "streak lost" message id. | FR-013, FR-014 |
 | G11 | Paused time is excluded from both question timer and feedback delay. | Edge case, FR-019 |

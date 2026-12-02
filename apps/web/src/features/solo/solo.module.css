@@ -257,6 +257,11 @@
   color: var(--color-correct);
 }
 
+.cheer {
+  display: block;
+  color: var(--color-celebrate);
+}
+
 .badge {
   display: inline-flex;
   align-items: center;
