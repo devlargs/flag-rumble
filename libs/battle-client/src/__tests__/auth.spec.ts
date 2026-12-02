@@ -1,4 +1,6 @@
-import { toCurrentUser } from '../auth';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { createAuth, passwordUpdateCode, readAuthRedirect, toCurrentUser } from '../auth';
+import type { BattleApi } from '../api';
 import { resolveConfig, shareUrl } from '../config';
 import { createApi } from '../api';
 
@@ -54,5 +56,64 @@ describe('api', () => {
     expect(await down.sync()).toEqual({ ok: false, code: 'OFFLINE', status: 0 });
     const empty = createApi({ ...base, fetch: (async () => new Response(null, { status: 204 })) as unknown as typeof fetch });
     expect(await empty.deleteMe('pw')).toEqual({ ok: true, data: null });
+  });
+});
+
+describe('password reset (R20)', () => {
+  it('reads tokens and errors from a reset-email redirect', () => {
+    expect(readAuthRedirect('https://site/account/reset#access_token=a&refresh_token=r&type=recovery&expires_in=3600')).toEqual({
+      kind: 'session',
+      accessToken: 'a',
+      refreshToken: 'r',
+      type: 'recovery',
+    });
+    expect(readAuthRedirect('https://site/account/reset#error=access_denied&error_code=otp_expired')).toEqual({ kind: 'error', code: 'otp_expired' });
+    expect(readAuthRedirect('https://site/account/reset?error=access_denied')).toEqual({ kind: 'error', code: 'access_denied' });
+    expect(readAuthRedirect('https://site/account/reset')).toEqual({ kind: 'none' });
+    expect(readAuthRedirect('flagrumble://account/reset?x=1#access_token=a')).toEqual({ kind: 'none' });
+  });
+
+  it('maps password update errors to friendly codes', () => {
+    expect(passwordUpdateCode({ code: 'same_password', status: 422 })).toBe('SAME_PASSWORD');
+    expect(passwordUpdateCode({ code: 'weak_password', status: 422 })).toBe('WEAK_PASSWORD');
+    expect(passwordUpdateCode({ name: 'AuthSessionMissingError', status: 400 })).toBe('RESET_EXPIRED');
+    expect(passwordUpdateCode({ status: 401 })).toBe('RESET_EXPIRED');
+    expect(passwordUpdateCode({ status: 0, name: 'AuthRetryableFetchError' })).toBe('OFFLINE');
+  });
+
+  function fakeSupabase(user: { id: string; is_anonymous: boolean } | null, updateError: unknown = null, setSessionError: unknown = null) {
+    const calls: { setSession: unknown[]; updateUser: unknown[] } = { setSession: [], updateUser: [] };
+    const supabase = {
+      auth: {
+        getUser: async () => ({ data: { user } }),
+        setSession: async (s: unknown) => (calls.setSession.push(s), { error: setSessionError }),
+        updateUser: async (u: unknown) => (calls.updateUser.push(u), { error: updateError }),
+      },
+    } as unknown as SupabaseClient;
+    return { auth: createAuth(supabase, {} as BattleApi, { confirmed: 'https://site/account/confirmed' }), calls };
+  }
+
+  it('starts a recovery session from a mobile link', async () => {
+    const { auth, calls } = fakeSupabase(null);
+    expect(await auth.recoverFromUrl('https://site/account/reset#access_token=a&refresh_token=r&type=recovery')).toEqual({ ok: true });
+    expect(calls.setSession).toEqual([{ access_token: 'a', refresh_token: 'r' }]);
+    expect(await auth.recoverFromUrl('https://site/account/reset#error_code=otp_expired')).toEqual({ ok: false, code: 'RESET_EXPIRED' });
+    expect(await auth.recoverFromUrl('https://site/account/reset')).toEqual({ ok: false, code: 'NO_LINK' });
+    const bad = fakeSupabase(null, null, { message: 'expired' });
+    expect(await bad.auth.recoverFromUrl('https://site/account/reset#access_token=a&refresh_token=r')).toEqual({ ok: false, code: 'RESET_EXPIRED' });
+  });
+
+  it('updates the password only for a signed-in account', async () => {
+    const account = fakeSupabase({ id: 'u', is_anonymous: false });
+    expect(await account.auth.updatePassword('short')).toEqual({ ok: false, code: 'WEAK_PASSWORD' });
+    expect(await account.auth.updatePassword('a-new-password')).toEqual({ ok: true });
+    expect(account.calls.updateUser).toEqual([{ password: 'a-new-password' }]);
+
+    const guest = fakeSupabase({ id: 'g', is_anonymous: true });
+    expect(await guest.auth.updatePassword('a-new-password')).toEqual({ ok: false, code: 'RESET_EXPIRED' });
+    expect(guest.calls.updateUser).toEqual([]);
+
+    const same = fakeSupabase({ id: 'u', is_anonymous: false }, { code: 'same_password', status: 422 });
+    expect(await same.auth.updatePassword('a-new-password')).toEqual({ ok: false, code: 'SAME_PASSWORD' });
   });
 });

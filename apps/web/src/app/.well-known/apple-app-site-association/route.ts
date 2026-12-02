@@ -7,7 +7,7 @@ export function GET() {
   return Response.json(
     {
       applinks: {
-        details: [{ appIDs, components: [{ '/': '/join/*' }, { '/': '/account/confirmed' }] }],
+        details: [{ appIDs, components: [{ '/': '/join/*' }, { '/': '/account/confirmed' }, { '/': '/account/reset' }] }],
       },
     },
     { headers: { 'cache-control': 'public, max-age=3600' } },

@@ -29,11 +29,11 @@ async function signup(deps: Deps, caller: Caller, body: unknown): Promise<Reply>
   return ok({ needsConfirmation: true }, 201);
 }
 
-/** POST /account/password-reset (R20): always 200, mails only confirmed accounts. */
+/** POST /account/password-reset (R20): always 200, mails only confirmed accounts. The link opens /account/reset. */
 async function passwordReset(deps: Deps, body: unknown): Promise<Reply> {
   const email = (str(body, 'email') ?? '').trim();
   if (EMAIL.test(email) && (await deps.accounts.isConfirmedAccountEmail(email))) {
-    await deps.accounts.sendPasswordReset(email, `${deps.webOrigin}/account`);
+    await deps.accounts.sendPasswordReset(email, `${deps.webOrigin}/account/reset`);
   }
   return ok({ ok: true });
 }

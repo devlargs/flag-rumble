@@ -68,4 +68,55 @@ test.describe('Optional accounts (Story 5)', () => {
     await dialog.getByRole('button', { name: 'Delete forever' }).click();
     await expect(ana.getByText('Your account is gone. You can still play as a guest.')).toBeVisible({ timeout: 15_000 });
   });
+
+  test('forgot password: reset email, set a new password, log in with it (#1)', async ({ browser }) => {
+    const email = `reset-${Date.now()}@example.com`;
+    const NEW_PASSWORD = 'new-flags-are-fun-7';
+    const ana = await newPlayer(browser);
+
+    // A confirmed account.
+    await ana.goto('/account');
+    await ana.getByRole('tab', { name: 'Make an account' }).click();
+    await ana.getByLabel('Email').fill(email);
+    await ana.getByLabel('Password', { exact: true }).fill(PASSWORD);
+    await ana.getByLabel('Your name').fill('Ana');
+    await ana.getByLabel("I'm 13 or older").check();
+    await ana.getByRole('button', { name: 'Create account' }).click();
+    await expect(ana.getByText('Check your email to save your battles')).toBeVisible({ timeout: 15_000 });
+    await ana.goto(await emailLink(email, 'verify'));
+    await expect(ana.getByText('Your email is confirmed!')).toBeVisible({ timeout: 15_000 });
+
+    // Log out and ask for a reset link.
+    await ana.goto('/account');
+    await ana.getByRole('button', { name: 'Log out' }).click();
+    await ana.getByLabel('Email').fill(email);
+    await ana.getByRole('button', { name: 'Forgot password?' }).click();
+    await expect(ana.getByText('If that email has an account, we sent a link.')).toBeVisible();
+
+    // The email opens the reset screen; pick a new password.
+    await ana.goto(await emailLink(email, 'type=recovery'));
+    await expect(ana.getByRole('heading', { name: 'Pick a new password' })).toBeVisible({ timeout: 15_000 });
+    await ana.getByLabel('New password').fill(NEW_PASSWORD);
+    await expectAccessible(ana);
+    await ana.getByRole('button', { name: 'Save new password' }).click();
+    await expect(ana.getByText('All set! Your new password works now.')).toBeVisible({ timeout: 15_000 });
+
+    // The old password no longer works; the new one does.
+    await ana.goto('/account');
+    await ana.getByRole('button', { name: 'Log out' }).click();
+    await ana.getByLabel('Email').fill(email);
+    await ana.getByLabel('Password', { exact: true }).fill(PASSWORD);
+    await ana.getByRole('button', { name: 'Log in' }).last().click();
+    await expect(ana.getByText("That email and password didn't match.")).toBeVisible({ timeout: 15_000 });
+    await ana.getByLabel('Password', { exact: true }).fill(NEW_PASSWORD);
+    await ana.getByRole('button', { name: 'Log in' }).last().click();
+    await expect(ana.getByText(email)).toBeVisible({ timeout: 15_000 });
+  });
+
+  test('an old or broken reset link asks for a new one', async ({ browser }) => {
+    const page = await newPlayer(browser);
+    await page.goto('/account/reset#error=access_denied&error_code=otp_expired');
+    await expect(page.getByText('That link is too old. Ask for a new one.')).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByRole('link', { name: 'Get a new link' })).toHaveAttribute('href', '/account');
+  });
 });

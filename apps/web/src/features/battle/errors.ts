@@ -20,6 +20,10 @@ export function errorText(code: string | null): string | null {
       return messages.account.delete.wrongPassword;
     case 'WEAK_PASSWORD':
       return messages.account.signup.weakPassword;
+    case 'SAME_PASSWORD':
+      return messages.account.reset.samePassword;
+    case 'RESET_EXPIRED':
+      return messages.account.reset.expired;
     case 'EMAIL_TAKEN':
       return messages.account.signup.emailTaken;
     case 'BAD_EMAIL':

@@ -126,6 +126,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Password reset: the reset email now opens `/account/reset` (web, iPhone and Android), where
+  the player picks a new password. Before, the link only signed them in and there was no way to
+  set a new password (#1).
 - Supabase deploy workflow: Supabase CLI 3 needs `--remote` (and `--yes` for hosted changes)
   on `db push` and `functions deploy`, otherwise it targets the local database.
 - Branch-name hook now accepts `staging` as a trunk branch, so commits and pushes to it are no

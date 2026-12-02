@@ -10,6 +10,7 @@ export class FakeAccounts implements Accounts {
   readonly nicknames = new Map<string, string>();
   readonly results: HistoryInput[] = [];
   readonly resetsSent: string[] = [];
+  readonly resetRedirects: string[] = [];
   readonly deleted: string[] = [];
 
   addGuest(uid: string) {
@@ -28,8 +29,9 @@ export class FakeAccounts implements Accounts {
     this.users.set(caller.uid, { ...u, email, password });
     return 'ok';
   }
-  async sendPasswordReset(email: string) {
+  async sendPasswordReset(email: string, redirectTo: string) {
     this.resetsSent.push(email);
+    this.resetRedirects.push(redirectTo);
   }
   async isConfirmedAccountEmail(email: string) {
     return [...this.users.values()].some((u) => u.email === email && u.emailConfirmed);

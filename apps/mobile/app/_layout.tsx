@@ -5,11 +5,13 @@ import {
   PlusJakartaSans_800ExtraBold,
   useFonts,
 } from '@expo-google-fonts/plus-jakarta-sans';
+import * as Linking from 'expo-linking';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import { recoverFromLink } from '../src/features/account/recovery';
 import { RoundProvider } from '../src/features/solo/RoundProvider';
 import { colors } from '../src/theme/tokens';
 
@@ -27,6 +29,12 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded || error) void SplashScreen.hideAsync().catch(() => undefined);
   }, [loaded, error]);
+
+  // Password reset links that arrive while the app is already open (R20).
+  useEffect(() => {
+    const sub = Linking.addEventListener('url', ({ url }) => void recoverFromLink(url));
+    return () => sub.remove();
+  }, []);
 
   if (!loaded && !error) return null;
 

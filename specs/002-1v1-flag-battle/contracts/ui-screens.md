@@ -25,8 +25,8 @@ there's no network (or Supabase env vars are missing), every battle entry point 
 |---|---|
 | Share URL | `https://<WEB_ORIGIN>/join/<CODE>` (`WEB_ORIGIN` from env: `NEXT_PUBLIC_WEB_ORIGIN` / `EXPO_PUBLIC_WEB_ORIGIN`) |
 | Web | `/join/[code]` page pre-fills the code and nickname, so it's one tap to join |
-| iOS | `app.json` → `ios.associatedDomains: ["applinks:<host>"]`; web serves `GET /.well-known/apple-app-site-association` (JSON, no redirect, no extension) with `applinks.details[].appIDs: ["<APPLE_TEAM_ID>.app.flagrumble.mobile"]`, `components: [{ "/": "/join/*" }, { "/": "/account/confirmed" }]` |
-| Android | `app.json` → `android.intentFilters: [{ action: "VIEW", autoVerify: true, data: [{ scheme: "https", host: "<host>", pathPrefix: "/join" }, { scheme: "https", host: "<host>", path: "/account/confirmed" }], category: ["BROWSABLE","DEFAULT"] }]`; web serves `GET /.well-known/assetlinks.json` with `package_name: "app.flagrumble.mobile"` and `sha256_cert_fingerprints` from `ANDROID_SHA256_FINGERPRINTS` |
+| iOS | `app.json` → `ios.associatedDomains: ["applinks:<host>"]`; web serves `GET /.well-known/apple-app-site-association` (JSON, no redirect, no extension) with `applinks.details[].appIDs: ["<APPLE_TEAM_ID>.app.flagrumble.mobile"]`, `components: [{ "/": "/join/*" }, { "/": "/account/confirmed" }, { "/": "/account/reset" }]` |
+| Android | `app.json` → `android.intentFilters: [{ action: "VIEW", autoVerify: true, data: [{ scheme: "https", host: "<host>", pathPrefix: "/join" }, { scheme: "https", host: "<host>", path: "/account/confirmed" }, { scheme: "https", host: "<host>", pathPrefix: "/account/reset" }], category: ["BROWSABLE","DEFAULT"] }]`; web serves `GET /.well-known/assetlinks.json` with `package_name: "app.flagrumble.mobile"` and `sha256_cert_fingerprints` from `ANDROID_SHA256_FINGERPRINTS` |
 | Fallback | Scheme `flagrumble://join/<CODE>` (dev builds / Expo Go) |
 | Share action | Web: `navigator.share` if available, otherwise copy to clipboard. Mobile: `Share.share` (iOS share sheet / Android chooser) |
 

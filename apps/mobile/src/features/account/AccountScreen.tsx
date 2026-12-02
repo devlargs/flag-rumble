@@ -105,7 +105,7 @@ export function ConfirmBanner({ pendingEmail, onResend }: { pendingEmail: string
   );
 }
 
-function Field({ label, value, onChange, secure, keyboard }: { label: string; value: string; onChange: (v: string) => void; secure?: boolean; keyboard?: 'email-address' }) {
+export function Field({ label, value, onChange, secure, keyboard }: { label: string; value: string; onChange: (v: string) => void; secure?: boolean; keyboard?: 'email-address' }) {
   return (
     <View style={{ gap: space.s2xs }}>
       <Text style={ui.label}>{label}</Text>
@@ -123,7 +123,7 @@ function Field({ label, value, onChange, secure, keyboard }: { label: string; va
   );
 }
 
-function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
+export function Toggle({ label, value, onChange }: { label: string; value: boolean; onChange: (v: boolean) => void }) {
   return (
     <Pressable
       accessibilityRole="checkbox"

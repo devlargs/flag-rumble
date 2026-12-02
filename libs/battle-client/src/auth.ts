@@ -32,6 +32,48 @@ export function toCurrentUser(u: AuthUser): CurrentUser {
 
 export type AuthResult = { ok: true } | { ok: false; code: string };
 
+/** Minimum password length, same as sign-up (supabase/functions/battle/account.ts). */
+export const MIN_PASSWORD = 8;
+
+export type AuthRedirect =
+  | { kind: 'session'; accessToken: string; refreshToken: string; type: string | null }
+  | { kind: 'error'; code: string }
+  | { kind: 'none' };
+
+/**
+ * Reads the tokens Supabase puts on an email-link redirect, e.g. the password reset
+ * link: `https://site/account/reset#access_token=…&refresh_token=…&type=recovery`.
+ * Errors (expired or used link) come back as `#error=…&error_code=otp_expired`.
+ */
+export function readAuthRedirect(url: string): AuthRedirect {
+  const hashAt = url.indexOf('#');
+  const queryAt = url.indexOf('?');
+  const params = new URLSearchParams();
+  const add = (part: string) => new URLSearchParams(part).forEach((v, k) => params.set(k, v));
+  if (queryAt >= 0) add(url.slice(queryAt + 1, hashAt > queryAt ? hashAt : undefined));
+  if (hashAt >= 0) add(url.slice(hashAt + 1));
+  const error = params.get('error_code') ?? params.get('error');
+  if (error) return { kind: 'error', code: error };
+  const accessToken = params.get('access_token');
+  const refreshToken = params.get('refresh_token');
+  if (accessToken && refreshToken) return { kind: 'session', accessToken, refreshToken, type: params.get('type') };
+  return { kind: 'none' };
+}
+
+type AuthErrorLike = { code?: string | undefined; status?: number | undefined; name?: string | undefined } | null;
+
+/** Friendly code for a failed `updateUser({ password })`. */
+export function passwordUpdateCode(error: AuthErrorLike): string {
+  if (!error) return 'OFFLINE';
+  if (error.code === 'same_password') return 'SAME_PASSWORD';
+  if (error.code === 'weak_password') return 'WEAK_PASSWORD';
+  if (error.name === 'AuthSessionMissingError' || error.code === 'session_not_found' || error.code === 'session_expired' || error.status === 401 || error.status === 403) {
+    return 'RESET_EXPIRED';
+  }
+  if (error.status === 422) return 'WEAK_PASSWORD';
+  return 'OFFLINE';
+}
+
 /** Session handling (R5/R6/R19). Every player always has a session: guests are anonymous users. */
 export function createAuth(supabase: SupabaseClient, api: BattleApi, redirects: { confirmed: string }) {
   async function ensureSession(): Promise<string | null> {
@@ -88,9 +130,24 @@ export function createAuth(supabase: SupabaseClient, api: BattleApi, redirects: 
       const res = await api.passwordReset(email);
       return res.ok ? { ok: true } : { ok: false, code: res.code };
     },
+    /**
+     * Mobile only: start the recovery session from a reset-email link. The web client
+     * does this by itself (`detectSessionInUrl`).
+     */
+    async recoverFromUrl(url: string): Promise<AuthResult> {
+      const link = readAuthRedirect(url);
+      if (link.kind === 'error') return { ok: false, code: 'RESET_EXPIRED' };
+      if (link.kind === 'none') return { ok: false, code: 'NO_LINK' };
+      const { error } = await supabase.auth.setSession({ access_token: link.accessToken, refresh_token: link.refreshToken });
+      return error ? { ok: false, code: 'RESET_EXPIRED' } : { ok: true };
+    },
+    /** Sets a new password for the signed-in account (after a reset link, R20). */
     async updatePassword(password: string): Promise<AuthResult> {
+      if (password.length < MIN_PASSWORD) return { ok: false, code: 'WEAK_PASSWORD' };
+      const { data } = await supabase.auth.getUser();
+      if (!data.user || data.user.is_anonymous) return { ok: false, code: 'RESET_EXPIRED' };
       const { error } = await supabase.auth.updateUser({ password });
-      return error ? { ok: false, code: 'WEAK_PASSWORD' } : { ok: true };
+      return error ? { ok: false, code: passwordUpdateCode(error) } : { ok: true };
     },
     async deleteAccount(password: string): Promise<AuthResult> {
       const res = await api.deleteMe(password);

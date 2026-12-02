@@ -44,6 +44,14 @@ describe('POST /account/password-reset', () => {
     }
     expect(w.accounts.resetsSent).toEqual(['a@x.com']);
   });
+
+  it('sends the player to the set-a-new-password screen', async () => {
+    const w = makeWorld();
+    w.accounts.addAccount('a', 'a@x.com', 'pw123456', true);
+    await w.call(w.caller('p'), 'POST', '/account/password-reset', { email: 'a@x.com' });
+    expect(w.accounts.resetRedirects).toHaveLength(1);
+    expect(w.accounts.resetRedirects[0]).toMatch(/\/account\/reset$/);
+  });
 });
 
 describe('GET /me and PUT /me/nickname', () => {
