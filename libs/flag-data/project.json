@@ -24,6 +24,26 @@
         ],
         "parallel": false
       }
+    },
+    "copy-web-flags": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/assets/flags/*.svg",
+        "{projectRoot}/scripts/copy-web-flags.ts"
+      ],
+      "outputs": [
+        "{workspaceRoot}/apps/web/public/flags"
+      ],
+      "options": {
+        "command": "tsx libs/flag-data/scripts/copy-web-flags.ts"
+      }
+    },
+    "gen-mobile-assets": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx libs/flag-data/scripts/gen-mobile-assets.ts"
+      }
     }
   }
 }

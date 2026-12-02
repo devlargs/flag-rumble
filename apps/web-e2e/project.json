@@ -3,7 +3,10 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "sourceRoot": "apps/web-e2e/src",
-  "tags": [],
+  "tags": [
+    "scope:web",
+    "type:e2e"
+  ],
   "implicitDependencies": [
     "web"
   ],

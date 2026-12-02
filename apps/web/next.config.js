@@ -1,9 +1,11 @@
 //@ts-check
+const { withSerwist } = require('@serwist/turbopack');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Next.js options go here
-  // See: https://nextjs.org/docs/app/api-reference/config/next-config-js
+  reactStrictMode: true,
+  // No external images: flags are bundled (constitution V).
+  images: { unoptimized: true },
 };
 
-module.exports = nextConfig;
+module.exports = withSerwist(nextConfig);

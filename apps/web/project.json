@@ -19,10 +19,26 @@
       "options": {
         "cwd": "apps/web",
         "commands": [
-          "tsc -p tsconfig.json --noEmit"
+          "tsc -p tsconfig.json --noEmit",
+          "tsc -p tsconfig.spec.json --noEmit"
         ],
         "parallel": false
       }
+    },
+    "build": {
+      "dependsOn": [
+        "flag-data:copy-web-flags",
+        "^build"
+      ]
+    },
+    "dev": {
+      "dependsOn": [
+        "flag-data:copy-web-flags",
+        "^build"
+      ]
     }
-  }
+  },
+  "implicitDependencies": [
+    "flag-data"
+  ]
 }

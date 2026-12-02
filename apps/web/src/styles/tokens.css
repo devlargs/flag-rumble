@@ -1,0 +1,56 @@
+/*
+ * Design tokens — constitution VI: big tap targets, readable text, AA contrast,
+ * never color alone. Values mirror apps/mobile/src/theme/tokens.ts.
+ */
+:root {
+  --tap-min: 48px;
+  --answer-min-height: 64px;
+  --gap: 16px;
+  --radius: 18px;
+  --font-body: 1.25rem; /* 20px */
+  --font-large: 1.75rem;
+  --font-title: 2.25rem;
+  --font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* AA-contrast palette (text on bg ≥ 4.5:1) */
+  --color-bg: #fff8ec;
+  --color-surface: #ffffff;
+  --color-text: #1f2a44;
+  --color-muted: #4a5578;
+  --color-primary: #1d4ed8;
+  --color-primary-text: #ffffff;
+  --color-correct: #15803d;
+  --color-correct-bg: #dcfce7;
+  --color-reveal: #b45309;
+  --color-reveal-bg: #fef3c7;
+  --color-border: #c7cfe2;
+  --color-focus: #f59e0b;
+  --color-celebrate: #7c3aed;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #111827;
+    --color-surface: #1f2937;
+    --color-text: #f9fafb;
+    --color-muted: #cbd5e1;
+    --color-primary: #60a5fa;
+    --color-primary-text: #0b1220;
+    --color-correct: #4ade80;
+    --color-correct-bg: #14532d;
+    --color-reveal: #fbbf24;
+    --color-reveal-bg: #451a03;
+    --color-border: #475569;
+    --color-celebrate: #c4b5fd;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

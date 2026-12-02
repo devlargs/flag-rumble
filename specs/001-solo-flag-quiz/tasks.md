@@ -37,18 +37,18 @@ Nx monorepo at repository root: `apps/web`, `apps/web-e2e`, `apps/mobile`, `libs
 
 **Purpose**: Bootstrap the empty repository into the Nx workspace described in plan.md.
 
-- [ ] T001 Create branch `feature/001-solo-flag-quiz` and add `CHANGELOG.md` at repo root with Keep a Changelog header and an empty `## [Unreleased]` section
-- [ ] T002 Initialize Nx workspace (integrated, pnpm, Node 24) at repo root: `package.json` (with `packageManager`), `nx.json`, `pnpm-workspace.yaml`, `.npmrc` (`node-linker=hoisted`), `.nvmrc`, `.gitignore`
-- [ ] T003 Create `tsconfig.base.json` with `strict: true`, `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: true` and path aliases `@flag-rumble/game-core`, `@flag-rumble/flag-data`, `@flag-rumble/kid-copy`
-- [ ] T004 [P] Generate `libs/game-core` with `@nx/js` (Vitest, tags `scope:shared,type:core`) and add `fast-check` + `obscenity` deps in root `package.json`
-- [ ] T005 [P] Generate `libs/flag-data` with `@nx/js` (Vitest, tags `scope:shared,type:data`) including `libs/flag-data/assets/flags/` directory
-- [ ] T006 [P] Generate `libs/kid-copy` with `@nx/js` (Vitest, tags `scope:shared,type:copy`)
-- [ ] T007 [P] Generate `apps/web` with `@nx/next` (App Router, `src/` dir, tags `scope:web,type:app`) and `apps/web-e2e` with `@nx/playwright`
-- [ ] T008 [P] Generate `apps/mobile` with `@nx/expo` (Expo Router, jest-expo, tags `scope:mobile,type:app`)
-- [ ] T009 Configure root `eslint.config.mjs`: `@nx/enforce-module-boundaries` with tag constraints from plan.md, plus `no-restricted-imports` for `libs/**` banning `react`, `react-native`, `next*`, `expo*`, and DOM globals (`no-restricted-globals`: window, document, localStorage); for `libs/**` also set `@typescript-eslint/no-explicit-any: error`, `@typescript-eslint/ban-ts-comment: error` and `@typescript-eslint/no-non-null-assertion: error`
-- [ ] T010 [P] Add Prettier config `.prettierrc` and `.editorconfig` at repo root
-- [ ] T011 [P] Add lefthook (`lefthook.yml`): a `commit-msg` hook running commitlint (`@commitlint/config-conventional`, `commitlint.config.mjs`), a `pre-commit` hook failing unless `CHANGELOG.md` is staged, and a `pre-push` branch-name check `tools/check-branch-name.mjs` for conventionalbranch.org prefixes
-- [ ] T012 Add CI workflow `.github/workflows/ci.yml`: install, `nx affected -t lint typecheck test build`, Playwright e2e for web, plus a job that fails if `CHANGELOG.md` is unchanged in the PR
+- [X] T001 Create branch `feature/001-solo-flag-quiz` and add `CHANGELOG.md` at repo root with Keep a Changelog header and an empty `## [Unreleased]` section
+- [X] T002 Initialize Nx workspace (integrated, pnpm, Node 24) at repo root: `package.json` (with `packageManager`), `nx.json`, `pnpm-workspace.yaml`, `.npmrc` (`node-linker=hoisted`), `.nvmrc`, `.gitignore`
+- [X] T003 Create `tsconfig.base.json` with `strict: true`, `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: true` and path aliases `@flag-rumble/game-core`, `@flag-rumble/flag-data`, `@flag-rumble/kid-copy`
+- [X] T004 [P] Generate `libs/game-core` with `@nx/js` (Vitest, tags `scope:shared,type:core`) and add `fast-check` + `obscenity` deps in root `package.json`
+- [X] T005 [P] Generate `libs/flag-data` with `@nx/js` (Vitest, tags `scope:shared,type:data`) including `libs/flag-data/assets/flags/` directory
+- [X] T006 [P] Generate `libs/kid-copy` with `@nx/js` (Vitest, tags `scope:shared,type:copy`)
+- [X] T007 [P] Generate `apps/web` with `@nx/next` (App Router, `src/` dir, tags `scope:web,type:app`) and `apps/web-e2e` with `@nx/playwright`
+- [X] T008 [P] Generate `apps/mobile` with `@nx/expo` (Expo Router, jest-expo, tags `scope:mobile,type:app`)
+- [X] T009 Configure root `eslint.config.mjs`: `@nx/enforce-module-boundaries` with tag constraints from plan.md, plus `no-restricted-imports` for `libs/**` banning `react`, `react-native`, `next*`, `expo*`, and DOM globals (`no-restricted-globals`: window, document, localStorage); for `libs/**` also set `@typescript-eslint/no-explicit-any: error`, `@typescript-eslint/ban-ts-comment: error` and `@typescript-eslint/no-non-null-assertion: error`
+- [X] T010 [P] Add Prettier config `.prettierrc` and `.editorconfig` at repo root
+- [X] T011 [P] Add lefthook (`lefthook.yml`): a `commit-msg` hook running commitlint (`@commitlint/config-conventional`, `commitlint.config.mjs`), a `pre-commit` hook failing unless `CHANGELOG.md` is staged, and a `pre-push` branch-name check `tools/check-branch-name.mjs` for conventionalbranch.org prefixes
+- [X] T012 Add CI workflow `.github/workflows/ci.yml`: install, `nx affected -t lint typecheck test build`, Playwright e2e for web, plus a job that fails if `CHANGELOG.md` is unchanged in the PR
 
 ---
 

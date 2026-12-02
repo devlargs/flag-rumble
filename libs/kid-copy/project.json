@@ -24,6 +24,13 @@
         ],
         "parallel": false
       }
+    },
+    "print": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/kid-copy",
+        "command": "tsx scripts/print.ts"
+      }
     }
   }
 }

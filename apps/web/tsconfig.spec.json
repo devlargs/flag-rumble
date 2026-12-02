@@ -7,8 +7,10 @@
       "vitest/importMeta",
       "vite/client",
       "node",
-      "vitest"
-    ]
+      "vitest",
+      "@testing-library/jest-dom"
+    ],
+    "incremental": false
   },
   "include": [
     "vite.config.ts",
@@ -31,6 +33,10 @@
     "specs/**/*.test.js",
     "specs/**/*.spec.js",
     "specs/**/*.test.jsx",
-    "specs/**/*.spec.jsx"
+    "specs/**/*.spec.jsx",
+    "src/test-setup.ts"
+  ],
+  "exclude": [
+    "node_modules"
   ]
 }
