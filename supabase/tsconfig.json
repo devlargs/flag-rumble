@@ -1,0 +1,15 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "types": ["node", "vitest/globals"],
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@flag-rumble/game-core": ["../libs/game-core/src/index.ts"],
+      "@flag-rumble/flag-data": ["../libs/flag-data/src/index.ts"],
+      "@flag-rumble/flag-data/flags/*": ["../libs/flag-data/assets/flags/*"]
+    }
+  },
+  "include": ["functions/battle/**/*.ts", "functions/_shared/*.d.ts", "vitest.config.mts"],
+  "exclude": ["functions/battle/index.ts", "functions/battle/deno/**"]
+}

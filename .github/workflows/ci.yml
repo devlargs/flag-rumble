@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, staging]
 
 permissions:
   contents: read
@@ -31,6 +31,27 @@ jobs:
         run: pnpm exec nx run flag-data:gen-mobile-assets && git diff --exit-code apps/mobile/src/platform/flagAssets.ts
       - name: No forbidden dependencies (constitution III)
         run: node tools/check-forbidden-deps.mjs
+
+  supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start local Supabase
+        run: pnpm exec supabase start -x studio,imgproxy,vector,logflare,supavisor,edge-runtime
+      - run: pnpm exec supabase db reset
+      - run: pnpm exec nx run supabase:bundle-core
+      - name: Database tests (RLS)
+        run: pnpm exec nx run supabase:db-test
+      - name: Edge Function tests
+        run: pnpm exec nx run supabase:test
+      - if: always()
+        run: pnpm exec supabase stop --no-backup
 
   changelog:
     if: github.event_name == 'pull_request'

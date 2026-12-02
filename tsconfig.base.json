@@ -32,6 +32,9 @@
       ],
       "@flag-rumble/flag-data/flags/*": [
         "./libs/flag-data/assets/flags/*"
+      ],
+      "@flag-rumble/battle-client": [
+        "./libs/battle-client/src/index.ts"
       ]
     }
   },

@@ -57,6 +57,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with setup, run and test commands.
 - `pnpm app` launcher (menu) plus `pnpm web`, `pnpm web:prod`, `pnpm ios` and `pnpm android`
   shortcuts.
+- 1v1 battle setup: `@flag-rumble/battle-client` library, `supabase/` Nx project (config,
+  game-core bundling for the Edge Function), env examples, Supabase import boundaries in ESLint,
+  a Supabase CI job, CI on `staging` pushes, and a staging deploy workflow driven by repo secrets.
 - Mobile app linked to its EAS project (`extra.eas.projectId`, owner `devlargs`).
 
 ### Changed
