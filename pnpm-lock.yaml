@@ -407,6 +407,9 @@ importers:
 
   apps/mobile:
     dependencies:
+      '@expo-google-fonts/plus-jakarta-sans':
+        specifier: ^0.4.2
+        version: 0.4.2
       '@expo/metro':
         specifier: '*'
         version: 56.0.2(supports-color@7.2.0)
@@ -431,6 +434,9 @@ importers:
       expo-crypto:
         specifier: ~56.0.5
         version: 56.0.5(expo@56.0.24)
+      expo-font:
+        specifier: ~56.0.7
+        version: 56.0.7(expo@56.0.24)(react-native@0.85.3(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/jest-preset@0.85.3(@babel/core@7.29.16(supports-color@7.2.0))(react@19.2.3)(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.2.3)(supports-color@7.2.0))(react@19.2.3)
       expo-haptics:
         specifier: ~56.0.3
         version: 56.0.3(expo@56.0.24)
@@ -1616,6 +1622,9 @@ packages:
 
   '@expo-google-fonts/material-symbols@0.4.55':
     resolution: {integrity: sha512-te2TnSN8/oTnFgUSKOd2uIt2cMeYrJ/Cno2LOovut63FrIyuTankP7EMdFIE5ZFFmqx6yF5zJr9p7NnB9KMFTQ==}
+
+  '@expo-google-fonts/plus-jakarta-sans@0.4.2':
+    resolution: {integrity: sha512-6LYVmVGwjQvH+uzzWlVc9+oMj4lkNQ41aymVDjO+x8aFk8kCye20wOyLomYMZaMezA++Uf1mZRCw3W3Fy/hxEA==}
 
   '@expo/cli@56.1.27':
     resolution: {integrity: sha512-uk1tWU9zEFVcZIjV4GR+uNrxxSyc16nB1lprGn/wL8qVQMMlhItsv8wzCgz+ldzSXcYlAYCsfrwJhhExE4FKbQ==}
@@ -10848,6 +10857,8 @@ snapshots:
   '@exodus/bytes@1.16.0': {}
 
   '@expo-google-fonts/material-symbols@0.4.55': {}
+
+  '@expo-google-fonts/plus-jakarta-sans@0.4.2': {}
 
   '@expo/cli@56.1.27(@expo/dom-webview@56.0.6)(@expo/metro-runtime@56.0.21)(expo-constants@56.0.27)(expo-font@56.0.7)(expo-router@56.2.22)(expo@56.0.24)(react-dom@19.2.3(react@19.2.3))(react-native@0.85.3(@babel/core@7.29.16(supports-color@7.2.0))(@react-native/jest-preset@0.85.3(@babel/core@7.29.16(supports-color@7.2.0))(react@19.2.3)(supports-color@7.2.0))(@react-native/metro-config@0.88.1(@babel/core@7.29.16(supports-color@7.2.0))(supports-color@7.2.0))(@types/react@19.3.3)(react@19.2.3)(supports-color@7.2.0))(react@19.2.3)(supports-color@7.2.0)(typescript@6.0.3)':
     dependencies:

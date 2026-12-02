@@ -2,9 +2,9 @@ import { QUESTION_TIME_MS } from '@flag-rumble/game-core';
 import { format, messages } from '@flag-rumble/kid-copy';
 import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
-import { colors } from '../../../theme/tokens';
+import { colors, fonts } from '../../../theme/tokens';
 
-/** Countdown as a shrinking ring AND a number — never color alone (FR-009). */
+/** Countdown as a shrinking ring AND a number — never colour alone (FR-009). */
 export function TimerRing({ remainingMs }: { remainingMs: number }) {
   const seconds = Math.ceil(remainingMs / 1000);
   const fraction = Math.max(0, Math.min(1, remainingMs / QUESTION_TIME_MS));
@@ -19,13 +19,13 @@ export function TimerRing({ remainingMs }: { remainingMs: number }) {
       style={styles.wrap}
     >
       <Svg width={64} height={64} viewBox="0 0 64 64">
-        <Circle cx={32} cy={32} r={r} stroke={colors.border} strokeWidth={7} fill="none" />
+        <Circle cx={32} cy={32} r={r} stroke={colors.paper3} strokeWidth={8} fill="none" />
         <Circle
           cx={32}
           cy={32}
           r={r}
-          stroke={colors.primary}
-          strokeWidth={7}
+          stroke={colors.cyan}
+          strokeWidth={8}
           fill="none"
           strokeLinecap="round"
           strokeDasharray={c}
@@ -40,5 +40,5 @@ export function TimerRing({ remainingMs }: { remainingMs: number }) {
 
 const styles = StyleSheet.create({
   wrap: { width: 64, height: 64, alignItems: 'center', justifyContent: 'center' },
-  number: { position: 'absolute', fontSize: 22, fontWeight: '800', color: colors.text },
+  number: { position: 'absolute', fontFamily: fonts.extrabold, fontSize: 22, color: colors.ink },
 });

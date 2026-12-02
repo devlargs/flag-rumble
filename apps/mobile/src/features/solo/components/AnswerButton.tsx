@@ -1,6 +1,7 @@
 import { messages } from '@flag-rumble/kid-copy';
-import { Pressable, StyleSheet, Text } from 'react-native';
-import { colors, sizes } from '../../../theme/tokens';
+import { StyleSheet, Text, View } from 'react-native';
+import { colors, fonts, sizes, space } from '../../../theme/tokens';
+import { Chunky } from '../ui';
 
 export type AnswerState = 'idle' | 'correct' | 'answer' | 'picked' | 'other';
 
@@ -12,52 +13,50 @@ interface AnswerButtonProps {
   onPick: (code: string) => void;
 }
 
-/** Large answer button; result shown with icon + words, wrong pick only a neutral outline. */
+/**
+ * Chunky answer button. The right answer turns mint with "✓ Answer"/"✓ Correct" (words, not colour
+ * alone); a wrong pick only gets a dashed neutral outline and stays pressed down. Never red.
+ */
 export function AnswerButton({ label, code, state, disabled, onPick }: AnswerButtonProps) {
-  const badge =
-    state === 'correct' ? `✓ ${messages.ui.correctBadge}` : state === 'answer' ? `✓ ${messages.ui.answerBadge}` : null;
+  const highlight = state === 'correct' || state === 'answer';
+  const badge = state === 'correct' ? `✓ ${messages.ui.correctBadge}` : state === 'answer' ? `✓ ${messages.ui.answerBadge}` : null;
   return (
-    <Pressable
+    <Chunky
       testID={`answer-${code}`}
-      accessibilityRole="button"
       accessibilityLabel={badge ? `${label}, ${badge.slice(2)}` : label}
-      accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={() => onPick(code)}
-      style={({ pressed }) => [
-        styles.button,
-        (state === 'correct' || state === 'answer') && styles.highlight,
-        state === 'picked' && styles.picked,
-        state === 'other' && styles.other,
-        pressed && styles.pressed,
-      ]}
+      face={highlight ? colors.mintTint : colors.surface}
+      edge={highlight ? colors.mintInk : state === 'picked' ? colors.paper : colors.rule}
+      radius={sizes.radiusAnswer}
+      style={[styles.outer, state === 'other' && styles.other, state === 'picked' && styles.pickedOuter]}
+      faceStyle={[styles.face, highlight && styles.highlight, state === 'picked' && styles.picked]}
     >
-      <Text style={styles.label} maxFontSizeMultiplier={2}>
-        {label}
-      </Text>
-      {badge ? <Text style={styles.badge}>{badge}</Text> : null}
-    </Pressable>
+      <View style={styles.inner}>
+        <Text style={styles.label} maxFontSizeMultiplier={2}>
+          {label}
+        </Text>
+        {badge ? <Text style={styles.badge}>{badge}</Text> : null}
+      </View>
+    </Chunky>
   );
 }
 
 const styles = StyleSheet.create({
-  button: {
-    flexBasis: '47%',
-    flexGrow: 1,
-    minHeight: sizes.answerMinHeight,
-    borderRadius: sizes.radius,
+  outer: { flexBasis: '46%', flexGrow: 1 },
+  other: { opacity: 0.5 },
+  pickedOuter: { paddingTop: 3 },
+  face: {
+    minHeight: sizes.answerMinHeight - sizes.edge,
     borderWidth: 3,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
+    borderColor: 'transparent',
     justifyContent: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 12,
+    paddingVertical: space.xs,
+    paddingHorizontal: space.s2xs,
   },
-  highlight: { borderColor: colors.correct, borderWidth: 5, backgroundColor: colors.correctBg },
-  picked: { borderStyle: 'dashed', borderColor: colors.muted },
-  other: { opacity: 0.55 },
-  pressed: { transform: [{ scale: 0.97 }] },
-  label: { fontSize: sizes.fontBody, fontWeight: '700', color: colors.text, textAlign: 'center' },
-  badge: { fontSize: 16, fontWeight: '800', color: colors.correct, marginTop: 4 },
+  highlight: { borderColor: colors.mintInk },
+  picked: { borderStyle: 'dashed', borderColor: colors.ink2, marginBottom: 2, marginTop: 0 },
+  inner: { alignItems: 'center', gap: 4 },
+  label: { fontFamily: fonts.extrabold, fontSize: sizes.textMd - 1, color: colors.ink, textAlign: 'center' },
+  badge: { fontFamily: fonts.extrabold, fontSize: sizes.textXs, color: colors.mintInk },
 });

@@ -1,25 +1,30 @@
 import { format, messages } from '@flag-rumble/kid-copy';
-import { StyleSheet, Text } from 'react-native';
-import { colors } from '../../../theme/tokens';
+import { StyleSheet, Text, View } from 'react-native';
+import { colors, fonts, space } from '../../../theme/tokens';
 
+/** Shown from 2 in a row; disappears quietly when a streak ends (FR-014). */
 export function StreakBadge({ streak }: { streak: number }) {
   if (streak < 2) return null;
+  const hot = streak >= 3;
   return (
-    <Text style={styles.badge} testID="streak-badge">
-      🔥 {format(messages.ui.streakBadge, { n: streak })}
-    </Text>
+    <View style={[styles.badge, hot && styles.hot]} testID="streak-badge">
+      <View style={styles.flame} />
+      <Text style={[styles.text, hot && { color: colors.coralInk }]}>{format(messages.ui.streakBadge, { n: streak })}</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
   badge: {
-    fontSize: 18,
-    fontWeight: '800',
-    color: colors.celebrate,
-    backgroundColor: '#ede9fe',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space.s3xs,
+    paddingHorizontal: space.xs,
+    paddingVertical: space.s3xs,
     borderRadius: 999,
-    paddingHorizontal: 12,
-    paddingVertical: 4,
-    overflow: 'hidden',
+    backgroundColor: colors.paper2,
   },
+  hot: { backgroundColor: colors.coralTint },
+  flame: { width: 12, height: 16, borderRadius: 8, backgroundColor: colors.coral },
+  text: { fontFamily: fonts.extrabold, fontSize: 16, color: colors.ink },
 });

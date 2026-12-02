@@ -1,18 +1,70 @@
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, type ViewStyle } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { colors, sizes } from '../../theme/tokens';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { colors, fonts, sizes, space } from '../../theme/tokens';
 
-export function Screen({ children, testID }: { children: ReactNode; testID?: string }) {
+interface ChunkyProps {
+  face: string;
+  edge: string;
+  radius: number;
+  onPress: () => void;
+  children: ReactNode;
+  disabled?: boolean;
+  accessibilityLabel?: string | undefined;
+  accessibilityRole?: 'button' | 'radio';
+  accessibilityState?: { disabled?: boolean; selected?: boolean; checked?: boolean };
+  testID?: string | undefined;
+  style?: StyleProp<ViewStyle>;
+  faceStyle?: StyleProp<ViewStyle>;
+}
+
+/**
+ * The "press is the feedback" physics (design.md § Shape and physics): a solid colour edge under
+ * the face; pressing moves the face DOWN onto its edge. Outer height never changes.
+ */
+export function Chunky({
+  face,
+  edge,
+  radius,
+  onPress,
+  children,
+  disabled = false,
+  accessibilityLabel,
+  accessibilityRole = 'button',
+  accessibilityState,
+  testID,
+  style,
+  faceStyle,
+}: ChunkyProps) {
   return (
-    <SafeAreaView style={styles.safe} testID={testID}>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        {children}
-      </ScrollView>
-    </SafeAreaView>
+    <Pressable
+      testID={testID}
+      accessibilityRole={accessibilityRole}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityState={{ disabled, ...accessibilityState }}
+      disabled={disabled}
+      onPress={onPress}
+      style={[{ borderRadius: radius, backgroundColor: edge }, style]}
+    >
+      {({ pressed }) => (
+        <View
+          style={[
+            {
+              backgroundColor: face,
+              borderRadius: radius,
+              marginTop: pressed ? sizes.edge - 1 : 0,
+              marginBottom: pressed ? 1 : sizes.edge,
+            },
+            faceStyle,
+          ]}
+        >
+          {children}
+        </View>
+      )}
+    </Pressable>
   );
 }
 
+/** Primary action: the pear push button. One per screen moment. */
 export function PrimaryButton({
   label,
   onPress,
@@ -25,58 +77,55 @@ export function PrimaryButton({
   testID?: string;
 }) {
   return (
-    <Pressable
+    <Chunky
       testID={testID}
-      accessibilityRole="button"
-      accessibilityState={{ disabled }}
-      disabled={disabled}
+      accessibilityLabel={label}
+      face={disabled ? colors.paper3 : colors.pear}
+      edge={disabled ? colors.rule : colors.pearDeep}
+      radius={sizes.radiusPill}
       onPress={onPress}
-      style={[styles.primary, disabled && styles.disabled]}
+      disabled={disabled}
+      faceStyle={styles.pushFace}
     >
-      <Text style={styles.primaryText}>{label}</Text>
-    </Pressable>
+      <Text style={[styles.pushText, disabled && { color: colors.ink2 }]} numberOfLines={1}>
+        {label}
+      </Text>
+    </Chunky>
   );
 }
 
+/** Secondary action: surface face on a rule edge. */
 export function SecondaryButton({ label, onPress, style }: { label: string; onPress: () => void; style?: ViewStyle }) {
   return (
-    <Pressable accessibilityRole="button" onPress={onPress} style={[styles.secondary, style]}>
-      <Text style={styles.secondaryText}>{label}</Text>
-    </Pressable>
+    <Chunky
+      accessibilityLabel={label}
+      face={colors.surface}
+      edge={colors.rule}
+      radius={sizes.radiusPill}
+      onPress={onPress}
+      style={[{ alignSelf: 'flex-start' }, style]}
+      faceStyle={styles.softFace}
+    >
+      <Text style={styles.softText} numberOfLines={1}>
+        {label}
+      </Text>
+    </Chunky>
   );
 }
 
 export const ui = StyleSheet.create({
-  title: { fontSize: sizes.fontTitle, fontWeight: '900', color: colors.text, textAlign: 'center' },
-  label: { fontSize: sizes.fontLarge - 4, fontWeight: '700', color: colors.text },
-  body: { fontSize: sizes.fontBody, color: colors.text },
-  muted: { fontSize: 16, color: colors.muted },
-  error: { fontSize: sizes.fontBody, fontWeight: '700', color: colors.reveal },
+  display: { fontFamily: fonts.extrabold, fontSize: sizes.textDisplay, lineHeight: sizes.textDisplay * 1.05, letterSpacing: -1, color: colors.ink },
+  title: { fontFamily: fonts.extrabold, fontSize: sizes.textXl, lineHeight: sizes.textXl * 1.1, letterSpacing: -0.6, color: colors.ink },
+  label: { fontFamily: fonts.extrabold, fontSize: sizes.textMd, color: colors.ink },
+  body: { fontFamily: fonts.medium, fontSize: sizes.textMd, color: colors.ink, lineHeight: 28 },
+  muted: { fontFamily: fonts.medium, fontSize: sizes.textXs, color: colors.ink2 },
+  lede: { fontFamily: fonts.medium, fontSize: sizes.textMd, color: colors.ink2, lineHeight: 28 },
+  error: { fontFamily: fonts.bold, fontSize: sizes.textSm, color: colors.coralInk },
 });
 
 const styles = StyleSheet.create({
-  safe: { flex: 1, backgroundColor: colors.bg },
-  content: { padding: sizes.gap, gap: sizes.gap, flexGrow: 1 },
-  primary: {
-    minHeight: sizes.answerMinHeight,
-    borderRadius: sizes.radius,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 28,
-  },
-  disabled: { opacity: 0.45 },
-  primaryText: { color: colors.primaryText, fontSize: sizes.fontLarge - 2, fontWeight: '800' },
-  secondary: {
-    minHeight: sizes.tapMin,
-    borderRadius: sizes.radius,
-    borderWidth: 3,
-    borderColor: colors.border,
-    backgroundColor: colors.surface,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingHorizontal: 20,
-    alignSelf: 'center',
-  },
-  secondaryText: { fontSize: sizes.fontBody, fontWeight: '700', color: colors.text },
+  pushFace: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg },
+  pushText: { fontFamily: fonts.extrabold, fontSize: sizes.textLg, color: colors.ink },
+  softFace: { minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.md },
+  softText: { fontFamily: fonts.bold, fontSize: sizes.textMd, color: colors.ink },
 });

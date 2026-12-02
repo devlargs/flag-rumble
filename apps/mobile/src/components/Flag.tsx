@@ -1,38 +1,39 @@
 import type { CountryCode } from '@flag-rumble/flag-data';
 import { View } from 'react-native';
 import { flagAssets } from '../platform/flagAssets';
+import { colors } from '../theme/tokens';
 
 interface FlagProps {
   code: CountryCode;
   /** Accessible label. For quiz flags this must NOT reveal the answer. */
-  label: string;
+  label?: string;
   width?: number;
+  /** Purely decorative (hidden from screen readers). */
+  decorative?: boolean;
 }
 
 /** Bundled flag image (SVG compiled into the app — works offline). */
-export function Flag({ code, label, width = 300 }: FlagProps) {
+export function Flag({ code, label = '', width = 300, decorative = false }: FlagProps) {
   const Svg = flagAssets[code];
   const height = (width * 3) / 4;
+  const radius = width > 200 ? 18 : 12;
   return (
     <View
-      accessible
-      accessibilityRole="image"
-      accessibilityLabel={label}
+      accessible={!decorative}
+      accessibilityRole={decorative ? undefined : 'image'}
+      accessibilityLabel={decorative ? undefined : label}
       testID={`flag-${code}`}
       style={{
         width,
         height,
-        borderRadius: 12,
+        borderRadius: radius,
+        borderWidth: 3,
+        borderColor: colors.surface,
         overflow: 'hidden',
-        backgroundColor: '#fff',
-        shadowColor: '#000',
-        shadowOpacity: 0.15,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 2 },
-        elevation: 3,
+        backgroundColor: colors.surface,
       }}
     >
-      {Svg ? <Svg width={width} height={height} preserveAspectRatio="xMidYMid slice" /> : null}
+      {Svg ? <Svg width={width - 6} height={height - 6} preserveAspectRatio="xMidYMid slice" /> : null}
     </View>
   );
 }

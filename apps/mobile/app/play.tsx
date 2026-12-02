@@ -14,8 +14,11 @@ import { TimerRing } from '../src/features/solo/components/TimerRing';
 import { useSolo } from '../src/features/solo/RoundProvider';
 import { playSound } from '../src/features/solo/sound';
 import { useScreenReader } from '../src/platform/a11y';
-import { Screen, SecondaryButton, ui } from '../src/features/solo/ui';
-import { sizes } from '../src/theme/tokens';
+import { SecondaryButton, ui } from '../src/features/solo/ui';
+import { Screen } from '../src/features/solo/Screen';
+import { Mascot } from '../src/features/solo/components/Mascot';
+import { ProgressDots } from '../src/features/solo/components/ProgressDots';
+import { colors, fonts, sizes, space } from '../src/theme/tokens';
 
 function answerState(question: Question, code: string): AnswerState {
   const result = question.result;
@@ -94,19 +97,31 @@ export default function PlayScreen() {
   const result = question.result;
   const remaining = remainingMs(round, now);
   const cheer = result?.milestone ? streakLine(result.milestone) : null;
-  const flagWidth = Math.min(320, width - sizes.gap * 2 - (remaining !== null ? 80 : 0));
+  const flagWidth = Math.min(340, width - space.sm * 2 - space.md * 2);
 
   return (
     <Screen testID="play-screen">
-      <View style={styles.header}>
-        <Text style={ui.label}>{format(messages.ui.questionOf, { n, total })}</Text>
-        <StreakBadge streak={round.streak} />
-        <Text style={ui.label}>{format(messages.ui.scoreLabel, { score: round.score })}</Text>
+      <View style={styles.head}>
+        <View style={{ gap: space.s2xs }}>
+          <Text style={ui.label}>{format(messages.ui.questionOf, { n, total })}</Text>
+          <ProgressDots questions={round.questions} current={question.index} />
+        </View>
+        <View style={styles.stats}>
+          <StreakBadge streak={round.streak} />
+          <Text style={styles.score}>{format(messages.ui.scoreLabel, { score: round.score })}</Text>
+        </View>
       </View>
 
-      <View style={styles.flagRow}>
+      <View style={styles.stage}>
         <Flag key={question.answer} code={question.answer} width={flagWidth} label={format(messages.ui.flagLabel, { n, total })} />
-        {remaining !== null ? <TimerRing remainingMs={remaining} /> : null}
+        {remaining !== null ? (
+          <View style={styles.timer}>
+            <TimerRing remainingMs={remaining} />
+          </View>
+        ) : null}
+        <View style={styles.mascot}>
+          <Mascot key={result?.correct ? `cheer-${n}` : 'wave'} mood={result?.correct ? 'cheer' : 'wave'} />
+        </View>
       </View>
 
       <View style={styles.answers} accessibilityRole="radiogroup">
@@ -145,7 +160,40 @@ export default function PlayScreen() {
 }
 
 const styles = StyleSheet.create({
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
-  flagRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: sizes.gap },
-  answers: { flexDirection: 'row', flexWrap: 'wrap', gap: sizes.gap },
+  head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: space.xs },
+  stats: { flexDirection: 'row', alignItems: 'center', gap: space.s2xs },
+  score: {
+    fontFamily: fonts.extrabold,
+    fontSize: sizes.textSm,
+    color: colors.ink,
+    backgroundColor: colors.surface,
+    paddingHorizontal: space.sm,
+    paddingVertical: space.s3xs,
+    borderRadius: 999,
+    overflow: 'hidden',
+    borderBottomWidth: 3,
+    borderBottomColor: colors.rule,
+  },
+  stage: {
+    alignItems: 'center',
+    paddingTop: space.lg,
+    paddingBottom: space.xl + space.sm,
+    paddingHorizontal: space.md,
+    borderRadius: sizes.radiusCard,
+    backgroundColor: colors.pearTint,
+    borderBottomWidth: 6,
+    borderBottomColor: colors.pear,
+  },
+  timer: {
+    position: 'absolute',
+    top: -12,
+    right: -6,
+    padding: space.s3xs,
+    borderRadius: 40,
+    backgroundColor: colors.surface,
+    borderBottomWidth: 4,
+    borderBottomColor: colors.rule,
+  },
+  mascot: { position: 'absolute', left: space.sm, bottom: -32 },
+  answers: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.s2xs },
 });

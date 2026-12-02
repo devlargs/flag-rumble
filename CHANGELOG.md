@@ -49,6 +49,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   mascot flag, split Start screen with a tilted flag stack, flag "stage" with an overlapping
   timer and round progress dots, and a Summary score that counts up to the real score.
   Locked in `design.md` for web and mobile. Dark mode removed (light-only system).
+- Mobile redesign to the same `design.md` system: bundled Plus Jakarta Sans, Hum colours (hex
+  mirror of the web OKLCH tokens), chunky press-down buttons, the waving mascot flag (react-native
+  Animated + SVG, still under Reduce Motion), flag stack on Start, flag stage with progress dots on
+  Play, and a counting-up score on Summary.
 
 - Web quiz is now a single page whose screen follows the round state (was `/`, `/play`,
   `/play/summary`), so a round keeps working offline.

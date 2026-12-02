@@ -1,9 +1,10 @@
 import type { FeedbackKind } from '@flag-rumble/game-core';
 import { messages } from '@flag-rumble/kid-copy';
-import { useEffect } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { announce } from '../../../platform/a11y';
-import { colors, sizes } from '../../../theme/tokens';
+import { useEffect, useRef } from 'react';
+import { Animated, StyleSheet, Text, View } from 'react-native';
+import { announce, useReduceMotion } from '../../../platform/a11y';
+import { colors, fonts, motion, sizes, space } from '../../../theme/tokens';
+import { PrimaryButton } from '../ui';
 
 interface FeedbackPanelProps {
   kind: FeedbackKind;
@@ -13,50 +14,54 @@ interface FeedbackPanelProps {
   onNext: () => void;
 }
 
-/** Friendly result + correct country, spoken by VoiceOver/TalkBack (FR-015–FR-017). */
+/** Right = mint card with a ✓ mark; otherwise a cyan "learn it" card. Spoken by VoiceOver/TalkBack. */
 export function FeedbackPanel({ kind, line, points, cheer = null, onNext }: FeedbackPanelProps) {
   const correct = kind === 'correct';
   const text = [line, correct && points > 0 ? `+${points}` : null, cheer].filter(Boolean).join(' ');
+  const reduceMotion = useReduceMotion();
+  const rise = useRef(new Animated.Value(reduceMotion ? 1 : 0)).current;
 
   useEffect(() => {
     announce(text);
   }, [text]);
 
+  useEffect(() => {
+    Animated.timing(rise, { toValue: 1, duration: reduceMotion ? 120 : motion.reveal, useNativeDriver: true }).start();
+  }, [rise, reduceMotion]);
+
+  const translateY = rise.interpolate({ inputRange: [0, 1], outputRange: [reduceMotion ? 0 : 12, 0] });
+
   return (
-    <View testID="feedback" style={[styles.panel, correct ? styles.correct : styles.reveal]}>
-      <Text style={styles.line} accessibilityLiveRegion="polite">
-        {correct ? '⭐ ' : '💡 '}
-        {line}
-        {correct && points > 0 ? <Text style={styles.points}> +{points}</Text> : null}
-      </Text>
+    <Animated.View
+      testID="feedback"
+      style={[styles.panel, correct ? styles.right : styles.learn, { opacity: rise, transform: [{ translateY }] }]}
+    >
+      <View style={styles.row}>
+        <View style={[styles.mark, correct ? styles.markRight : styles.markLearn]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          {correct ? <Text style={styles.tick}>✓</Text> : <View style={styles.bulb} />}
+        </View>
+        <Text style={styles.line} accessibilityLiveRegion="polite">
+          {line}
+          {correct && points > 0 ? <Text style={styles.points}> +{points}</Text> : null}
+        </Text>
+      </View>
       {cheer ? <Text style={styles.cheer}>{cheer}</Text> : null}
-      <Pressable accessibilityRole="button" onPress={onNext} style={styles.next} testID="next">
-        <Text style={styles.nextText}>{messages.ui.next} →</Text>
-      </Pressable>
-    </View>
+      <PrimaryButton testID="next" label={`${messages.ui.next} →`} onPress={onNext} />
+    </Animated.View>
   );
 }
 
 const styles = StyleSheet.create({
-  panel: {
-    borderRadius: sizes.radius,
-    borderWidth: 3,
-    padding: sizes.gap,
-    backgroundColor: colors.surface,
-    gap: 12,
-    alignSelf: 'stretch',
-  },
-  correct: { borderColor: colors.correct },
-  reveal: { borderColor: colors.reveal },
-  line: { fontSize: sizes.fontLarge - 4, fontWeight: '800', color: colors.text, textAlign: 'center' },
-  points: { color: colors.correct },
-  cheer: { color: colors.celebrate, fontSize: sizes.fontLarge - 4, fontWeight: '900', textAlign: 'center' },
-  next: {
-    minHeight: sizes.answerMinHeight,
-    borderRadius: sizes.radius,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  nextText: { color: colors.primaryText, fontSize: sizes.fontLarge - 4, fontWeight: '800' },
+  panel: { borderRadius: sizes.radiusCard, padding: space.md, gap: space.sm, borderBottomWidth: 6 },
+  right: { backgroundColor: colors.mintTint, borderBottomColor: colors.mint },
+  learn: { backgroundColor: colors.cyanTint, borderBottomColor: colors.cyan },
+  row: { flexDirection: 'row', alignItems: 'center', gap: space.sm },
+  mark: { width: 48, height: 48, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
+  markRight: { backgroundColor: colors.mint },
+  markLearn: { backgroundColor: colors.cyan },
+  tick: { fontFamily: fonts.extrabold, fontSize: 24, color: colors.ink },
+  bulb: { width: 18, height: 18, borderRadius: 9, backgroundColor: colors.surface },
+  line: { flex: 1, fontFamily: fonts.extrabold, fontSize: sizes.textLg - 2, lineHeight: 28, color: colors.ink },
+  points: { color: colors.mintInk },
+  cheer: { fontFamily: fonts.extrabold, fontSize: sizes.textLg - 2, color: colors.coralInk },
 });
