@@ -1,0 +1,68 @@
+# Changelog
+
+All notable changes to this project are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- Project constitution v1.0.0 and Spec Kit setup.
+- Solo flag quiz spec, plan, research, data model, contracts and tasks (`specs/001-solo-flag-quiz`).
+- Nx workspace (pnpm, Node 24, strict TypeScript) with `game-core`, `flag-data` and `kid-copy`
+  libraries, a Next.js web app, Playwright e2e project and an Expo mobile app.
+- Lint guards for shared libraries (no UI/platform imports, no `any`, no `Date.now`/`Math.random`
+  in game rules), lefthook hooks for Conventional Commits, branch names and CHANGELOG updates, and
+  a CI workflow.
+- Country dataset: 195 countries (193 UN members + Vatican City + Palestine) with UN regions,
+  Easy pools and familiarity ranks, plus bundled flag-icons SVGs (MIT).
+- `game-core`: seeded randomness, region/difficulty pools, question generation, the solo round
+  reducer (timer, time-outs, pause/resume, 3-second auto-advance), nickname validation and the
+  local profile.
+- `kid-copy`: all player-facing English text with tests that ban shaming words.
+- Web: offline-ready solo quiz (Start, Play, end screens) with a precaching service worker.
+- Mobile: Expo Router solo quiz (Start, Play, end screens) with bundled SVG flags, background
+  pause and screen-reader announcements.
+- Speed scoring (100 base + up to 100 bonus, 1 point per 0.2 s) and streak celebrations at 3, 5
+  and 10 in a row on web and mobile; streaks reset quietly after a miss.
+- Region (World, Africa, Americas, Asia, Europe, Oceania), difficulty (Easy/Hard) and Relaxed
+  "No timer" settings, remembered on the device.
+- End-of-round summary: score, "X out of 10", the flags to learn with their names, a perfect-round
+  celebration, and Play again / Change game.
+- Sound effects (cheerful chimes and a soft neutral tone, never a buzzer) with a Sound switch;
+  generated in-repo, no third-party audio.
+- Mobile: with VoiceOver/TalkBack on, the 3-second auto-advance waits until the feedback has been
+  spoken.
+- Checks: offline full-round, axe accessibility, keyboard-only, 200% zoom, tab-pause and
+  no-external-requests Playwright tests; mobile accessibility tests; a Maestro flow; a
+  forbidden-dependency check (ads, trackers, chat SDKs); 90% coverage gate for `game-core`.
+- README with setup, run and test commands.
+- `pnpm app` launcher (menu) plus `pnpm web`, `pnpm web:prod`, `pnpm ios` and `pnpm android`
+  shortcuts.
+
+### Changed
+
+- Web redesign (Hallmark · playful / Hum): cream paper, pear / sky-blue / mint / coral accents
+  with one job each, self-hosted Plus Jakarta Sans, chunky press-down buttons, a waving CSS
+  mascot flag, split Start screen with a tilted flag stack, flag "stage" with an overlapping
+  timer and round progress dots, and a Summary score that counts up to the real score.
+  Locked in `design.md` for web and mobile. Dark mode removed (light-only system).
+- Mobile redesign to the same `design.md` system: bundled Plus Jakarta Sans, Hum colours (hex
+  mirror of the web OKLCH tokens), chunky press-down buttons, the waving mascot flag (react-native
+  Animated + SVG, still under Reduce Motion), flag stack on Start, flag stage with progress dots on
+  Play, and a counting-up score on Summary.
+
+- Web quiz is now a single page whose screen follows the round state (was `/`, `/play`,
+  `/play/summary`), so a round keeps working offline.
+- SC-008 now promises a higher score for answers at least 0.2 s sooner (was 0.1 s), matching the
+  1-point-per-0.2-s bonus.
+
+### Fixed
+
+- E2E banned-word checks now match whole words (country names like "Barbados" tripped them).
+
+- iOS native build: `react-native-svg` updated to 15.15.4 and React pinned to 19.2.3 across the
+  workspace (the versions Expo SDK 56 expects), avoiding two copies of React.
+- "Play again" on the summary screen sent players back to Start instead of a new round.

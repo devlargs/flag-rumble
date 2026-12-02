@@ -1,0 +1,1503 @@
+[
+  {
+    "code": "EG",
+    "name": "Egypt",
+    "region": "Africa",
+    "easy": true,
+    "rank": 1
+  },
+  {
+    "code": "ZA",
+    "name": "South Africa",
+    "region": "Africa",
+    "easy": true,
+    "rank": 2
+  },
+  {
+    "code": "NG",
+    "name": "Nigeria",
+    "region": "Africa",
+    "easy": true,
+    "rank": 3
+  },
+  {
+    "code": "KE",
+    "name": "Kenya",
+    "region": "Africa",
+    "easy": true,
+    "rank": 4
+  },
+  {
+    "code": "MA",
+    "name": "Morocco",
+    "region": "Africa",
+    "easy": true,
+    "rank": 5
+  },
+  {
+    "code": "GH",
+    "name": "Ghana",
+    "region": "Africa",
+    "easy": true,
+    "rank": 6
+  },
+  {
+    "code": "ET",
+    "name": "Ethiopia",
+    "region": "Africa",
+    "easy": true,
+    "rank": 7
+  },
+  {
+    "code": "TZ",
+    "name": "Tanzania",
+    "region": "Africa",
+    "easy": true,
+    "rank": 8
+  },
+  {
+    "code": "DZ",
+    "name": "Algeria",
+    "region": "Africa",
+    "easy": true,
+    "rank": 9
+  },
+  {
+    "code": "CM",
+    "name": "Cameroon",
+    "region": "Africa",
+    "easy": true,
+    "rank": 10
+  },
+  {
+    "code": "SN",
+    "name": "Senegal",
+    "region": "Africa",
+    "easy": true,
+    "rank": 11,
+    "lookAlikes": [
+      "ML"
+    ]
+  },
+  {
+    "code": "MG",
+    "name": "Madagascar",
+    "region": "Africa",
+    "easy": true,
+    "rank": 12
+  },
+  {
+    "code": "TN",
+    "name": "Tunisia",
+    "region": "Africa",
+    "easy": false,
+    "rank": 13
+  },
+  {
+    "code": "UG",
+    "name": "Uganda",
+    "region": "Africa",
+    "easy": false,
+    "rank": 14
+  },
+  {
+    "code": "CD",
+    "name": "DR Congo",
+    "region": "Africa",
+    "easy": false,
+    "rank": 15
+  },
+  {
+    "code": "CI",
+    "name": "Ivory Coast",
+    "region": "Africa",
+    "easy": false,
+    "rank": 16,
+    "lookAlikes": [
+      "IE"
+    ]
+  },
+  {
+    "code": "RW",
+    "name": "Rwanda",
+    "region": "Africa",
+    "easy": false,
+    "rank": 17
+  },
+  {
+    "code": "ZW",
+    "name": "Zimbabwe",
+    "region": "Africa",
+    "easy": false,
+    "rank": 18
+  },
+  {
+    "code": "SO",
+    "name": "Somalia",
+    "region": "Africa",
+    "easy": false,
+    "rank": 19
+  },
+  {
+    "code": "LY",
+    "name": "Libya",
+    "region": "Africa",
+    "easy": false,
+    "rank": 20
+  },
+  {
+    "code": "SD",
+    "name": "Sudan",
+    "region": "Africa",
+    "easy": false,
+    "rank": 21
+  },
+  {
+    "code": "AO",
+    "name": "Angola",
+    "region": "Africa",
+    "easy": false,
+    "rank": 22
+  },
+  {
+    "code": "ZM",
+    "name": "Zambia",
+    "region": "Africa",
+    "easy": false,
+    "rank": 23
+  },
+  {
+    "code": "MZ",
+    "name": "Mozambique",
+    "region": "Africa",
+    "easy": false,
+    "rank": 24
+  },
+  {
+    "code": "NA",
+    "name": "Namibia",
+    "region": "Africa",
+    "easy": false,
+    "rank": 25
+  },
+  {
+    "code": "BW",
+    "name": "Botswana",
+    "region": "Africa",
+    "easy": false,
+    "rank": 26
+  },
+  {
+    "code": "ML",
+    "name": "Mali",
+    "region": "Africa",
+    "easy": false,
+    "rank": 27,
+    "lookAlikes": [
+      "GN",
+      "SN"
+    ]
+  },
+  {
+    "code": "CG",
+    "name": "Congo",
+    "region": "Africa",
+    "easy": false,
+    "rank": 28
+  },
+  {
+    "code": "ER",
+    "name": "Eritrea",
+    "region": "Africa",
+    "easy": false,
+    "rank": 29
+  },
+  {
+    "code": "NE",
+    "name": "Niger",
+    "region": "Africa",
+    "easy": false,
+    "rank": 30,
+    "lookAlikes": [
+      "IN"
+    ]
+  },
+  {
+    "code": "TD",
+    "name": "Chad",
+    "region": "Africa",
+    "easy": false,
+    "rank": 31,
+    "lookAlikes": [
+      "RO"
+    ]
+  },
+  {
+    "code": "BF",
+    "name": "Burkina Faso",
+    "region": "Africa",
+    "easy": false,
+    "rank": 32
+  },
+  {
+    "code": "BJ",
+    "name": "Benin",
+    "region": "Africa",
+    "easy": false,
+    "rank": 33
+  },
+  {
+    "code": "TG",
+    "name": "Togo",
+    "region": "Africa",
+    "easy": false,
+    "rank": 34
+  },
+  {
+    "code": "GN",
+    "name": "Guinea",
+    "region": "Africa",
+    "easy": false,
+    "rank": 35,
+    "lookAlikes": [
+      "ML"
+    ]
+  },
+  {
+    "code": "SL",
+    "name": "Sierra Leone",
+    "region": "Africa",
+    "easy": false,
+    "rank": 36
+  },
+  {
+    "code": "LR",
+    "name": "Liberia",
+    "region": "Africa",
+    "easy": false,
+    "rank": 37,
+    "lookAlikes": [
+      "US"
+    ]
+  },
+  {
+    "code": "GM",
+    "name": "Gambia",
+    "region": "Africa",
+    "easy": false,
+    "rank": 38
+  },
+  {
+    "code": "MW",
+    "name": "Malawi",
+    "region": "Africa",
+    "easy": false,
+    "rank": 39
+  },
+  {
+    "code": "MU",
+    "name": "Mauritius",
+    "region": "Africa",
+    "easy": false,
+    "rank": 40
+  },
+  {
+    "code": "SC",
+    "name": "Seychelles",
+    "region": "Africa",
+    "easy": false,
+    "rank": 41
+  },
+  {
+    "code": "CV",
+    "name": "Cape Verde",
+    "region": "Africa",
+    "easy": false,
+    "rank": 42
+  },
+  {
+    "code": "GA",
+    "name": "Gabon",
+    "region": "Africa",
+    "easy": false,
+    "rank": 43
+  },
+  {
+    "code": "GQ",
+    "name": "Equatorial Guinea",
+    "region": "Africa",
+    "easy": false,
+    "rank": 44
+  },
+  {
+    "code": "CF",
+    "name": "Central African Republic",
+    "region": "Africa",
+    "easy": false,
+    "rank": 45
+  },
+  {
+    "code": "SS",
+    "name": "South Sudan",
+    "region": "Africa",
+    "easy": false,
+    "rank": 46
+  },
+  {
+    "code": "BI",
+    "name": "Burundi",
+    "region": "Africa",
+    "easy": false,
+    "rank": 47
+  },
+  {
+    "code": "DJ",
+    "name": "Djibouti",
+    "region": "Africa",
+    "easy": false,
+    "rank": 48
+  },
+  {
+    "code": "MR",
+    "name": "Mauritania",
+    "region": "Africa",
+    "easy": false,
+    "rank": 49
+  },
+  {
+    "code": "LS",
+    "name": "Lesotho",
+    "region": "Africa",
+    "easy": false,
+    "rank": 50
+  },
+  {
+    "code": "SZ",
+    "name": "Eswatini",
+    "region": "Africa",
+    "easy": false,
+    "rank": 51
+  },
+  {
+    "code": "KM",
+    "name": "Comoros",
+    "region": "Africa",
+    "easy": false,
+    "rank": 52
+  },
+  {
+    "code": "GW",
+    "name": "Guinea-Bissau",
+    "region": "Africa",
+    "easy": false,
+    "rank": 53
+  },
+  {
+    "code": "ST",
+    "name": "São Tomé and Príncipe",
+    "region": "Africa",
+    "easy": false,
+    "rank": 54
+  },
+  {
+    "code": "US",
+    "name": "United States",
+    "region": "Americas",
+    "easy": true,
+    "rank": 1,
+    "lookAlikes": [
+      "LR"
+    ]
+  },
+  {
+    "code": "CA",
+    "name": "Canada",
+    "region": "Americas",
+    "easy": true,
+    "rank": 2
+  },
+  {
+    "code": "MX",
+    "name": "Mexico",
+    "region": "Americas",
+    "easy": true,
+    "rank": 3,
+    "lookAlikes": [
+      "IT"
+    ]
+  },
+  {
+    "code": "BR",
+    "name": "Brazil",
+    "region": "Americas",
+    "easy": true,
+    "rank": 4
+  },
+  {
+    "code": "AR",
+    "name": "Argentina",
+    "region": "Americas",
+    "easy": true,
+    "rank": 5
+  },
+  {
+    "code": "CO",
+    "name": "Colombia",
+    "region": "Americas",
+    "easy": true,
+    "rank": 6,
+    "lookAlikes": [
+      "EC",
+      "VE"
+    ]
+  },
+  {
+    "code": "CL",
+    "name": "Chile",
+    "region": "Americas",
+    "easy": true,
+    "rank": 7
+  },
+  {
+    "code": "PE",
+    "name": "Peru",
+    "region": "Americas",
+    "easy": true,
+    "rank": 8
+  },
+  {
+    "code": "JM",
+    "name": "Jamaica",
+    "region": "Americas",
+    "easy": true,
+    "rank": 9
+  },
+  {
+    "code": "CU",
+    "name": "Cuba",
+    "region": "Americas",
+    "easy": true,
+    "rank": 10
+  },
+  {
+    "code": "VE",
+    "name": "Venezuela",
+    "region": "Americas",
+    "easy": true,
+    "rank": 11,
+    "lookAlikes": [
+      "CO",
+      "EC"
+    ]
+  },
+  {
+    "code": "UY",
+    "name": "Uruguay",
+    "region": "Americas",
+    "easy": true,
+    "rank": 12
+  },
+  {
+    "code": "EC",
+    "name": "Ecuador",
+    "region": "Americas",
+    "easy": false,
+    "rank": 13,
+    "lookAlikes": [
+      "CO",
+      "VE"
+    ]
+  },
+  {
+    "code": "BO",
+    "name": "Bolivia",
+    "region": "Americas",
+    "easy": false,
+    "rank": 14
+  },
+  {
+    "code": "PA",
+    "name": "Panama",
+    "region": "Americas",
+    "easy": false,
+    "rank": 15
+  },
+  {
+    "code": "CR",
+    "name": "Costa Rica",
+    "region": "Americas",
+    "easy": false,
+    "rank": 16
+  },
+  {
+    "code": "PY",
+    "name": "Paraguay",
+    "region": "Americas",
+    "easy": false,
+    "rank": 17
+  },
+  {
+    "code": "DO",
+    "name": "Dominican Republic",
+    "region": "Americas",
+    "easy": false,
+    "rank": 18
+  },
+  {
+    "code": "HT",
+    "name": "Haiti",
+    "region": "Americas",
+    "easy": false,
+    "rank": 19
+  },
+  {
+    "code": "BS",
+    "name": "Bahamas",
+    "region": "Americas",
+    "easy": false,
+    "rank": 20
+  },
+  {
+    "code": "GT",
+    "name": "Guatemala",
+    "region": "Americas",
+    "easy": false,
+    "rank": 21
+  },
+  {
+    "code": "HN",
+    "name": "Honduras",
+    "region": "Americas",
+    "easy": false,
+    "rank": 22,
+    "lookAlikes": [
+      "NI",
+      "SV"
+    ]
+  },
+  {
+    "code": "NI",
+    "name": "Nicaragua",
+    "region": "Americas",
+    "easy": false,
+    "rank": 23,
+    "lookAlikes": [
+      "HN",
+      "SV"
+    ]
+  },
+  {
+    "code": "SV",
+    "name": "El Salvador",
+    "region": "Americas",
+    "easy": false,
+    "rank": 24,
+    "lookAlikes": [
+      "HN",
+      "NI"
+    ]
+  },
+  {
+    "code": "TT",
+    "name": "Trinidad and Tobago",
+    "region": "Americas",
+    "easy": false,
+    "rank": 25
+  },
+  {
+    "code": "BB",
+    "name": "Barbados",
+    "region": "Americas",
+    "easy": false,
+    "rank": 26
+  },
+  {
+    "code": "BZ",
+    "name": "Belize",
+    "region": "Americas",
+    "easy": false,
+    "rank": 27
+  },
+  {
+    "code": "GY",
+    "name": "Guyana",
+    "region": "Americas",
+    "easy": false,
+    "rank": 28
+  },
+  {
+    "code": "SR",
+    "name": "Suriname",
+    "region": "Americas",
+    "easy": false,
+    "rank": 29
+  },
+  {
+    "code": "LC",
+    "name": "Saint Lucia",
+    "region": "Americas",
+    "easy": false,
+    "rank": 30
+  },
+  {
+    "code": "GD",
+    "name": "Grenada",
+    "region": "Americas",
+    "easy": false,
+    "rank": 31
+  },
+  {
+    "code": "DM",
+    "name": "Dominica",
+    "region": "Americas",
+    "easy": false,
+    "rank": 32
+  },
+  {
+    "code": "AG",
+    "name": "Antigua and Barbuda",
+    "region": "Americas",
+    "easy": false,
+    "rank": 33
+  },
+  {
+    "code": "KN",
+    "name": "Saint Kitts and Nevis",
+    "region": "Americas",
+    "easy": false,
+    "rank": 34
+  },
+  {
+    "code": "VC",
+    "name": "Saint Vincent and the Grenadines",
+    "region": "Americas",
+    "easy": false,
+    "rank": 35
+  },
+  {
+    "code": "CN",
+    "name": "China",
+    "region": "Asia",
+    "easy": true,
+    "rank": 1
+  },
+  {
+    "code": "JP",
+    "name": "Japan",
+    "region": "Asia",
+    "easy": true,
+    "rank": 2
+  },
+  {
+    "code": "IN",
+    "name": "India",
+    "region": "Asia",
+    "easy": true,
+    "rank": 3,
+    "lookAlikes": [
+      "NE"
+    ]
+  },
+  {
+    "code": "KR",
+    "name": "South Korea",
+    "region": "Asia",
+    "easy": true,
+    "rank": 4
+  },
+  {
+    "code": "TH",
+    "name": "Thailand",
+    "region": "Asia",
+    "easy": true,
+    "rank": 5
+  },
+  {
+    "code": "TR",
+    "name": "Turkey",
+    "region": "Asia",
+    "easy": true,
+    "rank": 6
+  },
+  {
+    "code": "SA",
+    "name": "Saudi Arabia",
+    "region": "Asia",
+    "easy": true,
+    "rank": 7
+  },
+  {
+    "code": "IL",
+    "name": "Israel",
+    "region": "Asia",
+    "easy": true,
+    "rank": 8
+  },
+  {
+    "code": "PH",
+    "name": "Philippines",
+    "region": "Asia",
+    "easy": true,
+    "rank": 9
+  },
+  {
+    "code": "VN",
+    "name": "Vietnam",
+    "region": "Asia",
+    "easy": true,
+    "rank": 10
+  },
+  {
+    "code": "ID",
+    "name": "Indonesia",
+    "region": "Asia",
+    "easy": true,
+    "rank": 11,
+    "lookAlikes": [
+      "MC",
+      "PL"
+    ]
+  },
+  {
+    "code": "PK",
+    "name": "Pakistan",
+    "region": "Asia",
+    "easy": true,
+    "rank": 12
+  },
+  {
+    "code": "MY",
+    "name": "Malaysia",
+    "region": "Asia",
+    "easy": true,
+    "rank": 13
+  },
+  {
+    "code": "SG",
+    "name": "Singapore",
+    "region": "Asia",
+    "easy": true,
+    "rank": 14
+  },
+  {
+    "code": "AE",
+    "name": "United Arab Emirates",
+    "region": "Asia",
+    "easy": true,
+    "rank": 15
+  },
+  {
+    "code": "NP",
+    "name": "Nepal",
+    "region": "Asia",
+    "easy": true,
+    "rank": 16
+  },
+  {
+    "code": "IR",
+    "name": "Iran",
+    "region": "Asia",
+    "easy": false,
+    "rank": 17
+  },
+  {
+    "code": "IQ",
+    "name": "Iraq",
+    "region": "Asia",
+    "easy": false,
+    "rank": 18
+  },
+  {
+    "code": "AF",
+    "name": "Afghanistan",
+    "region": "Asia",
+    "easy": false,
+    "rank": 19
+  },
+  {
+    "code": "KP",
+    "name": "North Korea",
+    "region": "Asia",
+    "easy": false,
+    "rank": 20
+  },
+  {
+    "code": "BD",
+    "name": "Bangladesh",
+    "region": "Asia",
+    "easy": false,
+    "rank": 21
+  },
+  {
+    "code": "LK",
+    "name": "Sri Lanka",
+    "region": "Asia",
+    "easy": false,
+    "rank": 22
+  },
+  {
+    "code": "QA",
+    "name": "Qatar",
+    "region": "Asia",
+    "easy": false,
+    "rank": 23,
+    "lookAlikes": [
+      "BH"
+    ]
+  },
+  {
+    "code": "MN",
+    "name": "Mongolia",
+    "region": "Asia",
+    "easy": false,
+    "rank": 24
+  },
+  {
+    "code": "KZ",
+    "name": "Kazakhstan",
+    "region": "Asia",
+    "easy": false,
+    "rank": 25
+  },
+  {
+    "code": "SY",
+    "name": "Syria",
+    "region": "Asia",
+    "easy": false,
+    "rank": 26
+  },
+  {
+    "code": "LB",
+    "name": "Lebanon",
+    "region": "Asia",
+    "easy": false,
+    "rank": 27
+  },
+  {
+    "code": "JO",
+    "name": "Jordan",
+    "region": "Asia",
+    "easy": false,
+    "rank": 28,
+    "lookAlikes": [
+      "PS"
+    ]
+  },
+  {
+    "code": "KH",
+    "name": "Cambodia",
+    "region": "Asia",
+    "easy": false,
+    "rank": 29
+  },
+  {
+    "code": "MM",
+    "name": "Myanmar",
+    "region": "Asia",
+    "easy": false,
+    "rank": 30
+  },
+  {
+    "code": "CY",
+    "name": "Cyprus",
+    "region": "Asia",
+    "easy": false,
+    "rank": 31
+  },
+  {
+    "code": "PS",
+    "name": "Palestine",
+    "region": "Asia",
+    "easy": false,
+    "rank": 32,
+    "lookAlikes": [
+      "JO"
+    ]
+  },
+  {
+    "code": "GE",
+    "name": "Georgia",
+    "region": "Asia",
+    "easy": false,
+    "rank": 33
+  },
+  {
+    "code": "AM",
+    "name": "Armenia",
+    "region": "Asia",
+    "easy": false,
+    "rank": 34
+  },
+  {
+    "code": "AZ",
+    "name": "Azerbaijan",
+    "region": "Asia",
+    "easy": false,
+    "rank": 35
+  },
+  {
+    "code": "KW",
+    "name": "Kuwait",
+    "region": "Asia",
+    "easy": false,
+    "rank": 36
+  },
+  {
+    "code": "OM",
+    "name": "Oman",
+    "region": "Asia",
+    "easy": false,
+    "rank": 37
+  },
+  {
+    "code": "YE",
+    "name": "Yemen",
+    "region": "Asia",
+    "easy": false,
+    "rank": 38
+  },
+  {
+    "code": "LA",
+    "name": "Laos",
+    "region": "Asia",
+    "easy": false,
+    "rank": 39
+  },
+  {
+    "code": "MV",
+    "name": "Maldives",
+    "region": "Asia",
+    "easy": false,
+    "rank": 40
+  },
+  {
+    "code": "BT",
+    "name": "Bhutan",
+    "region": "Asia",
+    "easy": false,
+    "rank": 41
+  },
+  {
+    "code": "BN",
+    "name": "Brunei",
+    "region": "Asia",
+    "easy": false,
+    "rank": 42
+  },
+  {
+    "code": "BH",
+    "name": "Bahrain",
+    "region": "Asia",
+    "easy": false,
+    "rank": 43,
+    "lookAlikes": [
+      "QA"
+    ]
+  },
+  {
+    "code": "UZ",
+    "name": "Uzbekistan",
+    "region": "Asia",
+    "easy": false,
+    "rank": 44
+  },
+  {
+    "code": "TL",
+    "name": "East Timor",
+    "region": "Asia",
+    "easy": false,
+    "rank": 45
+  },
+  {
+    "code": "KG",
+    "name": "Kyrgyzstan",
+    "region": "Asia",
+    "easy": false,
+    "rank": 46
+  },
+  {
+    "code": "TJ",
+    "name": "Tajikistan",
+    "region": "Asia",
+    "easy": false,
+    "rank": 47
+  },
+  {
+    "code": "TM",
+    "name": "Turkmenistan",
+    "region": "Asia",
+    "easy": false,
+    "rank": 48
+  },
+  {
+    "code": "GB",
+    "name": "United Kingdom",
+    "region": "Europe",
+    "easy": true,
+    "rank": 1
+  },
+  {
+    "code": "FR",
+    "name": "France",
+    "region": "Europe",
+    "easy": true,
+    "rank": 2
+  },
+  {
+    "code": "DE",
+    "name": "Germany",
+    "region": "Europe",
+    "easy": true,
+    "rank": 3
+  },
+  {
+    "code": "IT",
+    "name": "Italy",
+    "region": "Europe",
+    "easy": true,
+    "rank": 4,
+    "lookAlikes": [
+      "IE",
+      "MX"
+    ]
+  },
+  {
+    "code": "ES",
+    "name": "Spain",
+    "region": "Europe",
+    "easy": true,
+    "rank": 5
+  },
+  {
+    "code": "PT",
+    "name": "Portugal",
+    "region": "Europe",
+    "easy": true,
+    "rank": 6
+  },
+  {
+    "code": "NL",
+    "name": "Netherlands",
+    "region": "Europe",
+    "easy": true,
+    "rank": 7,
+    "lookAlikes": [
+      "LU"
+    ]
+  },
+  {
+    "code": "GR",
+    "name": "Greece",
+    "region": "Europe",
+    "easy": true,
+    "rank": 8
+  },
+  {
+    "code": "SE",
+    "name": "Sweden",
+    "region": "Europe",
+    "easy": true,
+    "rank": 9
+  },
+  {
+    "code": "NO",
+    "name": "Norway",
+    "region": "Europe",
+    "easy": true,
+    "rank": 10,
+    "lookAlikes": [
+      "IS"
+    ]
+  },
+  {
+    "code": "CH",
+    "name": "Switzerland",
+    "region": "Europe",
+    "easy": true,
+    "rank": 11
+  },
+  {
+    "code": "RU",
+    "name": "Russia",
+    "region": "Europe",
+    "easy": true,
+    "rank": 12,
+    "lookAlikes": [
+      "SI",
+      "SK"
+    ]
+  },
+  {
+    "code": "UA",
+    "name": "Ukraine",
+    "region": "Europe",
+    "easy": true,
+    "rank": 13
+  },
+  {
+    "code": "IE",
+    "name": "Ireland",
+    "region": "Europe",
+    "easy": true,
+    "rank": 14,
+    "lookAlikes": [
+      "CI",
+      "IT"
+    ]
+  },
+  {
+    "code": "PL",
+    "name": "Poland",
+    "region": "Europe",
+    "easy": true,
+    "rank": 15,
+    "lookAlikes": [
+      "ID",
+      "MC"
+    ]
+  },
+  {
+    "code": "BE",
+    "name": "Belgium",
+    "region": "Europe",
+    "easy": true,
+    "rank": 16
+  },
+  {
+    "code": "DK",
+    "name": "Denmark",
+    "region": "Europe",
+    "easy": true,
+    "rank": 17
+  },
+  {
+    "code": "FI",
+    "name": "Finland",
+    "region": "Europe",
+    "easy": true,
+    "rank": 18
+  },
+  {
+    "code": "AT",
+    "name": "Austria",
+    "region": "Europe",
+    "easy": true,
+    "rank": 19,
+    "lookAlikes": [
+      "LV"
+    ]
+  },
+  {
+    "code": "HR",
+    "name": "Croatia",
+    "region": "Europe",
+    "easy": true,
+    "rank": 20
+  },
+  {
+    "code": "IS",
+    "name": "Iceland",
+    "region": "Europe",
+    "easy": false,
+    "rank": 21,
+    "lookAlikes": [
+      "NO"
+    ]
+  },
+  {
+    "code": "CZ",
+    "name": "Czechia",
+    "region": "Europe",
+    "easy": false,
+    "rank": 22
+  },
+  {
+    "code": "HU",
+    "name": "Hungary",
+    "region": "Europe",
+    "easy": false,
+    "rank": 23
+  },
+  {
+    "code": "RO",
+    "name": "Romania",
+    "region": "Europe",
+    "easy": false,
+    "rank": 24,
+    "lookAlikes": [
+      "AD",
+      "MD",
+      "TD"
+    ]
+  },
+  {
+    "code": "VA",
+    "name": "Vatican City",
+    "region": "Europe",
+    "easy": false,
+    "rank": 25
+  },
+  {
+    "code": "MC",
+    "name": "Monaco",
+    "region": "Europe",
+    "easy": false,
+    "rank": 26,
+    "lookAlikes": [
+      "ID",
+      "PL"
+    ]
+  },
+  {
+    "code": "SK",
+    "name": "Slovakia",
+    "region": "Europe",
+    "easy": false,
+    "rank": 27,
+    "lookAlikes": [
+      "RU",
+      "SI"
+    ]
+  },
+  {
+    "code": "BG",
+    "name": "Bulgaria",
+    "region": "Europe",
+    "easy": false,
+    "rank": 28
+  },
+  {
+    "code": "RS",
+    "name": "Serbia",
+    "region": "Europe",
+    "easy": false,
+    "rank": 29
+  },
+  {
+    "code": "AL",
+    "name": "Albania",
+    "region": "Europe",
+    "easy": false,
+    "rank": 30
+  },
+  {
+    "code": "EE",
+    "name": "Estonia",
+    "region": "Europe",
+    "easy": false,
+    "rank": 31
+  },
+  {
+    "code": "LV",
+    "name": "Latvia",
+    "region": "Europe",
+    "easy": false,
+    "rank": 32,
+    "lookAlikes": [
+      "AT"
+    ]
+  },
+  {
+    "code": "LT",
+    "name": "Lithuania",
+    "region": "Europe",
+    "easy": false,
+    "rank": 33
+  },
+  {
+    "code": "SI",
+    "name": "Slovenia",
+    "region": "Europe",
+    "easy": false,
+    "rank": 34,
+    "lookAlikes": [
+      "RU",
+      "SK"
+    ]
+  },
+  {
+    "code": "BY",
+    "name": "Belarus",
+    "region": "Europe",
+    "easy": false,
+    "rank": 35
+  },
+  {
+    "code": "MT",
+    "name": "Malta",
+    "region": "Europe",
+    "easy": false,
+    "rank": 36
+  },
+  {
+    "code": "LU",
+    "name": "Luxembourg",
+    "region": "Europe",
+    "easy": false,
+    "rank": 37,
+    "lookAlikes": [
+      "NL"
+    ]
+  },
+  {
+    "code": "BA",
+    "name": "Bosnia and Herzegovina",
+    "region": "Europe",
+    "easy": false,
+    "rank": 38
+  },
+  {
+    "code": "ME",
+    "name": "Montenegro",
+    "region": "Europe",
+    "easy": false,
+    "rank": 39
+  },
+  {
+    "code": "MK",
+    "name": "North Macedonia",
+    "region": "Europe",
+    "easy": false,
+    "rank": 40
+  },
+  {
+    "code": "MD",
+    "name": "Moldova",
+    "region": "Europe",
+    "easy": false,
+    "rank": 41,
+    "lookAlikes": [
+      "AD",
+      "RO"
+    ]
+  },
+  {
+    "code": "AD",
+    "name": "Andorra",
+    "region": "Europe",
+    "easy": false,
+    "rank": 42,
+    "lookAlikes": [
+      "MD",
+      "RO"
+    ]
+  },
+  {
+    "code": "SM",
+    "name": "San Marino",
+    "region": "Europe",
+    "easy": false,
+    "rank": 43
+  },
+  {
+    "code": "LI",
+    "name": "Liechtenstein",
+    "region": "Europe",
+    "easy": false,
+    "rank": 44
+  },
+  {
+    "code": "AU",
+    "name": "Australia",
+    "region": "Oceania",
+    "easy": true,
+    "rank": 1,
+    "lookAlikes": [
+      "NZ"
+    ]
+  },
+  {
+    "code": "NZ",
+    "name": "New Zealand",
+    "region": "Oceania",
+    "easy": true,
+    "rank": 2,
+    "lookAlikes": [
+      "AU"
+    ]
+  },
+  {
+    "code": "FJ",
+    "name": "Fiji",
+    "region": "Oceania",
+    "easy": true,
+    "rank": 3
+  },
+  {
+    "code": "PG",
+    "name": "Papua New Guinea",
+    "region": "Oceania",
+    "easy": true,
+    "rank": 4
+  },
+  {
+    "code": "WS",
+    "name": "Samoa",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 5
+  },
+  {
+    "code": "TO",
+    "name": "Tonga",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 6
+  },
+  {
+    "code": "SB",
+    "name": "Solomon Islands",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 7
+  },
+  {
+    "code": "VU",
+    "name": "Vanuatu",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 8
+  },
+  {
+    "code": "KI",
+    "name": "Kiribati",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 9
+  },
+  {
+    "code": "PW",
+    "name": "Palau",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 10
+  },
+  {
+    "code": "FM",
+    "name": "Micronesia",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 11
+  },
+  {
+    "code": "MH",
+    "name": "Marshall Islands",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 12
+  },
+  {
+    "code": "NR",
+    "name": "Nauru",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 13
+  },
+  {
+    "code": "TV",
+    "name": "Tuvalu",
+    "region": "Oceania",
+    "easy": false,
+    "rank": 14
+  }
+]

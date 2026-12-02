@@ -5,13 +5,16 @@ from `game-core`; all strings come from `kid-copy`.
 
 ## Routes
 
-| Screen | Web route | Mobile (Expo Router) |
-|--------|-----------|----------------------|
-| Start | `/` | `app/index.tsx` |
-| Quiz | `/play` | `app/play.tsx` |
-| Summary | `/play/summary` | `app/summary.tsx` |
+| Screen | Web (single page `/`) | Mobile (Expo Router) |
+|--------|-----------------------|----------------------|
+| Start | `StartScreen` (no round / abandoned) | `app/index.tsx` |
+| Quiz | `PlayScreen` (created / question / feedback) | `app/play.tsx` |
+| Summary | `SummaryScreen` (finished) | `app/summary.tsx` |
 
-Round state lives in memory only; reloading `/play` without an active round returns to Start.
+Web: the quiz is one client-side page whose screen follows the round phase (`SoloApp`), so no
+server navigation happens mid-game and play keeps working offline (found by the offline e2e test:
+Next.js route changes fetch server data that is not available offline). Round state lives in
+memory only; reloading returns to Start.
 
 ## Start screen
 

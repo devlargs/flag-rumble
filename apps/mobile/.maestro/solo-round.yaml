@@ -1,0 +1,38 @@
+# Full solo round on a simulator/emulator, including background/resume (quickstart §4, T088).
+# Run: maestro test apps/mobile/.maestro/solo-round.yaml   (after `nx run mobile:run-ios` or run-android)
+# For the offline check, turn on airplane mode before running.
+appId: app.flagrumble.mobile
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: nickname
+- inputText: Mia
+- hideKeyboard
+- tapOn:
+    id: play
+- assertVisible: Question 1 of 10
+- assertVisible:
+    id: timer
+# Background the app mid-question; the timer must not run out while away.
+- pressKey: Home
+- waitForAnimationToEnd:
+    timeout: 3000
+- launchApp
+- assertVisible: Question 1 of 10
+- repeat:
+    times: 10
+    commands:
+      - tapOn:
+          id: answer-.*
+          index: 0
+      - assertVisible:
+          id: feedback
+      - tapOn:
+          id: next
+- assertVisible:
+    id: summary-screen
+- assertVisible: .*out of 10.*
+- tapOn:
+    id: play-again
+- assertVisible: Question 1 of 10

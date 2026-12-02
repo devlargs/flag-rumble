@@ -1,0 +1,42 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "module": "esnext",
+    "target": "es2022",
+    "lib": [
+      "es2022"
+    ],
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "isolatedModules": true,
+    "paths": {
+      "@flag-rumble/game-core": [
+        "./libs/game-core/src/index.ts"
+      ],
+      "@flag-rumble/flag-data": [
+        "./libs/flag-data/src/index.ts"
+      ],
+      "@flag-rumble/kid-copy": [
+        "./libs/kid-copy/src/index.ts"
+      ],
+      "@flag-rumble/flag-data/flags/*": [
+        "./libs/flag-data/assets/flags/*"
+      ]
+    }
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}

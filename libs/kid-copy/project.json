@@ -1,0 +1,36 @@
+{
+  "name": "kid-copy",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/kid-copy/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "type:copy"
+  ],
+  "// targets": "to see all targets run: nx show project kid-copy --web",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default"
+      ],
+      "options": {
+        "cwd": "libs/kid-copy",
+        "commands": [
+          "tsc -p tsconfig.lib.json --noEmit",
+          "tsc -p tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
+    },
+    "print": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "libs/kid-copy",
+        "command": "tsx scripts/print.ts"
+      }
+    }
+  }
+}

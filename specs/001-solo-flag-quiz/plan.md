@@ -87,7 +87,7 @@ specs/001-solo-flag-quiz/
 ```text
 apps/
 ├── web/                         # Next.js (App Router), PWA via Serwist
-│   ├── src/app/                 # page.tsx (Start), play/page.tsx, play/summary/page.tsx
+│   ├── src/app/                 # page.tsx → SoloApp (Start/Play/Summary screens by round phase)
 │   ├── src/features/solo/       # useRound hook (ticker, visibility→PAUSE/RESUME), screens, components
 │   ├── src/platform/            # localStorage ProfileStore, crypto seed
 │   └── public/flags/            # copied from libs/flag-data/assets at build

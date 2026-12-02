@@ -81,7 +81,7 @@ Constants: `QUESTIONS_PER_ROUND = 10`, `QUESTION_TIME_MS = 20_000`, `FEEDBACK_MS
 | `points` | number | Timed: `correct ? 100 + round(100 × remainingMs / 20000) : 0`; Relaxed: `correct ? 100 : 0`. |
 | `streakAfter` | number | Streak count after this answer. |
 | `milestone` | `3 \| 5 \| 10 \| null` | Set when `streakAfter` equals a milestone. |
-| `messageId` | `MessageId` | Key into `kid-copy` (e.g. `correct.3`, `miss.2`, `timeout.1`). |
+| `feedback` | `'correct' \| 'miss' \| 'timeout'` | Outcome only (`FeedbackKind`); no copy. Apps pass it to `kid-copy`. |
 
 ### RoundState
 
@@ -136,6 +136,7 @@ Invalid events return the same state object (no throw), so UI double-taps are ha
 | `v` | `1` | Schema version. |
 | `nickname` | string | Validated (1–12 chars, filtered). Replaced on edit. |
 | `settings` | RoundSettings | Last used. |
+| `muted` | boolean | Default `false`. Sound effects off when true. |
 
 Persisted by the app through the `ProfileStore` port; unknown/invalid stored data → treated as
 no profile.

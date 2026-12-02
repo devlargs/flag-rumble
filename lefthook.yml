@@ -1,0 +1,15 @@
+# Constitution VIII: Conventional Commits, conventional branches, CHANGELOG on every commit.
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}
+pre-commit:
+  commands:
+    changelog:
+      run: node tools/check-changelog-staged.mjs
+    branch-name:
+      run: node tools/check-branch-name.mjs
+pre-push:
+  commands:
+    branch-name:
+      run: node tools/check-branch-name.mjs

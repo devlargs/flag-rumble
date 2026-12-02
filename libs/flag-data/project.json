@@ -1,0 +1,49 @@
+{
+  "name": "flag-data",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/flag-data/src",
+  "projectType": "library",
+  "tags": [
+    "scope:shared",
+    "type:data"
+  ],
+  "// targets": "to see all targets run: nx show project flag-data --web",
+  "targets": {
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "default",
+        "^default"
+      ],
+      "options": {
+        "cwd": "libs/flag-data",
+        "commands": [
+          "tsc -p tsconfig.lib.json --noEmit",
+          "tsc -p tsconfig.spec.json --noEmit"
+        ],
+        "parallel": false
+      }
+    },
+    "copy-web-flags": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/assets/flags/*.svg",
+        "{projectRoot}/scripts/copy-web-flags.ts"
+      ],
+      "outputs": [
+        "{workspaceRoot}/apps/web/public/flags"
+      ],
+      "options": {
+        "command": "tsx libs/flag-data/scripts/copy-web-flags.ts"
+      }
+    },
+    "gen-mobile-assets": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "tsx libs/flag-data/scripts/gen-mobile-assets.ts"
+      }
+    }
+  }
+}
