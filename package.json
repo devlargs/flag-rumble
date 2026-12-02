@@ -18,7 +18,7 @@
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
     "typecheck": "nx run-many -t typecheck",
-    "prepare": "lefthook install",
+    "prepare": "lefthook install || true",
     "format": "prettier --write ."
   },
   "devDependencies": {
