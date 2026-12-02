@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { battleEnabled, createRoom, emailLink, joinRoom, newPlayer, playBattle } from './battle-support';
+import { battleEnabled, createRoom, emailLink, expectAccessible, joinRoom, newPlayer, playBattle } from './battle-support';
 
 const PASSWORD = 'flags-are-fun-42';
 
@@ -28,6 +28,7 @@ test.describe('Optional accounts (Story 5)', () => {
     await ana.getByLabel('Your name').fill('Ana');
     const create = ana.getByRole('button', { name: 'Create account' });
     await expect(create).toBeDisabled();
+    await expectAccessible(ana);
     await ana.getByLabel("I'm 13 or older").check();
     await create.click();
     await expect(ana.getByText('Check your email to save your battles')).toBeVisible({ timeout: 15_000 });
@@ -55,6 +56,7 @@ test.describe('Optional accounts (Story 5)', () => {
     await expect(history).not.toContainText('@');
     await expect(ana.getByText('Played', { exact: true }).locator('..')).toContainText('1');
     await expect(ana.getByText('Wins', { exact: true }).locator('..')).toContainText('1');
+    await expectAccessible(ana);
 
     // Delete: wrong password first, then the right one.
     await ana.getByRole('button', { name: 'Delete my account' }).click();

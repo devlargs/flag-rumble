@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { answer, battleEnabled, createRoom, flagCode, joinRoom, newPlayer, runSweep } from './battle-support';
+import { answer, battleEnabled, expectAccessible, createRoom, flagCode, joinRoom, newPlayer, runSweep } from './battle-support';
 
 test.describe('1v1 battle: play (Story 2)', () => {
   test.skip(!battleEnabled, 'needs local Supabase (BATTLE_E2E=1)');
@@ -17,12 +17,14 @@ test.describe('1v1 battle: play (Story 2)', () => {
       await expect(host.getByText(`Question ${i} of 10`).first()).toBeVisible({ timeout: 15_000 });
       const [a, b] = await Promise.all([flagCode(host), flagCode(guest)]);
       expect(a).toBe(b);
+      if (i === 1) await expectAccessible(host);
       await answer(host, true);
       await expect(host.getByText('Waiting for Mia…')).toBeVisible();
       await expect(guest.getByText('Answered')).toBeVisible();
       await answer(guest, i % 2 === 0);
       await expect(host.getByText(/^This is /)).toBeVisible();
       await expect(guest.getByText(/^This is /)).toBeVisible();
+      if (i === 1) await expectAccessible(guest);
     }
 
     await expect(host.getByText('You won! Great flags!')).toBeVisible({ timeout: 15_000 });

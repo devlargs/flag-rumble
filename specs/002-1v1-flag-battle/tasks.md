@@ -259,7 +259,7 @@ history, then delete the account (wrong password refused; right password removes
 - [ ] T090 [P] Tone review of all new `battle.*` and `account.*` copy with a parent/child reader (SC-009); update `libs/kid-copy/src/messages.en.ts`
 - [X] T091 [P] Anti-cheat checks from quickstart.md §7 as an automated test in `supabase/functions/battle/anticheat.test.ts` (SC-005)
 - [X] T092 [P] Update `README.md` with local Supabase setup, required env vars (names only) and the owner-supplied values (Supabase URL/keys, web domain, Apple Team ID, Android SHA-256), stressing that `supabase login` is never needed
-- [ ] T093 Run `node tools/check-forbidden-deps.mjs`, `npm run lint`, `npm run typecheck` and `npm run test`; add the final `CHANGELOG.md` entries under `## [Unreleased]`
+- [X] T093 Run `node tools/check-forbidden-deps.mjs`, `npm run lint`, `npm run typecheck` and `npm run test`; add the final `CHANGELOG.md` entries under `## [Unreleased]`
 
 ---
 

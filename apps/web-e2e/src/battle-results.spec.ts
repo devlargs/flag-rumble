@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { battleEnabled, createRoom, joinRoom, newPlayer, playBattle } from './battle-support';
+import { battleEnabled, createRoom, expectAccessible, joinRoom, newPlayer, playBattle } from './battle-support';
 
 test.describe('1v1 battle: results and rematch (Story 3)', () => {
   test.skip(!battleEnabled, 'needs local Supabase (BATTLE_E2E=1)');
@@ -17,6 +17,7 @@ test.describe('1v1 battle: results and rematch (Story 3)', () => {
     const tie = "It's a tie! You both did great!";
     await expect(host.getByText(tie)).toBeVisible();
     await expect(guest.getByText(tie)).toBeVisible();
+    await expectAccessible(host);
     for (const page of [host, guest]) {
       await expect(page.getByText('0 out of 10')).toHaveCount(2);
       await expect(page.getByText(/Guest$/)).toHaveCount(2);

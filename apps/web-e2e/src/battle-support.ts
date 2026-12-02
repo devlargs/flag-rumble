@@ -1,5 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
 import { expect, type Browser, type Page } from '@playwright/test';
 
 /** Battle tests need local Supabase (`supabase start` + `functions serve`) and BATTLE_E2E=1. */
@@ -101,4 +102,11 @@ export async function emailLink(to: string, contains: string): Promise<string> {
     await new Promise((r) => setTimeout(r, 500));
   }
   throw new Error(`no email for ${to}`);
+}
+
+/** No serious or critical WCAG 2.1 AA problems on the current screen. */
+export async function expectAccessible(page: Page): Promise<void> {
+  const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+  expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);
 }

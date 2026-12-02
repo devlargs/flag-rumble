@@ -91,9 +91,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rejoin, a 35 s offline forfeit, both players offline cancelled by the sweep, a tie, rematch and
   a friend leaving, host settings (Europe/Hard flags only), and accounts (13+ gate, play before
   confirming, email confirmation via Mailpit, saved history, delete with wrong then right password).
+- Accessibility checks (axe, WCAG 2.1 AA) on the battle, results and account screens.
 
 ### Changed
 
+- Mobile secondary buttons are now at least 48 pt tall (was 44 pt), matching the battle
+  screens' touch-target size.
 - `.gitignore`: ignore the local `credentials-for-claude.md` handover file, the generated Supabase
   `game-core` bundle and `supabase/.env.local`.
 - Constitution v2.1.0: allows a direct-to-`staging` workflow (local test + typecheck before push,

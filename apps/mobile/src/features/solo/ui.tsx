@@ -129,6 +129,6 @@ export const ui = StyleSheet.create({
 const styles = StyleSheet.create({
   pushFace: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg },
   pushText: { fontFamily: fonts.extrabold, fontSize: sizes.textLg, color: colors.ink },
-  softFace: { minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.md },
+  softFace: { minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.md },
   softText: { fontFamily: fonts.bold, fontSize: sizes.textMd, color: colors.ink },
 });
