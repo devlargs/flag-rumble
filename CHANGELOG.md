@@ -126,6 +126,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Security (web): every page now sends a Content-Security-Policy (only this site and the Supabase
+  project, no framing), plus `X-Frame-Options: DENY`, `nosniff`, a strict Referrer-Policy and a
+  Permissions-Policy that turns off camera, microphone and location. `X-Powered-By` is gone. The
+  account page can no longer be framed by another site (#7).
 - Web and mobile: a screen that throws while rendering now shows a friendly "Uh-oh! This screen
   got mixed up." card with Try again and Go home, instead of a blank or red screen. A battle crash
   on web stays inside `/battle`, so solo play keeps working. Errors are only logged on the device
