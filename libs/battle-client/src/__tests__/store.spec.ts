@@ -116,6 +116,17 @@ describe('battle store', () => {
     expect(n).toBeGreaterThan(0);
     off();
   });
+
+  it('loadRoom re-attaches to the same room after dispose (screen remount)', async () => {
+    const { server, store, t } = setup();
+    await store.createRoom('Ana');
+    store.dispose();
+    expect(await store.loadRoom('room-1')).toBe(true);
+    server.actAs('guest-uid');
+    await server.api.joinRoom('ABC234', 'Mia');
+    await t.advance(1);
+    expect(store.getState().snapshot!.seats.guest!.nickname).toBe('Mia');
+  });
 });
 
 describe('helpers', () => {

@@ -1148,3 +1148,25 @@
     animation-duration: 120ms;
   }
 }
+
+/* Battle entry points on the start screen (1v1 battle, T039) */
+.battleEntries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-md);
+}
+
+.battleEntries a {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+}
+
+.pushBattle {
+  --btn-face: var(--color-cyan-tint);
+  --btn-edge: var(--color-cyan);
+  --btn-cast: transparent;
+  min-height: 56px;
+  font-size: var(--text-md);
+}

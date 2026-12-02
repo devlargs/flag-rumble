@@ -1,7 +1,7 @@
 export interface BattleConfigInput {
-  readonly supabaseUrl?: string | null;
-  readonly anonKey?: string | null;
-  readonly webOrigin?: string | null;
+  readonly supabaseUrl?: string | null | undefined;
+  readonly anonKey?: string | null | undefined;
+  readonly webOrigin?: string | null | undefined;
 }
 
 export type BattleConfig =

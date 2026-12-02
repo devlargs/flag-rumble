@@ -73,6 +73,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `battle-client` library: config, typed API client, Supabase auth (guest sessions, sign-up,
   log in/out, delete), clock sync, private Realtime channel with version ordering, and an
   observable battle store with heartbeats, deadline ticks and foreground resume.
+- Web 1v1 battles: "Battle a Friend" / "Join a Battle" / "Account" on the start screen, create
+  and join screens (share links pre-fill the code), waiting room with share/copy and host
+  settings, synced battle screen with server-timed questions and reveals, results with missed
+  flags and rematch, account screen (13+ sign-up, log in/out, stats, history, delete), email
+  confirmation page, `.well-known` files for iPhone/Android links, and an offline gate. Battle
+  copy added to `kid-copy`. Battle pages are not precached by the service worker.
 - Mobile app linked to its EAS project (`extra.eas.projectId`, owner `devlargs`).
 
 ### Changed

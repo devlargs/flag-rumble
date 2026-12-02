@@ -84,6 +84,7 @@ export function createBattleStore(deps: StoreDeps) {
   let tickHandle: unknown = null;
   let tickFor: number | null = null;
   let lastSnapshotAt = 0;
+  let attachedTo: string | null = null;
   const lifecycleOff: (() => void)[] = [];
 
   function set(patch: Partial<BattleState>): void {
@@ -139,6 +140,7 @@ export function createBattleStore(deps: StoreDeps) {
   }
 
   function detach(): void {
+    attachedTo = null;
     unsubscribeChannel?.();
     unsubscribeChannel = null;
     if (heartbeatHandle !== null) timers.clearInterval(heartbeatHandle);
@@ -151,6 +153,7 @@ export function createBattleStore(deps: StoreDeps) {
 
   function attach(roomId: string): void {
     detach();
+    attachedTo = roomId;
     unsubscribeChannel = deps.transport.subscribe(
       roomId,
       (s) => apply(s),
@@ -215,7 +218,14 @@ export function createBattleStore(deps: StoreDeps) {
       return enter(await deps.api.joinRoom(code, nickname), null);
     },
     async loadRoom(roomId: string): Promise<boolean> {
-      if (state.roomId === roomId && state.snapshot) return true;
+      if (state.roomId === roomId && state.snapshot) {
+        // Same room (e.g. after navigating from Create/Join): make sure we're still listening.
+        if (attachedTo !== roomId) {
+          attach(roomId);
+          void refresh();
+        }
+        return true;
+      }
       set({ ...INITIAL, status: 'loading', roomId });
       const res = await deps.api.getRoom(roomId);
       return enter(res, null);

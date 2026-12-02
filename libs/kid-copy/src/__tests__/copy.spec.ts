@@ -2,7 +2,17 @@ import { allStrings, feedbackLine, format, messages, streakLine } from '../index
 
 const BANNED = ['wrong', 'fail', 'failed', 'bad', 'lose', 'lost', 'loser', 'oops', 'incorrect'];
 const hasWord = (text: string, word: string) => new RegExp(`\\b${word}\\b`, 'i').test(text);
-const gentleFamilies = ['feedback.miss', 'feedback.timeout', 'summary'];
+const gentleFamilies = [
+  'feedback.miss',
+  'feedback.timeout',
+  'summary',
+  // SC-009: battle lines a player sees when they don't win
+  'battle.result.encourage',
+  'battle.result.friendLeft',
+  'battle.reveal',
+  'battle.away',
+  'battle.cancelled',
+];
 
 const wordCount = (s: string) =>
   s.replace(/\{\w+\}/g, 'X').split(/\s+/).filter((w) => /\p{L}|\d|X/u.test(w)).length;
@@ -22,7 +32,14 @@ describe('kid-copy tone rules (FR-017, FR-018, SC-006)', () => {
     },
   );
 
-  it.each(allStrings().filter(([p]) => p.startsWith('feedback') || p.startsWith('streak')))(
+  it.each(
+    allStrings().filter(
+      ([p]) =>
+        p.startsWith('feedback') ||
+        p.startsWith('streak') ||
+        ['battle.reveal', 'battle.answered', 'battle.away', 'battle.result.encourage', 'battle.countdown'].some((f) => p.startsWith(f)),
+    ),
+  )(
     '%s is at most 8 words',
     (_path, text) => {
       expect(wordCount(text)).toBeLessThanOrEqual(8);
