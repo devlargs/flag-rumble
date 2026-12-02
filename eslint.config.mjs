@@ -47,6 +47,11 @@ function sharedLibRules(restricted) {
         '@typescript-eslint/no-non-null-assertion': 'error',
       },
     },
+    {
+      // Tests read deep into known state; `!` keeps them short.
+      files: ['**/__tests__/**/*.ts', '**/*.spec.ts'],
+      rules: { '@typescript-eslint/no-non-null-assertion': 'off' },
+    },
   ];
 }
 

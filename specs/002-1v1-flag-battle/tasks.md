@@ -62,11 +62,11 @@ app wiring that every story needs.
 
 ### game-core battle foundations
 
-- [ ] T009 Create `libs/game-core/src/battle/constants.ts` with `BATTLE_QUESTIONS`, `COUNTDOWN_MS`, `SHOW_LEAD_MS`, `REVEAL_MS`, `AWAY_AFTER_MS`, `FORFEIT_AFTER_MS`, `MAX_LATENCY_ALLOWANCE_MS`, `ROOM_IDLE_MS`, `ROOM_CODE_ALPHABET`, `ROOM_CODE_LENGTH` per contracts/game-core-battle-api.md
-- [ ] T010 Create `libs/game-core/src/battle/types.ts` with `BattleSettings`, `SeatRole`, `SeatKind`, `Seat`, `BattleQuestion`, `BattleAnswer`, `Battle`, `BattlePhase`, `BattleResult` (reason `completed|forfeit|cancelled`, outcome nullable), `Room` (incl. `closedReason`, `lastEvent`, `version`), `RoomCode`, `BattleEvent`, `BattleError`, `BattleStep` and `RoomSnapshot` v1, per data-model.md §1 and contracts/realtime-events.md
-- [ ] T011 [P] Write tests for B1 (room-code alphabet, length, `normalizeRoomCode`) in `libs/game-core/src/battle/__tests__/roomCode.spec.ts`
-- [ ] T012 [P] Implement `generateRoomCode` and `normalizeRoomCode` in `libs/game-core/src/battle/roomCode.ts`
-- [ ] T013 Create `libs/game-core/src/battle/index.ts` and re-export it from `libs/game-core/src/index.ts`; confirm `nx lint game-core` still forbids Supabase/platform imports
+- [X] T009 Create `libs/game-core/src/battle/constants.ts` with `BATTLE_QUESTIONS`, `COUNTDOWN_MS`, `SHOW_LEAD_MS`, `REVEAL_MS`, `AWAY_AFTER_MS`, `FORFEIT_AFTER_MS`, `MAX_LATENCY_ALLOWANCE_MS`, `ROOM_IDLE_MS`, `ROOM_CODE_ALPHABET`, `ROOM_CODE_LENGTH` per contracts/game-core-battle-api.md
+- [X] T010 Create `libs/game-core/src/battle/types.ts` with `BattleSettings`, `SeatRole`, `SeatKind`, `Seat`, `BattleQuestion`, `BattleAnswer`, `Battle`, `BattlePhase`, `BattleResult` (reason `completed|forfeit|cancelled`, outcome nullable), `Room` (incl. `closedReason`, `lastEvent`, `version`), `RoomCode`, `BattleEvent`, `BattleError`, `BattleStep` and `RoomSnapshot` v1, per data-model.md §1 and contracts/realtime-events.md
+- [X] T011 [P] Write tests for B1 (room-code alphabet, length, `normalizeRoomCode`) in `libs/game-core/src/battle/__tests__/roomCode.spec.ts`
+- [X] T012 [P] Implement `generateRoomCode` and `normalizeRoomCode` in `libs/game-core/src/battle/roomCode.ts`
+- [X] T013 Create `libs/game-core/src/battle/index.ts` and re-export it from `libs/game-core/src/index.ts`; confirm `nx lint game-core` still forbids Supabase/platform imports
 
 ### Database and RLS
 
@@ -114,13 +114,13 @@ code gets "can't find", and the Start button is available to the host only once 
 
 ### Tests for User Story 1
 
-- [ ] T033 [P] [US1] Write tests for B2 (JOIN errors: full, closed, bad nickname) and B14 (host leave closes; guest leave frees the seat, keeps the code, restarts expiry, sets `lastEvent`) in `libs/game-core/src/battle/__tests__/room.spec.ts`
+- [X] T033 [P] [US1] Write tests for B2 (JOIN errors: full, closed, bad nickname) and B14 (host leave closes; guest leave frees the seat, keeps the code, restarts expiry, sets `lastEvent`) in `libs/game-core/src/battle/__tests__/room.spec.ts`
 - [ ] T034 [P] [US1] Write handler tests for `POST /rooms`, `POST /rooms/join` (incl. rejoin by the same uid, `RATE_LIMITED` after 10 failures/min), `GET /rooms/:id` (`NOT_MEMBER`) and `POST /rooms/:id/leave` in `supabase/functions/battle/rooms.test.ts`
 
 ### Implementation for User Story 1
 
-- [ ] T035 [US1] Implement `createRoom` and the reducer cases `JOIN`, `LEAVE` (waiting phase), `HEARTBEAT` and `SWEEP` (waiting expiry) in `libs/game-core/src/battle/reducer.ts`
-- [ ] T036 [US1] Implement `toSnapshot(room, now)` for the waiting phase (seat views, settings, `lastEvent`, `closedReason`; no `userId`) in `libs/game-core/src/battle/snapshot.ts`
+- [X] T035 [US1] Implement `createRoom` and the reducer cases `JOIN`, `LEAVE` (waiting phase), `HEARTBEAT` and `SWEEP` (waiting expiry) in `libs/game-core/src/battle/reducer.ts`
+- [X] T036 [US1] Implement `toSnapshot(room, now)` for the waiting phase (seat views, settings, `lastEvent`, `closedReason`; no `userId`) in `libs/game-core/src/battle/snapshot.ts`
 - [ ] T037 [US1] Implement handlers `POST /rooms` (unique code with 5 retries, `shareUrl = ${WEB_ORIGIN}/join/<CODE>`), `POST /rooms/join` (normalize code, rate limit via `join_attempts`, rejoin), `GET /rooms/:id` and `POST /rooms/:id/leave` in `supabase/functions/battle/handlers.ts`, broadcasting after each change
 - [ ] T038 [US1] Add `createRoom`, `joinRoom`, `leaveRoom` and `loadRoom` actions to `libs/battle-client/src/store.ts`, including `myRole` tracking and a "You" label helper
 - [ ] T039 [P] [US1] Build the web Home entry buttons ("Battle a Friend", "Join a Battle") in the existing start screen under `apps/web/src/features/solo/`, linking to `/battle` and `/join`
@@ -148,18 +148,18 @@ player for 15 s (rejoins) and for 35 s (forfeit), and drop both for 35 s (cancel
 
 ### Tests for User Story 2
 
-- [ ] T047 [P] [US2] Write tests for B3 (`START` needs host and guest), B4 (10 unique questions from the pool, same for both), B5 (countdown → question with `showAt = now + SHOW_LEAD_MS`) and B11 (`TICK` before a deadline is a no-op and idempotent) in `libs/game-core/src/battle/__tests__/start.spec.ts`
-- [ ] T048 [P] [US2] Write tests for B6 (second answer rejected), B7 (close on both answered or deadline; missing answers count as 0) and B8 (points match solo `pointsFor`) in `libs/game-core/src/battle/__tests__/answer.spec.ts`
-- [ ] T049 [P] [US2] Write fast-check property tests for B9 (`clampElapsed` bounds and the `late` rule) in `libs/game-core/src/battle/__tests__/latency.spec.ts`
-- [ ] T050 [P] [US2] Write fast-check property tests for B10 (no correct-answer field, `picked`, `seed` or `userId` before the reveal, over random event sequences) and B17 (seat-neutral snapshot) in `libs/game-core/src/battle/__tests__/snapshot.spec.ts`
-- [ ] T051 [P] [US2] Write tests for B13 (single seat away for more than 30 s or `LEAVE` while playing → forfeit) and B18 (both away for more than 30 s → cancelled, checked first) in `libs/game-core/src/battle/__tests__/connection.spec.ts`
+- [X] T047 [P] [US2] Write tests for B3 (`START` needs host and guest), B4 (10 unique questions from the pool, same for both), B5 (countdown → question with `showAt = now + SHOW_LEAD_MS`) and B11 (`TICK` before a deadline is a no-op and idempotent) in `libs/game-core/src/battle/__tests__/start.spec.ts`
+- [X] T048 [P] [US2] Write tests for B6 (second answer rejected), B7 (close on both answered or deadline; missing answers count as 0) and B8 (points match solo `pointsFor`) in `libs/game-core/src/battle/__tests__/answer.spec.ts`
+- [X] T049 [P] [US2] Write fast-check property tests for B9 (`clampElapsed` bounds and the `late` rule) in `libs/game-core/src/battle/__tests__/latency.spec.ts`
+- [X] T050 [P] [US2] Write fast-check property tests for B10 (no correct-answer field, `picked`, `seed` or `userId` before the reveal, over random event sequences) and B17 (seat-neutral snapshot) in `libs/game-core/src/battle/__tests__/snapshot.spec.ts`
+- [X] T051 [P] [US2] Write tests for B13 (single seat away for more than 30 s or `LEAVE` while playing → forfeit) and B18 (both away for more than 30 s → cancelled, checked first) in `libs/game-core/src/battle/__tests__/connection.spec.ts`
 - [ ] T052 [P] [US2] Write handler tests for `start`, `answer` (incl. `accepted: false` when late, `ALREADY_ANSWERED`), `tick` (idempotent, version conflict retry) and the `sweep` secret check in `supabase/functions/battle/play.test.ts`
 
 ### Implementation for User Story 2
 
-- [ ] T053 [US2] Implement `clampElapsed` in `libs/game-core/src/battle/latency.ts` and `seatConnection` / `nextDeadline` helpers in `libs/game-core/src/battle/selectors.ts`
-- [ ] T054 [US2] Implement reducer cases `START` (uses `buildPool` + `generateQuestions` with the solo top-up rule), `ANSWER`, `TICK` (countdown → question, question close, reveal → next question, last reveal → finished), `SET_RTT`, forfeit and cancel checks (in `TICK`/`SWEEP`), and `LEAVE` while playing in `libs/game-core/src/battle/reducer.ts`
-- [ ] T055 [US2] Extend `toSnapshot` in `libs/game-core/src/battle/snapshot.ts` for countdown, question (flag, choices, `showAt`, `closesAt`, `answered` flags only) and reveal (answer, picks, correct, points, scores)
+- [X] T053 [US2] Implement `clampElapsed` in `libs/game-core/src/battle/latency.ts` and `seatConnection` / `nextDeadline` helpers in `libs/game-core/src/battle/selectors.ts`
+- [X] T054 [US2] Implement reducer cases `START` (uses `buildPool` + `generateQuestions` with the solo top-up rule), `ANSWER`, `TICK` (countdown → question, question close, reveal → next question, last reveal → finished), `SET_RTT`, forfeit and cancel checks (in `TICK`/`SWEEP`), and `LEAVE` while playing in `libs/game-core/src/battle/reducer.ts`
+- [X] T055 [US2] Extend `toSnapshot` in `libs/game-core/src/battle/snapshot.ts` for countdown, question (flag, choices, `showAt`, `closesAt`, `answered` flags only) and reveal (answer, picks, correct, points, scores)
 - [ ] T056 [US2] Implement handlers `POST /rooms/:id/start`, `/answer` (stores `battle_answers` row, uses the seat's RTT), `/tick` and `POST /sweep` (loops over due rooms) in `supabase/functions/battle/handlers.ts`
 - [ ] T057 [US2] Create migration `supabase/migrations/<ts>_cron.sql`: enable `pg_cron`, `pg_net`, `supabase_vault`; schedule `battle_sweep` every minute calling `/functions/v1/battle/sweep` with the vault secret; daily `join_attempts` cleanup; hourly hard-delete of `closed` rooms older than 24 h
 - [ ] T058 [US2] Add `start` and `answer` actions to `libs/battle-client/src/store.ts`, measuring `clientElapsedMs` from local render at `showAt` (via `serverNow()`), and add away/cancelled/forfeit state mapping
@@ -182,12 +182,12 @@ Rematch on both and a new battle starts with new flags; if one leaves, the other
 
 ### Tests for User Story 3
 
-- [ ] T063 [P] [US3] Write tests for B12 (`decideOutcome`: score, then correct count, then tie; result after the 10th reveal) and B15 (rematch only when both request; new seed, same settings, `number + 1`) in `libs/game-core/src/battle/__tests__/result.spec.ts`
+- [X] T063 [P] [US3] Write tests for B12 (`decideOutcome`: score, then correct count, then tie; result after the 10th reveal) and B15 (rematch only when both request; new seed, same settings, `number + 1`) in `libs/game-core/src/battle/__tests__/result.spec.ts`
 - [ ] T064 [P] [US3] Write handler tests for `POST /rooms/:id/rematch` and finished-room idle expiry (B16) in `supabase/functions/battle/rematch.test.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T065 [US3] Implement `decideOutcome` and missed-flag lists in `libs/game-core/src/battle/outcome.ts`, and the `REQUEST_REMATCH` and finished-room `SWEEP` cases in `libs/game-core/src/battle/reducer.ts`
+- [X] T065 [US3] Implement `decideOutcome` and missed-flag lists in `libs/game-core/src/battle/outcome.ts`, and the `REQUEST_REMATCH` and finished-room `SWEEP` cases in `libs/game-core/src/battle/reducer.ts`
 - [ ] T066 [US3] Implement `POST /rooms/:id/rematch` in `supabase/functions/battle/handlers.ts` and the `rematch` action in `libs/battle-client/src/store.ts`
 - [ ] T067 [P] [US3] Build the web results view `apps/web/src/features/battle/ResultsScreen.tsx`: nicknames, scores, "X out of 10", winner/tie celebration (reduced motion → static badge), encouraging copy, forfeit and cancelled messages, "Flags to learn", Rematch with "Wants a rematch!" badge, Home and New battle
 - [ ] T068 [P] [US3] Build the mobile results view `apps/mobile/src/features/battle/ResultsScreen.tsx` with the same behavior
@@ -207,7 +207,7 @@ in the battle is European.
 
 ### Tests for User Story 4
 
-- [ ] T070 [P] [US4] Write tests for `SET_SETTINGS` (host only; `NOT_HOST` for the guest; only while waiting or finished) and pool use for a non-World region in `libs/game-core/src/battle/__tests__/settings.spec.ts`
+- [X] T070 [P] [US4] Write tests for `SET_SETTINGS` (host only; `NOT_HOST` for the guest; only while waiting or finished) and pool use for a non-World region in `libs/game-core/src/battle/__tests__/settings.spec.ts`
 
 ### Implementation for User Story 4
 

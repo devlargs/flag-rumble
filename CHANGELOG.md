@@ -60,6 +60,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 1v1 battle setup: `@flag-rumble/battle-client` library, `supabase/` Nx project (config,
   game-core bundling for the Edge Function), env examples, Supabase import boundaries in ESLint,
   a Supabase CI job, CI on `staging` pushes, and a staging deploy workflow driven by repo secrets.
+- `game-core` battle engine: room codes, a pure battle reducer (join, leave, settings, start,
+  answers with latency-fair scoring, timed ticks, forfeit/cancel, rematch, sweep) and a
+  seat-neutral snapshot that hides answers until the reveal, with tests for B1–B18.
 - Mobile app linked to its EAS project (`extra.eas.projectId`, owner `devlargs`).
 
 ### Changed
