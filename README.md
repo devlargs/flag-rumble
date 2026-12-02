@@ -31,11 +31,15 @@ pnpm install          # also installs git hooks (lefthook)
 ## Run
 
 ```bash
-pnpm exec nx dev web                  # http://localhost:3000 (no offline support in dev)
-pnpm exec nx build web && pnpm exec nx start web   # production build with offline support
-pnpm exec nx start mobile             # Expo dev server
-cd apps/mobile && npx expo run:ios    # or run:android — native dev build on a simulator
+pnpm app              # pick a platform from a menu
+pnpm web              # web dev server, http://localhost:3000 (no offline support in dev)
+pnpm web:prod         # production web build + server, works offline
+pnpm ios              # build and launch on the iOS Simulator (needs Xcode)
+pnpm android          # build and launch on an Android emulator/device (needs Android SDK)
+pnpm app mobile       # Expo dev server only, for an already-installed dev build
 ```
+
+Extra arguments are passed through, e.g. `pnpm ios --device "iPhone 17 Pro"`.
 
 ## Test
 

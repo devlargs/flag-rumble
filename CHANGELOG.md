@@ -39,6 +39,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   no-external-requests Playwright tests; mobile accessibility tests; a Maestro flow; a
   forbidden-dependency check (ads, trackers, chat SDKs); 90% coverage gate for `game-core`.
 - README with setup, run and test commands.
+- `pnpm app` launcher (menu) plus `pnpm web`, `pnpm web:prod`, `pnpm ios` and `pnpm android`
+  shortcuts.
 
 ### Changed
 

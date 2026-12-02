@@ -8,6 +8,11 @@
     "node": ">=24"
   },
   "scripts": {
+    "app": "node tools/run-app.mjs",
+    "web": "node tools/run-app.mjs web",
+    "web:prod": "node tools/run-app.mjs web:prod",
+    "ios": "node tools/run-app.mjs ios",
+    "android": "node tools/run-app.mjs android",
     "test": "nx run-many -t test",
     "lint": "nx run-many -t lint",
     "typecheck": "nx run-many -t typecheck",
