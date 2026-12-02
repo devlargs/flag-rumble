@@ -70,6 +70,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   start, server-scored answers, deadline ticks, rematch, clock sync, the cron sweep, and account
   routes (13+ sign-up that converts the guest session, password reset, profile, stats, history,
   in-app account deletion). History and totals are saved only for confirmed accounts.
+- `battle-client` library: config, typed API client, Supabase auth (guest sessions, sign-up,
+  log in/out, delete), clock sync, private Realtime channel with version ordering, and an
+  observable battle store with heartbeats, deadline ticks and foreground resume.
 - Mobile app linked to its EAS project (`extra.eas.projectId`, owner `devlargs`).
 
 ### Changed

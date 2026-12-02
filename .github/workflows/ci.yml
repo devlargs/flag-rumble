@@ -43,7 +43,10 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - name: Start local Supabase
-        run: pnpm exec supabase start -x studio,imgproxy,vector,logflare,supavisor,edge-runtime
+        # Retries once: the image registry sometimes rate-limits pulls.
+        run: |
+          start() { pnpm exec supabase start -x studio,imgproxy,vector,logflare,supavisor,edge-runtime; }
+          start || { pnpm exec supabase stop --no-backup || true; sleep 20; start; }
       - run: pnpm exec supabase db reset
       - run: pnpm exec nx run supabase:bundle-core
       - name: Database tests (RLS)

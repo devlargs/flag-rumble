@@ -84,12 +84,12 @@ app wiring that every story needs.
 
 ### battle-client foundations
 
-- [ ] T022 [P] Create `libs/battle-client/src/ports.ts` (`KeyValueStorage`, `Lifecycle` with `onForeground`/`onBackground`, `Online` status) and `libs/battle-client/src/config.ts` (accepts `{ supabaseUrl, anonKey, webOrigin }`; reports `available: false` when missing)
-- [ ] T023 [P] Create `libs/battle-client/src/auth.ts`: create the Supabase client with injected storage; `ensureSession()` signs in anonymously if there's no session; expose `currentUser()` (`kind`, `emailConfirmed`)
-- [ ] T024 [P] Create `libs/battle-client/src/api.ts`: typed wrappers for every route in contracts/battle-api.md returning `{ ok, data } | { ok: false, code }`, mapping network errors to `OFFLINE`
-- [ ] T025 [P] Create `libs/battle-client/src/clock.ts`: 3-sample `/sync` offset estimate (lowest RTT), echo for server RTT, `serverNow()`; tests in `libs/battle-client/src/__tests__/clock.spec.ts` with a fake transport
-- [ ] T026 Create `libs/battle-client/src/channel.ts`: subscribe to the private `battle:<roomId>` channel, apply snapshots only when `version > lastVersion`, re-fetch `GET /rooms/:id` on (re)subscribe; tests in `libs/battle-client/src/__tests__/channel.spec.ts`
-- [ ] T027 Create `libs/battle-client/src/store.ts`: `createBattleStore()` observable `{ status, snapshot, myRole, error }`, heartbeat loop (`touch_seat` every 5 s), deadline tick scheduler (one `tick` per deadline, 0–250 ms jitter), resume on `Lifecycle.onForeground`; tests in `libs/battle-client/src/__tests__/store.spec.ts`; export everything from `libs/battle-client/src/index.ts`
+- [X] T022 [P] Create `libs/battle-client/src/ports.ts` (`KeyValueStorage`, `Lifecycle` with `onForeground`/`onBackground`, `Online` status) and `libs/battle-client/src/config.ts` (accepts `{ supabaseUrl, anonKey, webOrigin }`; reports `available: false` when missing)
+- [X] T023 [P] Create `libs/battle-client/src/auth.ts`: create the Supabase client with injected storage; `ensureSession()` signs in anonymously if there's no session; expose `currentUser()` (`kind`, `emailConfirmed`)
+- [X] T024 [P] Create `libs/battle-client/src/api.ts`: typed wrappers for every route in contracts/battle-api.md returning `{ ok, data } | { ok: false, code }`, mapping network errors to `OFFLINE`
+- [X] T025 [P] Create `libs/battle-client/src/clock.ts`: 3-sample `/sync` offset estimate (lowest RTT), echo for server RTT, `serverNow()`; tests in `libs/battle-client/src/__tests__/clock.spec.ts` with a fake transport
+- [X] T026 Create `libs/battle-client/src/channel.ts`: subscribe to the private `battle:<roomId>` channel, apply snapshots only when `version > lastVersion`, re-fetch `GET /rooms/:id` on (re)subscribe; tests in `libs/battle-client/src/__tests__/channel.spec.ts`
+- [X] T027 Create `libs/battle-client/src/store.ts`: `createBattleStore()` observable `{ status, snapshot, myRole, error }`, heartbeat loop (`touch_seat` every 5 s), deadline tick scheduler (one `tick` per deadline, 0–250 ms jitter), resume on `Lifecycle.onForeground`; tests in `libs/battle-client/src/__tests__/store.spec.ts`; export everything from `libs/battle-client/src/index.ts`
 
 ### Copy and app wiring
 
@@ -122,7 +122,7 @@ code gets "can't find", and the Start button is available to the host only once 
 - [X] T035 [US1] Implement `createRoom` and the reducer cases `JOIN`, `LEAVE` (waiting phase), `HEARTBEAT` and `SWEEP` (waiting expiry) in `libs/game-core/src/battle/reducer.ts`
 - [X] T036 [US1] Implement `toSnapshot(room, now)` for the waiting phase (seat views, settings, `lastEvent`, `closedReason`; no `userId`) in `libs/game-core/src/battle/snapshot.ts`
 - [X] T037 [US1] Implement handlers `POST /rooms` (unique code with 5 retries, `shareUrl = ${WEB_ORIGIN}/join/<CODE>`), `POST /rooms/join` (normalize code, rate limit via `join_attempts`, rejoin), `GET /rooms/:id` and `POST /rooms/:id/leave` in `supabase/functions/battle/handlers.ts`, broadcasting after each change
-- [ ] T038 [US1] Add `createRoom`, `joinRoom`, `leaveRoom` and `loadRoom` actions to `libs/battle-client/src/store.ts`, including `myRole` tracking and a "You" label helper
+- [X] T038 [US1] Add `createRoom`, `joinRoom`, `leaveRoom` and `loadRoom` actions to `libs/battle-client/src/store.ts`, including `myRole` tracking and a "You" label helper
 - [ ] T039 [P] [US1] Build the web Home entry buttons ("Battle a Friend", "Join a Battle") in the existing start screen under `apps/web/src/features/solo/`, linking to `/battle` and `/join`
 - [ ] T040 [P] [US1] Build the web waiting room `apps/web/src/app/battle/page.tsx` + `apps/web/src/features/battle/WaitingRoom.tsx`: spaced code, Share (`navigator.share` or copy), "You" labels, Guest/Player badges, Start disabled with "Waiting for your friend…", Leave, `battle.wait.guestLeft` and `battle.closed` notices
 - [ ] T041 [P] [US1] Build the web join screens `apps/web/src/app/join/page.tsx` and `apps/web/src/app/join/[code]/page.tsx` + `apps/web/src/features/battle/JoinScreen.tsx`: 6 character boxes, look-alikes rejected, nickname pre-filled, friendly errors (not found, full, slow down, nickname)
@@ -162,7 +162,7 @@ player for 15 s (rejoins) and for 35 s (forfeit), and drop both for 35 s (cancel
 - [X] T055 [US2] Extend `toSnapshot` in `libs/game-core/src/battle/snapshot.ts` for countdown, question (flag, choices, `showAt`, `closesAt`, `answered` flags only) and reveal (answer, picks, correct, points, scores)
 - [X] T056 [US2] Implement handlers `POST /rooms/:id/start`, `/answer` (stores `battle_answers` row, uses the seat's RTT), `/tick` and `POST /sweep` (loops over due rooms) in `supabase/functions/battle/handlers.ts`
 - [X] T057 [US2] Create migration `supabase/migrations/<ts>_cron.sql`: enable `pg_cron`, `pg_net`, `supabase_vault`; schedule `battle_sweep` every minute calling `/functions/v1/battle/sweep` with the vault secret; daily `join_attempts` cleanup; hourly hard-delete of `closed` rooms older than 24 h
-- [ ] T058 [US2] Add `start` and `answer` actions to `libs/battle-client/src/store.ts`, measuring `clientElapsedMs` from local render at `showAt` (via `serverNow()`), and add away/cancelled/forfeit state mapping
+- [X] T058 [US2] Add `start` and `answer` actions to `libs/battle-client/src/store.ts`, measuring `clientElapsedMs` from local render at `showAt` (via `serverNow()`), and add away/cancelled/forfeit state mapping
 - [ ] T059 [P] [US2] Build the web battle screen `apps/web/src/app/battle/[roomId]/page.tsx` + `apps/web/src/features/battle/BattleScreen.tsx`, reusing the solo Flag, timer and answer-button components: countdown, two score chips, locked pick with "Waiting for <friend>…", ✓ "Answered" badge, away banner, reveal with icon + words per player, auto-advance (screen-reader aware), Leave confirm sheet
 - [ ] T060 [P] [US2] Build the mobile battle screen `apps/mobile/app/battle/[roomId].tsx` + `apps/mobile/src/features/battle/BattleScreen.tsx` with the same behavior, reusing the solo components and announcing state changes with `AccessibilityInfo`
 - [ ] T061 [US2] Write Playwright e2e `apps/web-e2e/src/battle-play.spec.ts`: full 10-question battle on two contexts (same question and reveal on both), one time-out, a 15 s offline rejoin, a 35 s offline forfeit, and both offline → cancelled after `/sweep`
@@ -188,7 +188,7 @@ Rematch on both and a new battle starts with new flags; if one leaves, the other
 ### Implementation for User Story 3
 
 - [X] T065 [US3] Implement `decideOutcome` and missed-flag lists in `libs/game-core/src/battle/outcome.ts`, and the `REQUEST_REMATCH` and finished-room `SWEEP` cases in `libs/game-core/src/battle/reducer.ts`
-- [ ] T066 [US3] Implement `POST /rooms/:id/rematch` in `supabase/functions/battle/handlers.ts` and the `rematch` action in `libs/battle-client/src/store.ts`
+- [X] T066 [US3] Implement `POST /rooms/:id/rematch` in `supabase/functions/battle/handlers.ts` and the `rematch` action in `libs/battle-client/src/store.ts`
 - [ ] T067 [P] [US3] Build the web results view `apps/web/src/features/battle/ResultsScreen.tsx`: nicknames, scores, "X out of 10", winner/tie celebration (reduced motion → static badge), encouraging copy, forfeit and cancelled messages, "Flags to learn", Rematch with "Wants a rematch!" badge, Home and New battle
 - [ ] T068 [P] [US3] Build the mobile results view `apps/mobile/src/features/battle/ResultsScreen.tsx` with the same behavior
 - [ ] T069 [US3] Write Playwright e2e `apps/web-e2e/src/battle-results.spec.ts`: same result on both contexts, tie case via a seeded test helper, rematch starts a new battle, a friend leaving during rematch is shown
@@ -211,7 +211,7 @@ in the battle is European.
 
 ### Implementation for User Story 4
 
-- [ ] T071 [US4] Implement the `SET_SETTINGS` reducer case in `libs/game-core/src/battle/reducer.ts`, `POST /rooms/:id/settings` in `supabase/functions/battle/handlers.ts` (`BAD_SETTINGS` validation) and the `setSettings` action in `libs/battle-client/src/store.ts`
+- [X] T071 [US4] Implement the `SET_SETTINGS` reducer case in `libs/game-core/src/battle/reducer.ts`, `POST /rooms/:id/settings` in `supabase/functions/battle/handlers.ts` (`BAD_SETTINGS` validation) and the `setSettings` action in `libs/battle-client/src/store.ts`
 - [ ] T072 [P] [US4] Add region and difficulty pickers (host editable, guest read-only with "Your friend picks") to `apps/web/src/features/battle/WaitingRoom.tsx`, reusing the solo picker components
 - [ ] T073 [P] [US4] Add the same pickers to `apps/mobile/src/features/battle/WaitingRoom.tsx`
 - [ ] T074 [US4] Extend `apps/web-e2e/src/battle-join.spec.ts` with a settings case: host picks Europe/Hard, guest sees it, all flags in the battle are European
@@ -241,7 +241,7 @@ history, then delete the account (wrong password refused; right password removes
 - [X] T079 [US5] Implement `GET /me` (kind, nickname, `emailConfirmed`, stats, last 50 history rows) and `PUT /me/nickname` in `supabase/functions/battle/account.ts`
 - [X] T080 [US5] On battle finish in `supabase/functions/battle/handlers.ts`, write `battle_history` and upsert `player_stats` in the same transaction, only for account seats whose `email_confirmed_at` is set at that moment; skip cancelled battles (FR-001d, FR-037–FR-039)
 - [X] T081 [US5] Set the seat `kind` from the JWT `is_anonymous` claim and pre-fill the account nickname on create/join in `supabase/functions/battle/handlers.ts` (FR-001a, FR-036)
-- [ ] T082 [US5] Add `signUp`, `logIn`, `logOut`, `resendConfirmation`, `requestPasswordReset`, `deleteAccount` (sign out, then new anonymous session) and `loadMe` to `libs/battle-client/src/auth.ts` and `libs/battle-client/src/api.ts`, with tests in `libs/battle-client/src/__tests__/auth.spec.ts`
+- [X] T082 [US5] Add `signUp`, `logIn`, `logOut`, `resendConfirmation`, `requestPasswordReset`, `deleteAccount` (sign out, then new anonymous session) and `loadMe` to `libs/battle-client/src/auth.ts` and `libs/battle-client/src/api.ts`, with tests in `libs/battle-client/src/__tests__/auth.spec.ts`
 - [ ] T083 [P] [US5] Build the web account screen `apps/web/src/app/account/page.tsx` + `apps/web/src/features/account/AccountScreen.tsx`: log in / make an account tabs, "Accounts are for players 13 and older" + required "I'm 13 or older" checkbox and "Play as a guest" link, unconfirmed-email banner with "Send again", nickname edit, stats tiles, history list, Log out, Delete my account sheet with password
 - [ ] T084 [P] [US5] Build the web confirmation landing `apps/web/src/app/account/confirmed/page.tsx` and show the confirm-email banner on Home in `apps/web/src/features/solo/` start screen
 - [ ] T085 [P] [US5] Build the mobile account screen `apps/mobile/app/account.tsx` + `apps/mobile/src/features/account/AccountScreen.tsx` and the confirmation route `apps/mobile/app/account/confirmed.tsx`, with the same behavior as T083–T084
