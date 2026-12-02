@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Solo flag quiz spec, plan, research, data model, contracts and tasks (`specs/001-solo-flag-quiz`).
 - 1v1 flag battle spec (`specs/002-1v1-flag-battle`): invite-only rooms, server-scored
   real-time battles, results and rematch, backed by Supabase without CLI login.
+- 1v1 battle spec clarifications: guest and email/password logged-in players (any matchup),
+  private battle history and lifetime totals for logged-in players, share links that open the app
+  on iPhone/Android or fall back to the website, and latency-fair speed scoring.
 - Nx workspace (pnpm, Node 24, strict TypeScript) with `game-core`, `flag-data` and `kid-copy`
   libraries, a Next.js web app, Playwright e2e project and an Expo mobile app.
 - Lint guards for shared libraries (no UI/platform imports, no `any`, no `Date.now`/`Math.random`

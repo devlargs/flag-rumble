@@ -8,6 +8,16 @@
 
 **Input**: User description: "I want to have a battle between two people. Use supabase, I'll provide all the access later. Do not use the terminals supabase login account"
 
+## Clarifications
+
+### Session 2026-12-02
+
+- Q: Who can battle whom, and who is the audience? → A: Three matchups are supported: Guest vs Guest, Logged-in vs Logged-in, and Guest vs Logged-in. Players are kids **and** adults, not only children.
+- Q: How should a player log in? → A: Email and password for now; other sign-in methods may be added later.
+- Q: What does a logged-in player get that a guest doesn't? → A: A saved nickname, lifetime totals (battles played, wins, losses, ties), and a list of past battles (opponent nickname, scores, date).
+- Q: When a friend taps the share link on a phone, where should it open? → A: Open the mobile app with the code pre-filled if installed (iPhone and Android); otherwise open the website's Join page with the code pre-filled.
+- Q: How should the speed bonus handle internet delay between the two players? → A: The device reports its own see-to-tap time; the server accepts it only if it is not shorter than the server-measured time minus the round-trip delay, with at most 1 second of delay allowance.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Start a battle and invite a friend with a room code (Priority: P1)
@@ -145,8 +155,11 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
 - **Nobody joins**: an open room with only the host expires after 10 minutes of waiting.
 - **Both players answer at almost the same time**: each player's speed is measured independently
   from when the question was shown; ties in speed simply give equal bonus.
-- **Device clocks differ or a player tampers with the game**: timing and scoring are decided by the
-  game server, not by the players' devices, so wrong clocks or edited apps cannot change scores.
+- **Device clocks differ or a player tampers with the game**: scoring is decided by the game
+  server. A device's reported answer time is only trusted within the server's limits (FR-018a), so
+  wrong clocks or edited apps cannot claim impossibly fast answers or change scores.
+- **One player has a slow connection**: their speed bonus is based on their own see-to-tap time
+  (within FR-018a limits), so internet delay of up to 1 second does not cost them points.
 - **Same nickname for both players**: allowed; the screen labels them "You" and "<nickname>" so each
   player can always tell who is who.
 - **Inappropriate nickname**: rejected with the same filter and friendly message as solo mode.
@@ -164,10 +177,21 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
 
 **Rooms & joining**
 
-- **FR-001**: A player MUST be able to create a battle room using only a nickname; no email,
-  password, real name, or other personal detail may be requested.
+- **FR-001**: A guest player MUST be able to create or join a battle room using only a nickname;
+  no email, password, real name, or other personal detail may be requested from a guest. A
+  logged-in player MUST be able to create or join using their account, with their account
+  nickname pre-filled.
+- **FR-001a**: Battles MUST support all three matchups: Guest vs Guest, Logged-in vs Logged-in,
+  and Guest vs Logged-in. Both players MUST follow the same rules, timing and scoring whatever
+  their sign-in status.
+- **FR-001b**: A player MUST be able to create an account and log in with an email address and
+  password, and log out. Guest play MUST remain available without an account.
 - **FR-002**: Creating a room MUST produce a 6-character room code using only easy-to-read
   characters (no look-alikes such as 0/O or 1/I/L) and a share link containing that code.
+- **FR-002a**: The share link MUST be a normal web address. On iPhone and Android, if the mobile app
+  is installed, tapping it MUST open the app on the Join screen with the code pre-filled
+  (iPhone and Android app links). If the app is not installed, or on a computer, it MUST open the
+  website's Join page with the code pre-filled.
 - **FR-003**: Room codes MUST be unique among open rooms and MUST stop working once the room is
   closed or expired.
 - **FR-004**: A player MUST be able to join a room only by entering its code or opening its share
@@ -205,7 +229,14 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
 - **FR-017**: A question MUST end when both players have answered or the timer reaches zero,
   whichever comes first. Unanswered questions count as not correct and earn 0 points.
 - **FR-018**: Correct answers MUST be scored with the same base + speed-bonus rule as solo mode,
-  with response time measured from when the question was shown.
+  with response time measured from when the question was shown on the player's device.
+- **FR-018a**: To keep the speed bonus fair across slow and fast connections, each device MUST
+  report its own time from showing the flag to the tap. The server MUST accept the reported time
+  only if it is no shorter than the server-measured time (question sent → answer received) minus
+  that player's measured round-trip delay, and MUST never allow more than 1 second of delay. If
+  the reported time fails this check, the server MUST use the shortest time it would allow. An
+  answer that reaches the server after the 20-second timer (plus the same 1-second allowance)
+  MUST count as not answered.
 - **FR-019**: The game server MUST be the single source of truth for question order, timing,
   answer checking and scores. A player's device MUST NOT be able to set its own score, change
   the correct answer, or see the correct answer before the question ends.
@@ -228,6 +259,19 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
 - **FR-027**: Both players MUST be able to request a rematch; a new battle starts in the same room
   with the same settings and new flags only when both agree.
 
+**Accounts & history**
+
+- **FR-036**: A logged-in player's nickname MUST be saved to their account and pre-filled on any
+  device they log in on.
+- **FR-037**: For each logged-in player, the system MUST keep lifetime totals (battles played,
+  wins, losses, ties) and a list of their past battles showing the opponent's nickname, both
+  scores, the result and the date. Guests get no saved history or totals.
+- **FR-038**: Battle history MUST store only the opponent's nickname as shown in that battle; it
+  MUST NOT store or reveal the opponent's email or account details. A logged-in player MUST only be
+  able to read their own history and totals.
+- **FR-039**: A battle that ends early because a player left or disconnected MUST still count in
+  history and totals (win for the remaining player, loss for the player who left).
+
 **Connection & safety**
 
 - **FR-028**: If a player loses connection, the other player MUST be told, and the absent player
@@ -237,9 +281,11 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
   told kindly and returned to the Join screen.
 - **FR-030**: Battle mode MUST NOT include chat, free-text messages, voice, photos, or links between
   players. The only player-entered text visible to the other player is the nickname.
-- **FR-031**: Battle mode MUST NOT collect or store any personal data beyond the nickname and the
-  data needed to run the room and score the battle. Finished battle records MUST be deleted
-  within 24 hours.
+- **FR-031**: Battle mode MUST NOT collect or store any personal data beyond the nickname, the
+  data needed to run the room and score the battle, and (for logged-in players only) the account
+  email and password held by the sign-in service. A player's email MUST never be shown to the other
+  player. Finished battle records MUST be deleted within 24 hours, except the per-player battle
+  history and totals kept for logged-in players (FR-036/FR-037).
 - **FR-032**: Each player MUST only be able to read data for the room they are in and MUST only be
   able to submit answers for themselves.
 - **FR-033**: When there is no network, battle entry points MUST show a friendly message and MUST
@@ -254,7 +300,9 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
 - **Battle Room**: A private space for two players. Has a room code, status (waiting, playing,
   finished, closed), host, optional guest, chosen region and difficulty, and expiry time.
 - **Player Seat**: One of the two places in a room. Holds a nickname, role (host or guest),
-  connection status, and whether they asked for a rematch. Not linked to any real identity.
+  connection status, whether they asked for a rematch, and whether the player is a guest or
+  logged in. A guest seat is not linked to any real identity; a logged-in seat is linked to the
+  player's account.
 - **Battle**: One 10-question match inside a room (a room can hold several via rematch). Has the
   ordered list of questions, current question number, start time, and final result.
 - **Battle Question**: One flag question inside a battle: the correct country, four choices in a
@@ -262,6 +310,11 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
 - **Answer**: A player's answer to one question: the chosen country (or none), the response time,
   whether it was correct, and points earned.
 - **Battle Result**: Final scores, correct counts, and the winner or tie for one battle.
+- **Player Account**: A logged-in player's account (email + password) with a
+  saved nickname. Guests have no account.
+- **Player Stats**: Lifetime totals for one account: battles played, wins, losses, ties.
+- **Battle History Entry**: One past battle for one account: opponent nickname, own score,
+  opponent score, result (win/loss/tie) and date. Kept after the room's 24-hour cleanup.
 
 ## Success Criteria *(mandatory)*
 
@@ -287,8 +340,13 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
 
 - **Scope is 1v1 only.** 2v2 and Royal Rumble (allowed by the constitution) are future features
   and are not part of this spec.
-- **Players stay anonymous.** Each device gets an anonymous, account-free session in the backend so
-  rooms and answers can be protected; players never sign up or log in.
+- **Audience is kids and adults.** Flag Rumble is played by children and by adults; the battle
+  must stay safe and simple for kids while being fine for adults too.
+- **Guest or logged in.** A guest gets an anonymous, account-free session in the backend so rooms
+  and answers can be protected. A player may instead be logged in with an account. Either kind of
+  player can battle either kind (see FR-001a). Logged-in players sign in with email and password
+  (Supabase Auth); other sign-in methods (e.g. Google/Apple) are out of scope for now and may be
+  added later.
 - **Backend is Supabase** (per the constitution). The project owner will create the Supabase project
   and provide its URL, public (anon) key and any server-side keys later as environment
   configuration. Until then, the feature is built and tested against local/mocked configuration.
@@ -300,7 +358,8 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
   filtering and speed scoring, so both modes stay consistent.
 - Players are expected to have a stable internet connection during a battle; short drops (up to
   30 seconds) are handled, longer ones end the battle.
-- Battles are casual: no leaderboards, rankings, battle history or stats are kept beyond 24 hours.
+- Battles are casual: no public leaderboards or rankings. Guests keep no history; logged-in
+  players keep their own private battle history and lifetime totals (FR-036–FR-039).
 - Typical play is two kids or a child and a parent who know each other and share the code in
   person, by voice, or through a family messaging app outside the game.
 - Text is English only, like solo mode.
