@@ -1,36 +1,37 @@
 <!--
 Sync Impact Report
 ==================
-Version change: (unversioned template) → 1.0.0
-Bump rationale: Initial ratification of the Flag Rumble constitution; all placeholders replaced.
+Version change: 2.0.0 → 2.1.0
+Bump rationale: MINOR. The Development Workflow section is expanded to allow a second, owner-chosen
+workflow: direct commits to the `staging` trunk, guarded by local gates before push and CI on
+`staging`. The existing branch + pull request workflow still holds, so nothing that was compliant
+becomes non-compliant (no MAJOR).
 
-Modified principles (template placeholder → new title):
-  - [PRINCIPLE_1_NAME] → I. Nx Monorepo, Strict TypeScript
-  - [PRINCIPLE_2_NAME] → II. Shared, Platform-Agnostic Game Core
-  - [PRINCIPLE_3_NAME] → III. Kid-First Safety & Privacy (NON-NEGOTIABLE)
-  - [PRINCIPLE_4_NAME] → IV. Supabase Backend & Realtime Multiplayer
-  - [PRINCIPLE_5_NAME] → V. Offline-Capable Solo Play
-Added principles:
-  - VI. Accessible & Readable for Young Kids
-  - VII. Tested Game Logic (NON-NEGOTIABLE)
-  - VIII. Git Discipline: Conventional Commits, Branches & Changelog
-Added sections:
-  - Technology Constraints (was [SECTION_2_NAME])
-  - Development Workflow & Quality Gates (was [SECTION_3_NAME])
+Modified principles: none (I–VIII unchanged).
+Modified sections:
+  - Development Workflow & Quality Gates: added "Direct-to-staging workflow" rules (local
+    `npm run test` + `npm run typecheck` before push, Conventional Commits + CHANGELOG still
+    required, CI MUST run on pushes to `staging`, `main` still only via pull request from
+    `staging`); compliance review applies to every commit pushed to `staging`.
+  - Governance: amendments may land as a direct commit to `staging` (under that workflow) or a
+    pull request; compliance is reviewed on every PR and every push to `staging`.
+Added sections: none
 Removed sections: none
 
 Templates requiring updates (read constitution at runtime; not modified by this command):
-  ⚠ .specify/templates/plan-template.md — "Constitution Check" gates should reflect Principles I–VIII
-  ⚠ .specify/templates/tasks-template.md — tests for shared game logic are mandatory, not optional
-  ⚠ .specify/templates/spec-template.md — consider a kid-safety / accessibility requirements prompt
+  ✅ .specify/templates/plan-template.md — no change needed
+  ✅ .specify/templates/tasks-template.md — no change needed
+  ✅ .specify/templates/spec-template.md — no change needed
+  ⚠ .github/workflows/ci.yml — currently runs on pull requests and pushes to `main` only; it
+    MUST also run on pushes to `staging` (deferred, non-constitution change).
 
 Deferred TODOs: none
 -->
 
 # Flag Rumble Constitution
 
-Flag Rumble is a flag quiz game that ships as both a website and a mobile app. Its primary
-player is a child. This constitution defines the non-negotiable rules every feature, plan and
+Flag Rumble is a flag quiz game that ships as both a website and a mobile app. It is played by
+kids and adults, and every part of it MUST stay safe for a child to use. This constitution defines the non-negotiable rules every feature, plan and
 change MUST follow.
 
 ## Core Principles
@@ -63,20 +64,28 @@ mistakes before a child ever sees them.
 **Rationale**: A single source of truth for rules guarantees both platforms play the same game
 and that a fix lands everywhere at once.
 
-### III. Kid-First Safety & Privacy (NON-NEGOTIABLE)
+### III. Kid-Safe Privacy for Guests and Accounts (NON-NEGOTIABLE)
 
 - The product MUST contain no advertising and no third-party ad or tracking SDKs.
 - There MUST be no open or free-text chat with strangers. Any in-game communication, if ever
   added, MUST be limited to predefined, safe phrases or emotes.
-- The only personal data collected from a player MUST be a nickname. Nicknames MUST be
-  filtered for inappropriate content and MUST NOT be required to be a real name. No email,
-  location, photos, contacts, or precise age may be collected from a child player.
+- **Guests**: a player MUST be able to play every mode without an account. The only personal
+  data collected from a guest MUST be a nickname.
+- **Accounts (optional)**: an account MAY collect an email address and a password (or a future
+  sign-in method of the same kind). That email MUST be used only to sign in and to manage the
+  account, MUST NOT be shown to any other player, and MUST NOT be used for marketing. Game data
+  linked to an account (e.g. nickname, stats, battle history) MUST be visible only to its owner
+  and MUST be deleted when the account is deleted.
+- Nicknames MUST be filtered for inappropriate content and MUST NOT be required to be a real
+  name. No location, photos, contacts, or precise age may be collected from any player.
 - Multiplayer with other people MUST happen only through an invite link or room code. There
   MUST be no public matchmaking, public lobbies, or discoverable player profiles.
-- Analytics, if any, MUST be anonymous and aggregate, and MUST NOT identify a child.
+- Analytics, if any, MUST be anonymous and aggregate, and MUST NOT identify a player.
 
-**Rationale**: The main player is a child; safety and privacy outweigh growth or engagement
-features (and align with children's privacy expectations such as COPPA/GDPR-K).
+**Rationale**: Children and adults both play. Guests (often children) stay fully anonymous, while
+optional accounts give returning players saved progress with the least data needed to sign in.
+Safety and privacy outweigh growth or engagement features (and align with children's privacy
+expectations such as COPPA/GDPR-K).
 
 ### IV. Supabase Backend & Realtime Multiplayer
 
@@ -156,12 +165,22 @@ platforms predictable and reviewable.
 
 ## Development Workflow & Quality Gates
 
-- Work happens on a conventionalbranch.org-named branch and merges to `main` via pull request.
-- Before merge, CI MUST pass: type-check (strict), lint (including Nx module boundaries), and
-  tests for affected projects (`nx affected`), with shared game-logic tests required.
-- Every PR MUST be checked against this constitution, in particular:
+- Work happens in one of two ways; trunk branches (`main`, `staging`) are exempt from the
+  branch-name rule:
+  - **Branch + pull request**: a conventionalbranch.org-named branch merged via pull request.
+  - **Direct-to-staging**: commits made directly on `staging`. Before every push to `staging`,
+    `npm run test` and `npm run typecheck` MUST pass locally. Conventional Commits and the
+    `CHANGELOG.md` rule (Principle VIII) still apply to every commit.
+- `main` MUST only change through a pull request (from `staging` or a feature branch).
+- CI MUST run on every pull request and on every push to `staging` and `main`, and MUST pass
+  before a pull request merges: type-check (strict), lint (including Nx module boundaries), and
+  tests for affected projects (`nx affected`), with shared game-logic tests required. A red CI
+  run on `staging` MUST be fixed before further feature work lands there.
+- Every PR and every commit pushed to `staging` MUST be checked against this constitution, in
+  particular:
   - no game rules added to an app layer (Principle II),
-  - no new personal data, ads, trackers or open communication (Principle III),
+  - no new personal data beyond Principle III's guest/account rules, and no ads, trackers or open
+    communication (Principle III),
   - solo play still works offline (Principle V),
   - accessibility requirements met for any new UI (Principle VI),
   - `CHANGELOG.md` updated under Unreleased (Principle VIII).
@@ -172,14 +191,16 @@ platforms predictable and reviewable.
 
 - This constitution supersedes all other project practices and guidance. Where another
   document conflicts with it, the constitution wins.
-- Amendments MUST be made by pull request that updates this file, explains the change and its
-  impact, includes a Sync Impact Report, and records a `CHANGELOG.md` entry.
+- Amendments MUST be made by a change that updates this file (a pull request, or a direct commit
+  to `staging` under the Direct-to-staging workflow), explains the change and its impact,
+  includes a Sync Impact Report, and records a `CHANGELOG.md` entry.
 - Versioning follows semantic versioning:
   - MAJOR: removal or backward-incompatible redefinition of a principle or governance rule.
   - MINOR: a new principle or section, or materially expanded guidance.
   - PATCH: clarifications, wording and typo fixes with no change in meaning.
 - Principles marked NON-NEGOTIABLE (III and VII) MUST NOT be waived for any feature; other
   principles may only be deviated from with written justification approved in review.
-- Compliance is reviewed on every PR and during `/speckit-plan` Constitution Checks.
+- Compliance is reviewed on every PR, on every push to `staging`, and during `/speckit-plan`
+  Constitution Checks.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 2.1.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-03

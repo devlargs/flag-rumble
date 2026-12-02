@@ -49,6 +49,9 @@ export function Chunky({
         <View
           style={[
             {
+              // Fill the button when a row/grid stretches it, so the edge stays a constant
+              // `sizes.edge` instead of absorbing the extra height as a thick band.
+              flexGrow: 1,
               backgroundColor: face,
               borderRadius: radius,
               marginTop: pressed ? sizes.edge - 1 : 0,
@@ -126,6 +129,6 @@ export const ui = StyleSheet.create({
 const styles = StyleSheet.create({
   pushFace: { minHeight: 56, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg },
   pushText: { fontFamily: fonts.extrabold, fontSize: sizes.textLg, color: colors.ink },
-  softFace: { minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.md },
+  softFace: { minHeight: 48, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.md },
   softText: { fontFamily: fonts.bold, fontSize: sizes.textMd, color: colors.ink },
 });

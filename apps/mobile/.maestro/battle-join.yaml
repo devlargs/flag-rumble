@@ -1,0 +1,26 @@
+# Join a 1v1 battle by code and by link (T046). Works on the iOS simulator and the Android emulator.
+# 1. Start Supabase + the battle function and the web app (quickstart §2).
+# 2. On the web, create a room and copy its code.
+# 3. Run: maestro test -e ROOM_CODE=ABC234 apps/mobile/.maestro/battle-join.yaml
+appId: app.flagrumble.mobile
+---
+# By code
+- launchApp:
+    clearState: true
+- tapOn: Join a Battle
+- assertVisible:
+    id: battle-join
+- tapOn:
+    id: battle-code
+- inputText: ${ROOM_CODE}
+- hideKeyboard
+- tapOn:
+    id: battle-join-go
+- assertVisible:
+    id: battle-waiting
+# By link: leave, then open the share link
+- back
+- openLink: flagrumble://join/${ROOM_CODE}
+- assertVisible:
+    id: battle-join
+- assertVisible: ${ROOM_CODE}

@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, staging]
 
 permissions:
   contents: read
@@ -32,6 +32,30 @@ jobs:
       - name: No forbidden dependencies (constitution III)
         run: node tools/check-forbidden-deps.mjs
 
+  supabase:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Start local Supabase
+        # Retries once: the image registry sometimes rate-limits pulls.
+        run: |
+          start() { pnpm exec supabase start -x studio,imgproxy,vector,logflare,supavisor,edge-runtime; }
+          start || { pnpm exec supabase stop --no-backup || true; sleep 20; start; }
+      - run: pnpm exec supabase db reset
+      - run: pnpm exec nx run supabase:bundle-core
+      - name: Database tests (RLS)
+        run: pnpm exec nx run supabase:db-test
+      - name: Edge Function tests
+        run: pnpm exec nx run supabase:test
+      - if: always()
+        run: pnpm exec supabase stop --no-backup
+
   changelog:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -46,13 +70,20 @@ jobs:
 
   e2e-web:
     runs-on: ubuntu-latest
+    # Browsers and their system libraries come preinstalled in this image, so
+    # we skip `playwright install --with-deps` (its apt step took ~6 min on the
+    # runner mirror). Keep the tag in sync with @playwright/test in package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
       - uses: actions/checkout@v4
+      # The container runs as root, so git (lefthook's `prepare`) rejects the
+      # runner-owned checkout unless it is marked safe.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm exec playwright install --with-deps chromium
       - run: pnpm exec nx e2e web-e2e

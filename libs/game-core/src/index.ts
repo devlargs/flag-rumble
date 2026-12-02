@@ -8,3 +8,4 @@ export * from './profile';
 export * from './round/types';
 export * from './round/reducer';
 export * from './round/selectors';
+export * from './battle';

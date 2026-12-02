@@ -1,6 +1,8 @@
 import { DEFAULT_SETTINGS, validateNickname, type Profile, type RoundSettings } from '@flag-rumble/game-core';
 import { messages } from '@flag-rumble/kid-copy';
+import Link from 'next/link';
 import { useId, useState, type FormEvent } from 'react';
+import { HomeConfirmBanner } from '../../account/HomeConfirmBanner';
 import { FlagStack } from '../components/FlagStack';
 import { DifficultyToggle, RegionPicker, RelaxedSwitch } from '../components/SettingsPickers';
 import { useSolo } from '../RoundProvider';
@@ -41,6 +43,8 @@ function StartForm({ initial }: { initial: Profile | null }) {
         <h1 className={styles.display}>{messages.ui.headline}</h1>
         <p className={styles.lede}>{messages.ui.tagline}</p>
 
+        <HomeConfirmBanner />
+
         <form onSubmit={onSubmit} className={styles.setup} noValidate>
           <div className={styles.field}>
             <label htmlFor={inputId} className={styles.label}>
@@ -76,6 +80,18 @@ function StartForm({ initial }: { initial: Profile | null }) {
             {messages.ui.play}
           </button>
         </form>
+
+        <nav className={styles.battleEntries} aria-label={messages.battle.home.create}>
+          <Link href="/battle" className={`${styles.push} ${styles.pushBattle}`}>
+            <span aria-hidden="true">⚔️</span> {messages.battle.home.create}
+          </Link>
+          <Link href="/join" className={styles.soft}>
+            {messages.battle.home.join}
+          </Link>
+          <Link href="/account" className={styles.soft}>
+            {messages.battle.home.account}
+          </Link>
+        </nav>
       </div>
 
       <footer className={styles.footLine}>

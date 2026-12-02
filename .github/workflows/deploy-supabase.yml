@@ -1,0 +1,65 @@
+name: Deploy Supabase
+
+on:
+  push:
+    branches: [staging]
+    paths:
+      - 'supabase/**'
+      - 'libs/game-core/**'
+      - 'libs/flag-data/**'
+      - 'tools/scripts/bundle-game-core.mjs'
+      - '.github/workflows/deploy-supabase.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-supabase
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      # Token comes from repo secrets only. Never run `supabase login`.
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+    steps:
+      - name: Check secrets
+        id: secrets
+        run: |
+          if [ -n "$SUPABASE_ACCESS_TOKEN" ] && [ -n "$SUPABASE_PROJECT_REF" ] && [ -n "$SUPABASE_DB_PASSWORD" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Supabase secrets are not set; skipping deploy."
+          fi
+      - uses: actions/checkout@v4
+        if: steps.secrets.outputs.ready == 'true'
+      - uses: pnpm/action-setup@v4
+        if: steps.secrets.outputs.ready == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.secrets.outputs.ready == 'true'
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        if: steps.secrets.outputs.ready == 'true'
+      - name: Link project
+        if: steps.secrets.outputs.ready == 'true'
+        run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+      - name: Push database migrations
+        if: steps.secrets.outputs.ready == 'true'
+        run: pnpm exec supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
+      - name: Bundle game-core for the Edge Function
+        if: steps.secrets.outputs.ready == 'true'
+        run: pnpm exec nx run supabase:bundle-core
+      - name: Deploy battle function
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          if [ -f supabase/functions/battle/index.ts ]; then
+            pnpm exec supabase functions deploy battle --remote="$SUPABASE_PROJECT_REF" --use-api --yes
+          else
+            echo "::notice::No battle function yet; skipping."
+          fi

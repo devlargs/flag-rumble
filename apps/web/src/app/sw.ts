@@ -10,9 +10,17 @@ declare global {
 
 declare const self: ServiceWorkerGlobalScope;
 
-// Offline solo play (FR-023): precache the app shell, every route and every flag at install.
+// Battle and account pages are online-only (FR-033), so they are not precached.
+const ONLINE_ONLY = /^\/(battle|join|account)(\/|$)/;
+const entryUrl = (e: PrecacheEntry | string) => (typeof e === 'string' ? e : e.url);
+const precacheEntries = (self.__SW_MANIFEST ?? []).filter((e) => {
+  const path = entryUrl(e).split('?')[0] ?? '';
+  return !ONLINE_ONLY.test(path);
+});
+
+// Offline solo play (FR-023): precache the app shell, the solo route and every flag at install.
 const serwist = new Serwist({
-  precacheEntries: self.__SW_MANIFEST ?? [],
+  precacheEntries,
   skipWaiting: true,
   clientsClaim: true,
   navigationPreload: true,

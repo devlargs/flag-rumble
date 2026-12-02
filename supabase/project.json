@@ -1,0 +1,32 @@
+{
+  "name": "supabase",
+  "$schema": "../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "supabase/functions",
+  "tags": ["scope:backend", "type:backend"],
+  "implicitDependencies": ["game-core", "flag-data"],
+  "targets": {
+    "bundle-core": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["{workspaceRoot}/libs/game-core/src/**/*", "{workspaceRoot}/libs/flag-data/src/**/*", "{workspaceRoot}/tools/scripts/bundle-game-core.mjs", "{workspaceRoot}/tools/scripts/game-core-entry.ts"],
+      "outputs": ["{projectRoot}/functions/_shared/game-core.js"],
+      "options": { "command": "node tools/scripts/bundle-game-core.mjs" }
+    },
+    "typecheck": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": ["default", "^default"],
+      "options": { "cwd": "supabase", "command": "tsc -p tsconfig.json --noEmit" }
+    },
+    "db-test": {
+      "executor": "nx:run-commands",
+      "options": { "command": "supabase test db" }
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "dependsOn": ["bundle-core"],
+      "options": { "command": "supabase functions serve battle --env-file supabase/.env.local" }
+    }
+  }
+}

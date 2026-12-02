@@ -42,4 +42,8 @@ vitest.config.*.timestamp*
 
 # Next.js
 .next
-out
+out# supabase (generated bundle + local secrets)
+supabase/functions/_shared/game-core.js
+supabase/.env.local
+# local credentials handed to Claude (never commit)
+credentials-for-claude.md

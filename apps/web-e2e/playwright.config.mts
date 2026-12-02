@@ -27,6 +27,9 @@ const baseURL = process.env['BASE_URL'] || webServerAddress;
  */
 export default defineConfig({
   ...nxE2EPreset(import.meta.dirname, { testDir: './src' }),
+  // The Nx preset forces 1 worker on CI. Specs are isolated (fresh browser
+  // context per test), so use every runner core instead.
+  workers: isCI ? '100%' : undefined,
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     baseURL,
