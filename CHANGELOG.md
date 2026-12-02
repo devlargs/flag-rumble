@@ -70,6 +70,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Play again" on the summary screen sent players back to Start instead of a new round.
 - CI: the mobile EAS cloud build target is now `eas-build` (was `build`), so `nx affected -t
   build` no longer runs `eas build` on CI runners without the EAS CLI.
+- Mobile play screen: the flag now shrinks to fit the space left over, so the question, all four
+  answers and the Next button fit on one screen on iPhone and Android without scrolling.
 - Railway web deploy returned 404 on every page: the repo root had no `build`/`start` scripts, so
   Railway served it as a static site. Added root `build`/`start` scripts and `railway.json` so the
   Next.js server runs instead.

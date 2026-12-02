@@ -3,8 +3,15 @@ import { currentQuestion, remainingMs, type Question } from '@flag-rumble/game-c
 import { feedbackLine, format, messages, streakLine } from '@flag-rumble/kid-copy';
 import * as Haptics from 'expo-haptics';
 import { useRouter } from 'expo-router';
-import { useEffect, useRef } from 'react';
-import { AccessibilityInfo, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { useEffect, useRef, useState } from 'react';
+import {
+  AccessibilityInfo,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+  type LayoutChangeEvent,
+} from 'react-native';
 import { Flag } from '../src/components/Flag';
 import { AnswerButton, type AnswerState } from '../src/features/solo/components/AnswerButton';
 import { Celebration } from '../src/features/solo/components/Celebration';
@@ -19,6 +26,14 @@ import { Screen } from '../src/features/solo/Screen';
 import { Mascot } from '../src/features/solo/components/Mascot';
 import { ProgressDots } from '../src/features/solo/components/ProgressDots';
 import { colors, fonts, sizes, space } from '../src/theme/tokens';
+
+// The flag card fills whatever height is left after the header, answers and footer, so the
+// whole question — including Next — fits on one screen on any iPhone or Android phone.
+const STAGE_PAD_TOP = space.sm;
+const STAGE_PAD_BOTTOM = space.lg; // room for the mascot hanging off the bottom edge
+const STAGE_MIN_HEIGHT = 140;
+const FLAG_MAX_WIDTH = 340;
+const FLAG_MIN_WIDTH = 120;
 
 function answerState(question: Question, code: string): AnswerState {
   const result = question.result;
@@ -35,6 +50,11 @@ export default function PlayScreen() {
   const muted = profile?.muted ?? false;
   const screenReader = useScreenReader();
   const lastBuzz = useRef<number | null>(null);
+  const [stage, setStage] = useState<{ w: number; h: number } | null>(null);
+  const onStageLayout = (e: LayoutChangeEvent) => {
+    const { width: w, height: h } = e.nativeEvent.layout;
+    setStage((prev) => (prev && prev.w === w && prev.h === h ? prev : { w, h }));
+  };
 
   useEffect(() => {
     if (!round || round.phase === 'abandoned') router.replace('/');
@@ -49,17 +69,25 @@ export default function PlayScreen() {
   useEffect(() => {
     if (justCorrect !== null && lastBuzz.current !== justCorrect) {
       lastBuzz.current = justCorrect;
-      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(
+        () => undefined,
+      );
     }
   }, [justCorrect]);
 
   const feedbackText = question?.result
     ? [
-        feedbackLine(question.result.feedback, getCountry(question.answer).name, (round?.seed ?? 0) + question.index),
+        feedbackLine(
+          question.result.feedback,
+          getCountry(question.answer).name,
+          (round?.seed ?? 0) + question.index,
+        ),
         question.result.milestone ? streakLine(question.result.milestone) : '',
       ].join(' ')
     : null;
-  const resultKey = question?.result ? `${question.index}:${question.result.feedback}:${question.result.milestone ?? ''}` : null;
+  const resultKey = question?.result
+    ? `${question.index}:${question.result.feedback}:${question.result.milestone ?? ''}`
+    : null;
 
   // One sound per answer: chime when right, a soft neutral tone otherwise (never a buzzer).
   useEffect(() => {
@@ -97,10 +125,19 @@ export default function PlayScreen() {
   const result = question.result;
   const remaining = remainingMs(round, now);
   const cheer = result?.milestone ? streakLine(result.milestone) : null;
-  const flagWidth = Math.min(340, width - space.sm * 2 - space.md * 2);
+  const flagWidth = stage
+    ? Math.max(
+        FLAG_MIN_WIDTH,
+        Math.min(
+          FLAG_MAX_WIDTH,
+          stage.w - space.md * 2,
+          ((stage.h - STAGE_PAD_TOP - STAGE_PAD_BOTTOM) * 4) / 3,
+        ),
+      )
+    : Math.min(FLAG_MAX_WIDTH, width - space.sm * 2 - space.md * 2);
 
   return (
-    <Screen testID="play-screen">
+    <Screen testID="play-screen" contentStyle={styles.content}>
       <View style={styles.head}>
         <View style={{ gap: space.s2xs }}>
           <Text style={ui.label}>{format(messages.ui.questionOf, { n, total })}</Text>
@@ -112,15 +149,25 @@ export default function PlayScreen() {
         </View>
       </View>
 
-      <View style={styles.stage}>
-        <Flag key={question.answer} code={question.answer} width={flagWidth} label={format(messages.ui.flagLabel, { n, total })} />
+      <View style={styles.stage} onLayout={onStageLayout}>
+        <View style={styles.flagSlot}>
+          <Flag
+            key={question.answer}
+            code={question.answer}
+            width={flagWidth}
+            label={format(messages.ui.flagLabel, { n, total })}
+          />
+        </View>
         {remaining !== null ? (
           <View style={styles.timer}>
             <TimerRing remainingMs={remaining} />
           </View>
         ) : null}
         <View style={styles.mascot}>
-          <Mascot key={result?.correct ? `cheer-${n}` : 'wave'} mood={result?.correct ? 'cheer' : 'wave'} />
+          <Mascot
+            key={result?.correct ? `cheer-${n}` : 'wave'}
+            mood={result?.correct ? 'cheer' : 'wave'}
+          />
         </View>
       </View>
 
@@ -140,27 +187,37 @@ export default function PlayScreen() {
       {result ? (
         <FeedbackPanel
           kind={result.feedback}
-          line={feedbackLine(result.feedback, getCountry(question.answer).name, round.seed + question.index)}
+          line={feedbackLine(
+            result.feedback,
+            getCountry(question.answer).name,
+            round.seed + question.index,
+          )}
           points={result.points}
           cheer={cheer}
           onNext={() => dispatch({ type: 'ADVANCE', now: Date.now() })}
         />
-      ) : null}
-
-      <SecondaryButton
-        label={messages.ui.quit}
-        onPress={() => {
-          dispatch({ type: 'ABANDON' });
-          router.replace('/');
-        }}
-      />
+      ) : (
+        <SecondaryButton
+          label={messages.ui.quit}
+          onPress={() => {
+            dispatch({ type: 'ABANDON' });
+            router.replace('/');
+          }}
+        />
+      )}
       {cheer ? <Celebration key={question.index} text={cheer} /> : null}
     </Screen>
   );
 }
 
 const styles = StyleSheet.create({
-  head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: space.xs },
+  head: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-end',
+    justifyContent: 'space-between',
+    gap: space.xs,
+  },
   stats: { flexDirection: 'row', alignItems: 'center', gap: space.s2xs },
   score: {
     fontFamily: fonts.extrabold,
@@ -174,11 +231,10 @@ const styles = StyleSheet.create({
     borderBottomWidth: 3,
     borderBottomColor: colors.rule,
   },
+  content: { gap: space.sm, paddingBottom: space.sm },
   stage: {
-    alignItems: 'center',
-    paddingTop: space.lg,
-    paddingBottom: space.xl + space.sm,
-    paddingHorizontal: space.md,
+    flex: 1,
+    minHeight: STAGE_MIN_HEIGHT,
     borderRadius: sizes.radiusCard,
     backgroundColor: colors.pearTint,
     borderBottomWidth: 6,
@@ -194,6 +250,14 @@ const styles = StyleSheet.create({
     borderBottomWidth: 4,
     borderBottomColor: colors.rule,
   },
+  // Absolutely filled so the flag's size never feeds back into the stage's measured height.
+  flagSlot: {
+    ...StyleSheet.absoluteFill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingTop: STAGE_PAD_TOP,
+    paddingBottom: STAGE_PAD_BOTTOM,
+  },
   mascot: { position: 'absolute', left: space.sm, bottom: -32 },
-  answers: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.s2xs },
+  answers: { flexDirection: 'row', flexWrap: 'wrap', gap: space.sm, marginTop: space.sm },
 });
