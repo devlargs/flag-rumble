@@ -37,7 +37,7 @@ test.describe('User Story 4 — end-of-round summary', () => {
   test('0 correct is still encouraging', async ({ page }) => {
     await playPattern(page, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
     await expect(page.getByTestId('summary-message')).toContainText('Every flag you see helps you learn');
-    await expect(page.locator('main')).not.toContainText(/wrong|fail|bad|lose/i);
+    await expect(page.locator('main')).not.toContainText(/\b(wrong|fail|bad|lose)\b/i);
   });
 
   test('Play Again keeps settings; Change game returns to start (FR-022)', async ({ page }) => {

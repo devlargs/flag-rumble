@@ -3,6 +3,16 @@ import { expect, test, type Page } from '@playwright/test';
 import { currentAnswer, next, pickCorrect, pickWrong, startRound } from './support';
 
 async function expectNoSeriousViolations(page: Page) {
+  // Let one-off entrance animations finish so contrast is measured on the settled UI
+  // (the mascot's endless wave is skipped).
+  await page.evaluate(() =>
+    Promise.all(
+      document
+        .getAnimations()
+        .filter((a) => a.effect?.getComputedTiming().iterations !== Infinity)
+        .map((a) => a.finished.catch(() => undefined)),
+    ),
+  );
   const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
   const serious = violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
   expect(serious.map((v) => `${v.id}: ${v.help} (${v.nodes.length})`)).toEqual([]);

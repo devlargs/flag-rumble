@@ -21,7 +21,7 @@ test.describe('User Story 1 — play a 10-question round', () => {
         // Gentle message that reveals the correct country; no shaming words (FR-015, FR-017).
         const status = page.getByRole('status');
         await expect(status).toBeVisible();
-        await expect(status).not.toContainText(/wrong|fail|bad/i);
+        await expect(status).not.toContainText(/\b(wrong|fail|bad)\b/i);
         await expect(page.locator(`button[data-country="${answer}"]`)).toHaveAttribute('data-state', 'answer');
       } else if (i === 5) {
         await page.clock.runFor(20_500); // let the timer run out (FR-010)

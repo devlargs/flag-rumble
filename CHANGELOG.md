@@ -44,12 +44,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Web redesign (Hallmark · playful / Hum): cream paper, pear / sky-blue / mint / coral accents
+  with one job each, self-hosted Plus Jakarta Sans, chunky press-down buttons, a waving CSS
+  mascot flag, split Start screen with a tilted flag stack, flag "stage" with an overlapping
+  timer and round progress dots, and a Summary score that counts up to the real score.
+  Locked in `design.md` for web and mobile. Dark mode removed (light-only system).
+
 - Web quiz is now a single page whose screen follows the round state (was `/`, `/play`,
   `/play/summary`), so a round keeps working offline.
 - SC-008 now promises a higher score for answers at least 0.2 s sooner (was 0.1 s), matching the
   1-point-per-0.2-s bonus.
 
 ### Fixed
+
+- E2E banned-word checks now match whole words (country names like "Barbados" tripped them).
 
 - iOS native build: `react-native-svg` updated to 15.15.4 and React pinned to 19.2.3 across the
   workspace (the versions Expo SDK 56 expects), avoiding two copies of React.

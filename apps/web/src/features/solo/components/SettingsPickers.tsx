@@ -2,16 +2,7 @@ import { PLAYABLE_REGIONS, type Difficulty, type Region } from '@flag-rumble/fla
 import { messages } from '@flag-rumble/kid-copy';
 import styles from '../solo.module.css';
 
-const REGION_ICONS: Record<Region, string> = {
-  World: '🌍',
-  Africa: '🦁',
-  Americas: '🌎',
-  Asia: '🐼',
-  Europe: '🏰',
-  Oceania: '🐨',
-};
-
-/** Six large icon + word buttons (FR-003). Selected state uses a thick border AND aria-pressed. */
+/** Six chunky choice buttons (FR-003). Selected = cyan border + ✓ + aria-pressed. */
 export function RegionPicker({ value, onChange }: { value: Region; onChange: (r: Region) => void }) {
   return (
     <fieldset className={styles.field}>
@@ -26,9 +17,10 @@ export function RegionPicker({ value, onChange }: { value: Region; onChange: (r:
             data-region={region}
             onClick={() => onChange(region)}
           >
-            <span aria-hidden="true">{REGION_ICONS[region]}</span>
-            {messages.regions[region]}
-            {value === region ? <span className={styles.choiceHint}>✓</span> : null}
+            <span className={styles.choiceText}>{messages.regions[region]}</span>
+            <span className={styles.choiceTick} aria-hidden="true">
+              ✓
+            </span>
           </button>
         ))}
       </div>
@@ -38,14 +30,14 @@ export function RegionPicker({ value, onChange }: { value: Region; onChange: (r:
 
 /** Easy = famous flags, Hard = all flags (FR-004). */
 export function DifficultyToggle({ value, onChange }: { value: Difficulty; onChange: (d: Difficulty) => void }) {
-  const options: Array<{ id: Difficulty; label: string; hint: string; icon: string }> = [
-    { id: 'easy', label: messages.ui.easy, hint: messages.ui.easyHint, icon: '🙂' },
-    { id: 'hard', label: messages.ui.hard, hint: messages.ui.hardHint, icon: '💪' },
+  const options: Array<{ id: Difficulty; label: string; hint: string }> = [
+    { id: 'easy', label: messages.ui.easy, hint: messages.ui.easyHint },
+    { id: 'hard', label: messages.ui.hard, hint: messages.ui.hardHint },
   ];
   return (
     <fieldset className={styles.field}>
       <legend className={styles.label}>{messages.ui.difficultyLabel}</legend>
-      <div className={styles.choiceGrid} style={{ gridTemplateColumns: 'repeat(2, minmax(0, 1fr))' }}>
+      <div className={`${styles.choiceGrid} ${styles.choiceGridTwo}`}>
         {options.map((o) => (
           <button
             key={o.id}
@@ -55,10 +47,11 @@ export function DifficultyToggle({ value, onChange }: { value: Difficulty; onCha
             data-difficulty={o.id}
             onClick={() => onChange(o.id)}
           >
-            <span>
-              <span aria-hidden="true">{o.icon}</span> {o.label} {value === o.id ? '✓' : ''}
-            </span>
+            <span className={styles.choiceText}>{o.label}</span>
             <span className={styles.choiceHint}>{o.hint}</span>
+            <span className={styles.choiceTick} aria-hidden="true">
+              ✓
+            </span>
           </button>
         ))}
       </div>
@@ -66,27 +59,30 @@ export function DifficultyToggle({ value, onChange }: { value: Difficulty; onCha
   );
 }
 
-/** Sound effects on/off (stored with the local profile). */
-export function SoundSwitch({ muted, onChange }: { muted: boolean; onChange: (muted: boolean) => void }) {
+function Switch({ label, hint, checked, onChange }: { label: string; hint?: string; checked: boolean; onChange: (v: boolean) => void }) {
   return (
-    <label className={styles.toggleRow}>
-      <input type="checkbox" role="switch" checked={!muted} onChange={(e) => onChange(!e.target.checked)} />
+    <label className={styles.switchRow}>
+      <input
+        type="checkbox"
+        role="switch"
+        className={styles.switch}
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+      />
       <span>
-        <span aria-hidden="true">{muted ? '🔇' : '🔊'}</span> {messages.ui.sound}
+        {label}
+        {hint ? <span className={styles.choiceHint}> · {hint}</span> : null}
       </span>
     </label>
   );
 }
 
+/** Sound effects on/off (stored with the local profile). Lives in the top bar. */
+export function SoundSwitch({ muted, onChange }: { muted: boolean; onChange: (muted: boolean) => void }) {
+  return <Switch label={messages.ui.sound} checked={!muted} onChange={(on) => onChange(!on)} />;
+}
+
 /** "No timer" (FR-009a), off by default. */
 export function RelaxedSwitch({ value, onChange }: { value: boolean; onChange: (v: boolean) => void }) {
-  return (
-    <label className={styles.toggleRow}>
-      <input type="checkbox" role="switch" checked={value} onChange={(e) => onChange(e.target.checked)} />
-      <span>
-        <span aria-hidden="true">🐢</span> {messages.ui.relaxed}{' '}
-        <span className={styles.choiceHint}>({messages.ui.relaxedHint})</span>
-      </span>
-    </label>
-  );
+  return <Switch label={messages.ui.relaxed} hint={messages.ui.relaxedHint} checked={value} onChange={onChange} />;
 }

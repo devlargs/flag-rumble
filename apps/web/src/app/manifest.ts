@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'A fun flag quiz for kids.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#fff8ec',
-    theme_color: '#1d4ed8',
+    background_color: '#f7f5ec',
+    theme_color: '#f7f5ec',
     icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }],
   };
 }

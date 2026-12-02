@@ -6,6 +6,8 @@ import { Flag } from '../../../components/Flag';
 import { AnswerButton, type AnswerState } from '../components/AnswerButton';
 import { Celebration } from '../components/Celebration';
 import { FeedbackPanel } from '../components/FeedbackPanel';
+import { Mascot } from '../components/Mascot';
+import { ProgressDots } from '../components/ProgressDots';
 import { StreakBadge } from '../components/StreakBadge';
 import { TimerRing } from '../components/TimerRing';
 import { useSolo } from '../RoundProvider';
@@ -20,6 +22,7 @@ function answerState(question: Question, code: string): AnswerState {
   return 'other';
 }
 
+/** Workbench: the flag is the stage; the timer overlaps its corner; answers below. */
 export function PlayScreen() {
   const { round, now, dispatch, profile } = useSolo();
   const muted = profile?.muted ?? false;
@@ -30,7 +33,9 @@ export function PlayScreen() {
   }, [round?.phase, dispatch]);
 
   const question = round ? currentQuestion(round) : null;
-  const resultKey = question?.result ? `${question.index}:${question.result.feedback}:${question.result.milestone ?? ''}` : null;
+  const resultKey = question?.result
+    ? `${question.index}:${question.result.feedback}:${question.result.milestone ?? ''}`
+    : null;
 
   // One sound per answer: chime when right, a soft neutral tone otherwise (never a buzzer).
   useEffect(() => {
@@ -38,6 +43,7 @@ export function PlayScreen() {
     const [, feedback, milestone] = resultKey.split(':');
     playSound(milestone ? 'cheer' : feedback === 'correct' ? 'correct' : 'reveal');
   }, [resultKey, muted]);
+
   if (!round || !question) return <main className={styles.screen} aria-busy="true" />;
 
   const total = round.questions.length;
@@ -48,51 +54,60 @@ export function PlayScreen() {
   const cheer = result?.milestone ? streakLine(result.milestone) : null;
 
   return (
-    <main className={styles.screen}>
-      <header className={styles.header}>
-        <span>{format(messages.ui.questionOf, { n, total })}</span>
-        <StreakBadge streak={round.streak} />
-        <span aria-live="off">{format(messages.ui.scoreLabel, { score: round.score })}</span>
-      </header>
+    <main className={`${styles.screen} ${styles.play}`}>
+      <div className={styles.playHead}>
+        <div className={styles.playCount}>
+          <span className={styles.questionOf}>{format(messages.ui.questionOf, { n, total })}</span>
+          <ProgressDots questions={round.questions} current={question.index} />
+        </div>
+        <div className={styles.playStats}>
+          <StreakBadge streak={round.streak} />
+          <span className={styles.score} aria-live="off">
+            {format(messages.ui.scoreLabel, { score: round.score })}
+          </span>
+        </div>
+      </div>
       {cheer ? <Celebration key={question.index} text={cheer} /> : null}
 
-      <section className={styles.stage}>
-        <div className={styles.flagRow}>
+      <section className={styles.stage} aria-label={format(messages.ui.questionOf, { n, total })}>
+        <div className={styles.stageFlag}>
           <Flag key={question.answer} code={question.answer} label={format(messages.ui.flagLabel, { n, total })} />
-          {remaining !== null ? <TimerRing remainingMs={remaining} /> : null}
         </div>
-
-
-        <div className={styles.answers} role="group" aria-label={format(messages.ui.questionOf, { n, total })} style={{ width: '100%' }}>
-          {question.choices.map((code) => (
-            <AnswerButton
-              key={code}
-              code={code}
-              label={getCountry(code).name}
-              state={answerState(question, code)}
-              disabled={result !== null}
-              onPick={(c) => dispatch({ type: 'ANSWER', code: c, now: Date.now() })}
-            />
-          ))}
-        </div>
-
-        {result ? (
-          <FeedbackPanel
-            kind={result.feedback}
-            line={feedbackLine(result.feedback, answerName, round.seed + question.index)}
-            points={result.points}
-            cheer={cheer}
-            onNext={() => dispatch({ type: 'ADVANCE', now: Date.now() })}
-          />
+        {remaining !== null ? (
+          <div className={styles.stageTimer}>
+            <TimerRing remainingMs={remaining} />
+          </div>
         ) : null}
+        <div className={styles.stageMascot}>
+          <Mascot key={result?.correct ? `cheer-${n}` : 'wave'} mood={result?.correct ? 'cheer' : 'wave'} />
+        </div>
       </section>
 
-      <div className={styles.actions}>
-        <button
-          type="button"
-          className={styles.secondary}
-          onClick={() => dispatch({ type: 'ABANDON' })}
-        >
+      <div className={styles.answers} role="group" aria-label={format(messages.ui.questionOf, { n, total })}>
+        {question.choices.map((code) => (
+          <AnswerButton
+            key={code}
+            code={code}
+            label={getCountry(code).name}
+            state={answerState(question, code)}
+            disabled={result !== null}
+            onPick={(c) => dispatch({ type: 'ANSWER', code: c, now: Date.now() })}
+          />
+        ))}
+      </div>
+
+      {result ? (
+        <FeedbackPanel
+          kind={result.feedback}
+          line={feedbackLine(result.feedback, answerName, round.seed + question.index)}
+          points={result.points}
+          cheer={cheer}
+          onNext={() => dispatch({ type: 'ADVANCE', now: Date.now() })}
+        />
+      ) : null}
+
+      <div className={styles.quitRow}>
+        <button type="button" className={styles.soft} onClick={() => dispatch({ type: 'ABANDON' })}>
           {messages.ui.quit}
         </button>
       </div>

@@ -1,56 +1,78 @@
-/*
- * Design tokens — constitution VI: big tap targets, readable text, AA contrast,
- * never color alone. Values mirror apps/mobile/src/theme/tokens.ts.
+/* Hallmark · genre: playful · theme: Hum · design-system: design.md · designed-as-app
+ * macrostructures: Split (start) · Workbench (play) · Stat-Led (summary)
+ * nav: N9 edge-aligned · footer: Ft2 single line · enrichment: Tier-A CSS mascot
+ * audience: kids 6–10 · use: play a round, then play again · tone: playful
  */
+
 :root {
+  /* Paper & ink — cream, never white; ink, never black */
+  --color-paper: oklch(97% 0.012 95);
+  --color-paper-2: oklch(94% 0.016 95);
+  --color-paper-3: oklch(91% 0.02 95);
+  --color-surface: oklch(99.5% 0.004 95);
+  --color-ink: oklch(20% 0.012 250);
+  --color-ink-2: oklch(42% 0.015 250);
+  --color-rule: oklch(84% 0.022 95);
+
+  /* Accents — one job each (design.md § Theme) */
+  --color-pear: oklch(86% 0.18 95);
+  --color-pear-deep: oklch(72% 0.15 85);
+  --color-pear-tint: oklch(95% 0.06 95);
+  --color-pear-cast: oklch(76% 0.2 95 / 0.45);
+  --color-cyan: oklch(66% 0.18 235);
+  --color-cyan-ink: oklch(44% 0.13 240);
+  --color-cyan-tint: oklch(94% 0.035 235);
+  --color-coral: oklch(68% 0.24 18);
+  --color-coral-ink: oklch(50% 0.19 22);
+  --color-coral-tint: oklch(94% 0.035 18);
+  --color-mint: oklch(80% 0.16 150);
+  --color-mint-ink: oklch(46% 0.12 150);
+  --color-mint-tint: oklch(94% 0.05 150);
+  --color-focus: oklch(50% 0.17 250);
+  --color-shadow: oklch(20% 0.012 250 / 0.14);
+
+  /* Type */
+  --font-display: var(--font-jakarta), 'Plus Jakarta Sans', ui-rounded, system-ui, sans-serif;
+  --font-body: var(--font-jakarta), 'Plus Jakarta Sans', ui-rounded, system-ui, sans-serif;
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5rem;
+  --text-xl: 2rem;
+  --text-display: clamp(2.5rem, 6vw + 1rem, 4.25rem);
+  --text-figure: clamp(4rem, 12vw, 7rem);
+  --tracking-display: -0.025em;
+
+  /* Space (4-pt) */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4.5rem;
+  --space-3xl: 7rem;
+  --shell: 1080px;
+  --gutter: clamp(16px, 4vw, 40px);
+
+  /* Shape — chunky toy physics */
+  --radius-card: 28px;
+  --radius-answer: 22px;
+  --radius-input: 16px;
+  --radius-pill: 999px;
+  --edge: 5px;
   --tap-min: 48px;
-  --answer-min-height: 64px;
-  --gap: 16px;
-  --radius: 18px;
-  --font-body: 1.25rem; /* 20px */
-  --font-large: 1.75rem;
-  --font-title: 2.25rem;
-  --font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --answer-min-height: 72px;
 
-  /* AA-contrast palette (text on bg ≥ 4.5:1) */
-  --color-bg: #fff8ec;
-  --color-surface: #ffffff;
-  --color-text: #1f2a44;
-  --color-muted: #4a5578;
-  --color-primary: #1d4ed8;
-  --color-primary-text: #ffffff;
-  --color-correct: #15803d;
-  --color-correct-bg: #dcfce7;
-  --color-reveal: #b45309;
-  --color-reveal-bg: #fef3c7;
-  --color-border: #c7cfe2;
-  --color-focus: #f59e0b;
-  --color-celebrate: #7c3aed;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #111827;
-    --color-surface: #1f2937;
-    --color-text: #f9fafb;
-    --color-muted: #cbd5e1;
-    --color-primary: #60a5fa;
-    --color-primary-text: #0b1220;
-    --color-correct: #4ade80;
-    --color-correct-bg: #14532d;
-    --color-reveal: #fbbf24;
-    --color-reveal-bg: #451a03;
-    --color-border: #475569;
-    --color-celebrate: #c4b5fd;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-press: 70ms;
+  --dur-hover: 140ms;
+  --dur-reveal: 320ms;
+  --dur-count: 1200ms;
 }

@@ -1,9 +1,11 @@
 'use client';
 
+import { TopBar } from './components/TopBar';
+import { useSolo } from './RoundProvider';
 import { PlayScreen } from './screens/PlayScreen';
 import { StartScreen } from './screens/StartScreen';
 import { SummaryScreen } from './screens/SummaryScreen';
-import { useSolo } from './RoundProvider';
+import styles from './solo.module.css';
 
 /**
  * The solo quiz is one client-side page whose screen follows the round's phase. No server
@@ -11,14 +13,23 @@ import { useSolo } from './RoundProvider';
  */
 export function SoloApp() {
   const { round } = useSolo();
+  let screen;
   switch (round?.phase) {
     case 'created':
     case 'question':
     case 'feedback':
-      return <PlayScreen key={round.id} />;
+      screen = <PlayScreen key={round.id} />;
+      break;
     case 'finished':
-      return <SummaryScreen />;
+      screen = <SummaryScreen />;
+      break;
     default:
-      return <StartScreen />;
+      screen = <StartScreen />;
   }
+  return (
+    <div className={styles.app}>
+      <TopBar />
+      {screen}
+    </div>
+  );
 }

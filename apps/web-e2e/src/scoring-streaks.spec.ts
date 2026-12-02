@@ -38,6 +38,6 @@ test.describe('User Story 2 — speed scoring and streaks', () => {
     await pickWrong(page);
     await expect(page.getByTestId('celebration')).toHaveCount(0);
     await expect(page.getByTestId('streak-badge')).toHaveCount(0);
-    await expect(page.getByRole('status')).not.toContainText(/streak|lost|wrong|fail/i);
+    await expect(page.getByRole('status')).not.toContainText(/\b(streak|lost|wrong|fail)\b/i);
   });
 });
