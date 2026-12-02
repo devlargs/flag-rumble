@@ -126,6 +126,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Battle: a failed answer request (offline, server error, busy) no longer locks the player out
+  of the question; their pick is cleared so they can tap again (#4).
 - Battle: a failed Realtime broadcast no longer turns a saved room change into a 500 or drops
   battle history, stats or answer records; the broadcast is now best-effort (#3).
 - Password reset: the reset email now opens `/account/reset` (web, iPhone and Android), where

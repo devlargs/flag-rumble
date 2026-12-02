@@ -70,6 +70,45 @@ describe('battle store', () => {
     expect(await store.answer(q.choices[1])).toBe(false);
   });
 
+  it('rolls back my pick when the answer request fails so I can tap again', async () => {
+    const { t, server, store } = setup();
+    await store.createRoom('Ana');
+    server.actAs('guest-uid');
+    await server.api.joinRoom('ABC234', 'Mia');
+    server.actAs('host-uid');
+    await store.start();
+    await t.advance(3_000);
+    const q = store.getState().snapshot!.battle!.question!;
+    await t.advance(q.showAt - t.timers.now() + 500);
+    const realAnswer = server.api.answer;
+    for (const code of ['OFFLINE', 'BUSY', 'INTERNAL'] as const) {
+      server.api.answer = async () => ({ ok: false, code, status: code === 'OFFLINE' ? 0 : 503 }) as never;
+      expect(await store.answer(q.choices[0])).toBe(false);
+      expect(store.getState().myPick).toBeNull();
+      expect(store.getState().error).toBe(code);
+    }
+    server.api.answer = realAnswer;
+    expect(await store.answer(q.choices[1])).toBe(true);
+    expect(store.getState().myPick).toEqual({ questionIndex: 0, code: q.choices[1] });
+    expect(store.getState().lastAnswerAccepted).toBe(true);
+    expect(store.getState().error).toBeNull();
+  });
+
+  it('keeps my pick when the server says I already answered', async () => {
+    const { t, server, store } = setup();
+    await store.createRoom('Ana');
+    server.actAs('guest-uid');
+    await server.api.joinRoom('ABC234', 'Mia');
+    server.actAs('host-uid');
+    await store.start();
+    await t.advance(3_000);
+    const q = store.getState().snapshot!.battle!.question!;
+    await t.advance(q.showAt - t.timers.now() + 500);
+    server.api.answer = async () => ({ ok: false, code: 'ALREADY_ANSWERED', status: 409 }) as never;
+    expect(await store.answer(q.choices[0])).toBe(false);
+    expect(store.getState().myPick).toEqual({ questionIndex: 0, code: q.choices[0] });
+  });
+
   it('reports join errors', async () => {
     const { store } = setup();
     expect(await store.joinRoom('ZZZZZZ', 'Mia')).toBe(false);

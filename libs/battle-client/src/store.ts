@@ -243,7 +243,13 @@ export function createBattleStore(deps: StoreDeps) {
       set({ myPick: { questionIndex: q.index, code } });
       const res = await deps.api.answer(roomId, q.index, code, clientElapsedMs);
       if (!res.ok) {
-        if (res.code !== 'ALREADY_ANSWERED') set({ error: res.code });
+        // The server already has an answer for this question: keep the pick.
+        if (res.code === 'ALREADY_ANSWERED') return false;
+        // Otherwise the server never recorded it — roll back so the player can tap again.
+        // Re-read: a snapshot may have changed the pick while the request was in flight.
+        const pick: BattleState['myPick'] = state.myPick as BattleState['myPick'];
+        const rollback = pick && pick.questionIndex === q.index && pick.code === code;
+        set({ error: res.code, ...(rollback ? { myPick: null } : {}) });
         return false;
       }
       set({ lastAnswerAccepted: res.data.accepted });
