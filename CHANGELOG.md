@@ -60,6 +60,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `.gitignore`: ignore the local `credentials-for-claude.md` handover file, the generated Supabase
+  `game-core` bundle and `supabase/.env.local`.
 - Constitution v2.1.0: allows a direct-to-`staging` workflow (local test + typecheck before push,
   CI on `staging` pushes); `main` still changes only via pull request.
 - Constitution v2.0.0: Principle III now allows optional email/password accounts (email used only
