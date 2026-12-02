@@ -49,6 +49,9 @@ export function Chunky({
         <View
           style={[
             {
+              // Fill the button when a row/grid stretches it, so the edge stays a constant
+              // `sizes.edge` instead of absorbing the extra height as a thick band.
+              flexGrow: 1,
               backgroundColor: face,
               borderRadius: radius,
               marginTop: pressed ? sizes.edge - 1 : 0,

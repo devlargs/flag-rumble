@@ -73,3 +73,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Railway web deploy returned 404 on every page: the repo root had no `build`/`start` scripts, so
   Railway served it as a static site. Added root `build`/`start` scripts and `railway.json` so the
   Next.js server runs instead.
+- Mobile: answer buttons in the same row no longer look mismatched when one name wraps to two
+  lines (e.g. "São Tomé and Príncipe"). The shorter button's face now fills its stretched height
+  instead of leaving a thick dark edge underneath, on iPhone and Android.
