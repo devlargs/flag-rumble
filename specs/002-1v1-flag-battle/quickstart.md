@@ -32,7 +32,7 @@ confirmations are captured by Inbucket.
 ## 1. Shared logic (required gate)
 
 ```bash
-pnpm exec nx test game-core        # battle guarantees B1–B17 (contracts/game-core-battle-api.md)
+pnpm exec nx test game-core        # battle guarantees B1–B18 (contracts/game-core-battle-api.md)
 pnpm exec nx test battle-client    # store, version ordering, clock sync, tick scheduling
 pnpm exec nx test supabase         # Edge Function handlers with in-memory repo and fake clock
 pnpm exec supabase test db         # pgTAP: RLS for rooms, seats, history, stats, realtime.messages
@@ -78,6 +78,8 @@ Supabase, including axe checks).
 | B goes offline (DevTools) for 15 s, then back | A sees "lost connection…"; B rejoins at the current question, score kept | FR-028, SC-006 |
 | B offline for 35 s | Battle ends; A wins; "Your friend had to leave" | FR-028 |
 | Host leaves the waiting room | Guest sees "The battle was closed" and goes to Join | FR-029 |
+| Guest leaves the waiting room | Host sees "<friend> left. Share the code again!"; same code still works for a new guest | FR-029a |
+| Both players go offline for 35 s mid-battle, then call `/sweep` | Room closed as cancelled; returning player sees "This battle ended…"; no history rows | FR-028, B18 |
 | Turn off the network, tap Battle a Friend | Friendly offline message; solo still plays | FR-033 |
 
 ## 5. Mobile (iPhone and Android)
@@ -102,12 +104,18 @@ pnpm android   # Android emulator
 
 | Step | Expected | Covers |
 |---|---|---|
-| Account → Make an account (email, password) → confirm via Inbucket (`http://localhost:54324`) | Logged in; nickname saved | FR-001b, FR-036 |
+| Make an account without ticking "I'm 13 or older" | Create stays disabled; API call with `over13: false` → `AGE_NOT_CONFIRMED`; no user created | FR-001c |
+| Make an account with the box ticked | Logged in at once; "Check your email…" banner shown | FR-001b, FR-001d |
+| Play a battle before confirming | No history row and totals unchanged | FR-001d |
+| Confirm via Inbucket (`http://localhost:54324`), play again | Banner gone; this battle is saved; nickname saved | FR-036, FR-037 |
+| Password reset for an unconfirmed or unknown email | API returns 200; no email in Inbucket | R20 |
 | Logged-in vs guest battle | Allowed; badge shows Player / Guest | FR-001a |
 | After the battle, open Account | Totals +1, history lists the opponent nickname, scores, result, date; no email | FR-037, FR-038 |
 | A player leaves mid-battle | Counts as a loss for the leaver, a win for the other | FR-039 |
 | Log in on a second device | Same nickname pre-filled | FR-036 |
 | SQL as user X: `select * from battle_history` | Only X's rows | FR-038 |
+| Account → Delete my account with a wrong password | "That password didn't match"; nothing deleted | FR-040 |
+| Delete with the right password (while in a waiting room) | Leaves the room; `auth.users`, `profiles`, `player_stats`, `battle_history` rows for X gone; app back in guest mode; opponent's history still shows X's nickname | FR-040 |
 
 ## 7. Anti-cheat (SC-005)
 

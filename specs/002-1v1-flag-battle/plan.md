@@ -13,7 +13,9 @@ email/password accounts). Players meet only via a 6-character room code or a sha
 opens the app on iPhone/Android, or the website otherwise. Both players get the same 10 flag
 questions at the same moment, and the server checks answers and scores them with a latency-fair
 speed bonus. Results, rematch, 30-second reconnects, and private history/stats for logged-in
-players complete the feature.
+players complete the feature. Accounts are for players 13 and older (a checkbox, with no age
+stored), can play before confirming their email (history only saves once confirmed), and can
+be deleted in the app.
 
 Technical approach: a pure **battle reducer in `game-core`** (same rules as solo) runs inside a
 single **Supabase Edge Function** that is the only writer of battle state. State is
@@ -40,7 +42,7 @@ mobile auth session; Supabase extensions `pg_cron`, `pg_net`, `supabase_vault`.
 `battle_history`. RLS is on for all tables. Rooms and battles are deleted 24 h after close;
 history is kept for accounts. The device keeps the existing local profile and Supabase session.
 
-**Testing**: Vitest + fast-check (`game-core` battle guarantees B1–B17, `battle-client`,
+**Testing**: Vitest + fast-check (`game-core` battle guarantees B1–B18, `battle-client`,
 function handlers with an in-memory repo); pgTAP via `supabase test db` (RLS); Playwright
 two-context e2e against local Supabase + axe; jest-expo + Maestro flows on iOS simulator and
 Android emulator.
@@ -63,7 +65,7 @@ unaffected; no ads or trackers (no Firebase/Branch for links).
 each, ~12 heartbeats/min per player, ~1 function call per answer/tick. That's well within Supabase
 free/pro limits. About 6 new screens per app.
 
-No **NEEDS CLARIFICATION** items remain; all are resolved in [research.md](./research.md) (R1–R17).
+No **NEEDS CLARIFICATION** items remain; all are resolved in [research.md](./research.md) (R1–R22).
 
 ## Constitution Check
 
@@ -73,26 +75,15 @@ No **NEEDS CLARIFICATION** items remain; all are resolved in [research.md](./res
 |---|-----------|------------------------|-----|------|
 | I | Nx monorepo, strict TS | New `libs/battle-client` (`scope:shared`, `type:client`) and `supabase` Nx project; all strict; module-boundary rules: `type:core` must not depend on `type:client`; apps may use both. | ✅ | ✅ |
 | II | Shared game core | Room codes, battle reducer, latency clamp, winner/tie, forfeit, rematch, snapshot sanitizer all in `game-core/battle` (pure, `now` + `Rng` injected). The Edge Function and apps are thin adapters. `game-core` stays free of Supabase (lint). | ✅ | ✅ |
-| III | Kid-first safety & privacy (NON-NEGOTIABLE) | ✅ No chat or free text (FR-030); invite-only codes/links, no lobbies or profiles (FR-004); no ads or trackers (deep links without SDKs); guests share nickname only; email never shown to others; RLS. **❌ Email + password accounts conflict with "the only personal data collected from a player MUST be a nickname".** | ❌ | ❌ (pending amendment) |
+| III | Kid-safe privacy for guests and accounts (NON-NEGOTIABLE, v2.0.0) | No chat or free text (FR-030); invite-only codes/links, no lobbies or profiles (FR-004); no ads or trackers (deep links without SDKs); guests share nickname only; accounts: email lives only in Supabase Auth, used only to sign in, never in snapshots or history (FR-031, FR-038); 13+ checkbox, no age stored (FR-001c, R19); all account data deleted with the account via `ON DELETE CASCADE` + in-app deletion (FR-040, R18). | ✅ | ✅ |
 | IV | Supabase backend & realtime | Supabase Auth (anonymous + email), Postgres + RLS on every table, Realtime private channels, versioned migrations in `supabase/migrations`; backend authoritative for timing and scoring. | ✅ | ✅ |
 | V | Offline-capable solo | Battle routes are online-only and excluded from precache; missing network or env → friendly message; the solo code path makes no Supabase calls; `battle-client` is lazy-loaded. | ✅ | ✅ |
 | VI | Accessible for kids | Reuses solo components (64 pt answers, ring timer); icon + words for answered/away/results; announcements for every state change; axe gate on new screens. | ✅ | ✅ |
-| VII | Tested game logic (NON-NEGOTIABLE) | B1–B17 unit/property tests with injected clock and seed; handler tests; pgTAP RLS tests; all in CI. | ✅ | ✅ |
+| VII | Tested game logic (NON-NEGOTIABLE) | B1–B18 unit/property tests with injected clock and seed; handler tests; pgTAP RLS tests; all in CI. | ✅ | ✅ |
 | VIII | Git discipline | Conventional Commits (`feat(game-core): …`, `feat(supabase): …`); CHANGELOG entry per commit; owner's workflow commits to `staging` (trunk-exempt). | ✅ | ✅ |
 
-**Result**: ❌ **BLOCKED on Principle III** until the constitution is amended. Every other gate
-passes. Design artifacts are complete and assume the amendment below. **Do not start
-`/speckit-implement` on account features (FR-001b, FR-036–FR-039) until the amendment is
-merged.** Guest-only battles (Stories 1–4) comply today and could ship first.
-
-**Required amendment** (run `/speckit-constitution`; MAJOR → v2.0.0, because a NON-NEGOTIABLE rule
-is redefined):
-- Audience: "Flag Rumble is played by kids and adults."
-- Personal data: guests share only a nickname. Optional accounts may collect an email and
-  password, used only to sign in, never shown to other players, and never used for marketing.
-  No location, photos, contacts or precise age, ever.
-- Everything else in III stays as is (no ads/trackers, no open chat, invite-only, no
-  discoverable profiles, anonymous aggregate analytics only).
+**Result**: ✅ **PASS** (re-checked against constitution v2.0.0 after Phase 1). The earlier
+Principle III block was resolved by the v2.0.0 amendment; no unjustified deviations remain.
 
 ## Project Structure
 
@@ -101,11 +92,11 @@ is redefined):
 ```text
 specs/002-1v1-flag-battle/
 ├── plan.md              # This file
-├── research.md          # Phase 0 decisions R1–R17
+├── research.md          # Phase 0 decisions R1–R22
 ├── data-model.md        # Domain state, DB tables, RLS, state machines
 ├── quickstart.md        # Validation guide
 ├── contracts/
-│   ├── game-core-battle-api.md  # Pure battle API + guarantees B1–B17
+│   ├── game-core-battle-api.md  # Pure battle API + guarantees B1–B18
 │   ├── battle-api.md            # Edge Function routes, errors, RPC, authorization
 │   ├── realtime-events.md       # Private channel, RoomSnapshot v1, client rules
 │   └── ui-screens.md            # Routes, deep links, screens, copy, a11y
@@ -120,7 +111,7 @@ libs/
 ├── game-core/src/battle/          # NEW: pure battle engine (no Supabase)
 │   ├── constants.ts  types.ts  roomCode.ts  latency.ts  outcome.ts
 │   ├── reducer.ts    snapshot.ts index.ts
-│   └── __tests__/                 # B1–B17 unit + fast-check property tests
+│   └── __tests__/                 # B1–B18 unit + fast-check property tests
 ├── battle-client/                 # NEW: shared networking (supabase-js), no React
 │   └── src/
 │       ├── config.ts              # reads injected env; "battle unavailable" when missing
@@ -146,6 +137,7 @@ supabase/                          # NEW Nx project "supabase"
 │   └── battle/
 │       ├── index.ts               # Deno.serve router → handlers
 │       ├── handlers.ts            # create/join/state/settings/start/answer/tick/rematch/leave/sync/me/sweep
+│       ├── account.ts             # signup (13+ gate), password-reset, delete account (R18–R20)
 │       ├── repo.ts                # BattleRepo port + Postgres impl (version-checked writes)
 │       ├── broadcast.ts           # Realtime broadcast via service role
 │       └── handlers.test.ts       # Vitest with in-memory repo + fake clock
@@ -156,6 +148,7 @@ supabase/                          # NEW Nx project "supabase"
 apps/web/src/
 ├── app/battle/page.tsx  app/battle/[roomId]/page.tsx
 ├── app/join/page.tsx    app/join/[code]/page.tsx   app/account/page.tsx
+├── app/account/confirmed/page.tsx                  # email-confirmation landing (deep-linked, R20)
 ├── app/.well-known/apple-app-site-association/route.ts
 ├── app/.well-known/assetlinks.json/route.ts
 ├── features/battle/               # useBattle hook, Waiting/Join/Battle/Results screens
@@ -186,7 +179,6 @@ Module boundaries: `type:core` → `type:data` only; `type:client` → `type:cor
 
 | Violation / Addition | Why Needed | Simpler Alternative Rejected Because |
 |-----------|------------|-------------------------------------|
-| **Principle III: email collected for accounts** (blocking; needs constitution v2.0.0) | Owner decision in clarification: audience is kids and adults; logged-in players with email/password and saved history (FR-001b, FR-036–FR-039) | Guest-only (current constitution): rejected by the owner. Parent-held accounts: not chosen. Mitigation: email is used for sign-in only, never shown or shared, and guests remain nickname-only. |
 | New `battle-client` library | Both apps need the same protocol, clock sync, ordering and heartbeat logic | Per-app networking code would duplicate the protocol (violates II's spirit and doubles test effort) |
 | New `supabase` Nx project + generated `game-core` bundle | Server must run the same rules as clients (II, IV) | SQL re-implementation duplicates the rules; a separate Node server adds a second backend |
 | Deadline/tick model instead of server timers | Edge Functions can't hold timers | pg_cron per-second polling is too coarse; a long-running worker means more infrastructure |

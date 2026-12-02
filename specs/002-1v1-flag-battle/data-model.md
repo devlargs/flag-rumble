@@ -76,8 +76,8 @@ The first answer per seat per question is final; any later answer is rejected (F
 |---|---|---|
 | scores | `Record<SeatRole, number>` | |
 | correct | `Record<SeatRole, number>` | |
-| outcome | `{ winner: SeatRole } \| { tie: true }` | Higher score, then more correct, then tie (FR-024) |
-| reason | `'completed' \| 'forfeit'` | A forfeit makes the remaining seat the winner (FR-028) |
+| outcome | `{ winner: SeatRole } \| { tie: true } \| null` | Higher score, then more correct, then tie (FR-024); `null` only when `cancelled` |
+| reason | `'completed' \| 'forfeit' \| 'cancelled'` | A forfeit makes the remaining seat the winner; `cancelled` = both away for more than 30 s (FR-028, R21) |
 | missed | `Record<SeatRole, CountryCode[]>` | For the results screen (FR-026) |
 
 ### Room (aggregate root, what the reducer receives)
@@ -86,6 +86,8 @@ The first answer per seat per question is final; any later answer is rejected (F
 | id | `string` (uuid) | |
 | code | `RoomCode` | 6 chars from `ROOM_CODE_ALPHABET` (FR-002) |
 | status | `RoomStatus` | `waiting \| playing \| finished \| closed` |
+| closedReason | `'hostLeft' \| 'expired' \| 'left' \| 'cancelled' \| null` | Why the room closed |
+| lastEvent | `{ type: 'guestJoined' \| 'guestLeft'; nickname } \| null` | For friendly notices (FR-029a) |
 | settings | `BattleSettings` | Host-editable only while `waiting` or `finished` (FR-009/010) |
 | seats | `{ host: Seat; guest: Seat \| null }` | |
 | battle | `Battle \| null` | Current or last battle |
@@ -98,7 +100,7 @@ The first answer per seat per question is final; any later answer is rejected (F
 ```
 waiting ──START (host, guest present)──▶ playing ──last reveal / forfeit──▶ finished
    │  ▲                                                                       │
-   │  └──────── guest LEAVE (room stays open) ◀──────────────────────────┐    │
+   │  └── guest LEAVE: seat freed, same code, expiresAt = now+10 min ◀───┐    │
    │                                                                     │    │
    ├─ host LEAVE / expiresAt ─▶ closed        finished ─both REMATCH─▶ playing (battle n+1)
                                                finished ─LEAVE / expiresAt─▶ closed
@@ -108,7 +110,8 @@ waiting ──START (host, guest present)──▶ playing ──last reveal / f
 ```
 countdown ──countdownEndsAt──▶ question(i) ──both answered | closesAt──▶ reveal(i)
 reveal(i) ──revealEndsAt, i<9──▶ question(i+1)        reveal(9) ──revealEndsAt──▶ finished
-any non-finished ──seat forfeited──▶ finished (reason: forfeit)
+any non-finished ──one seat away > 30 s / LEAVE──▶ finished (reason: forfeit)
+any non-finished ──both seats away > 30 s──▶ finished (reason: cancelled) and room → closed
 ```
 
 ### Reducer events (server-applied, `now` injected)
@@ -178,7 +181,7 @@ Used for RLS membership checks and heartbeats, and kept in sync with `state.seat
 ### `profiles` (accounts only)
 | Column | Type | Notes |
 |---|---|---|
-| user_id | uuid PK FK → auth.users ON DELETE CASCADE | Only non-anonymous users |
+| user_id | uuid PK FK → auth.users ON DELETE CASCADE | Only non-anonymous users; created by `account/signup` |
 | nickname | text not null | Validated by the function (FR-036) |
 | updated_at | timestamptz | |
 
@@ -204,7 +207,7 @@ handles it.
 | opponent_kind | text `CHECK IN ('guest','account')` | |
 | my_score, opponent_score | int not null | |
 | result | text `CHECK IN ('win','loss','tie')` | |
-| reason | text `CHECK IN ('completed','forfeit')` | FR-039 |
+| reason | text `CHECK IN ('completed','forfeit')` | FR-039 (cancelled battles are never written) |
 | region, difficulty | text | |
 | ended_at | timestamptz not null | Index `(user_id, ended_at desc)` |
 
@@ -218,6 +221,12 @@ only the service role broadcasts.
 ### RPC `touch_seat(p_room_id uuid) → void`
 `SECURITY DEFINER`. It updates `room_seats.last_seen_at = now()` where `room_id = p_room_id AND
 user_id = auth.uid()`. It does nothing for a non-member (R7, FR-032).
+
+### Account deletion (FR-040)
+Every account-linked table (`profiles`, `player_stats`, `battle_history`, `room_seats`,
+`join_attempts`) references `auth.users(id) ON DELETE CASCADE`, so `auth.admin.deleteUser`
+removes all of the player's data in one step. No table stores another player's `user_id` or
+email, so other players' history is untouched (R18).
 
 ### Scheduled jobs (`pg_cron`)
 - `battle_sweep`: every minute, calls `battle/sweep` via `pg_net` with a secret header (R14).
@@ -237,6 +246,10 @@ user_id = auth.uid()`. It does nothing for a non-member (R7, FR-032).
 | Elapsed clamp, late cutoff | `clampElapsed` | FR-018a |
 | Answer hidden until reveal | `toSnapshot` | FR-019, FR-020 |
 | Winner, tie-breaks | `decideOutcome` | FR-024 |
-| 30 s forfeit | reducer `TICK`/`SWEEP` | FR-028 |
+| 30 s forfeit; both away → cancelled, no history | reducer `TICK`/`SWEEP` | FR-028, FR-039 |
+| Guest leaves while waiting → seat freed, expiry restarts | reducer `LEAVE` | FR-029a |
+| History/stats only for confirmed-email accounts | function at finish (`email_confirmed_at`) | FR-001d, FR-037 |
+| 13+ checkbox required, never stored | function `account/signup` | FR-001c |
+| Delete account: password re-check, leave room, cascade delete | function `DELETE /me` | FR-040 |
 | 10 failed joins/min | function + `join_attempts` | FR-007 |
 | Only own room / own history | RLS + function auth checks | FR-032, FR-038 |

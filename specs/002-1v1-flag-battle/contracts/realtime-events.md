@@ -22,7 +22,8 @@ interface RoomSnapshot {
   version: number;                 // apply only if > the last applied version
   serverNow: number;               // for drift checks
   status: 'waiting' | 'playing' | 'finished' | 'closed';
-  closedReason?: 'hostLeft' | 'expired' | 'left';
+  closedReason?: 'hostLeft' | 'expired' | 'left' | 'cancelled';
+  lastEvent: null | { type: 'guestJoined' | 'guestLeft'; nickname: string };   // FR-029a notices
   settings: { region: Region; difficulty: Difficulty };
   seats: {
     host: SeatView;
@@ -49,8 +50,8 @@ interface RoomSnapshot {
     revealEndsAt: number | null;
     scores: { host: number; guest: number };
     result: null | {
-      outcome: { winner: 'host' | 'guest' } | { tie: true };
-      reason: 'completed' | 'forfeit';
+      outcome: { winner: 'host' | 'guest' } | { tie: true } | null;   // null only when cancelled
+      reason: 'completed' | 'forfeit' | 'cancelled';
       correct: { host: number; guest: number };
       missed: { host: CountryCode[]; guest: CountryCode[] };   // FR-026
     };

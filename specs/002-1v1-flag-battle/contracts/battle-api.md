@@ -25,6 +25,9 @@ same state change is broadcast to the room channel (see [realtime-events.md](./r
 | `POST /sync/echo` | `{ roomId?, nonce }` | `200 { serverNow, rttMs }`; stores the RTT on the caller's seat | `BAD_NONCE` |
 | `GET /me` | — | `200 { kind, nickname?, stats?, history? }` (accounts: stats + last 50 battles) | — |
 | `PUT /me/nickname` | `{ nickname }` | `200` (accounts only) | `BAD_NICKNAME`, `NOT_ACCOUNT` |
+| `POST /account/signup` | `{ email, password, nickname, over13: true }` | `201 { needsConfirmation: true }`; converts the caller's guest session in place when anonymous (R19) | `AGE_NOT_CONFIRMED`, `BAD_NICKNAME`, `WEAK_PASSWORD`, `EMAIL_TAKEN` |
+| `POST /account/password-reset` | `{ email }` | always `200` (sends only for an existing, confirmed account) (R20) | — |
+| `DELETE /me` | `{ password }` | `204`; leaves any room first, then deletes the account and all linked data (R18) | `NOT_ACCOUNT`, `WRONG_PASSWORD`, `RATE_LIMITED` |
 | `POST /sweep` | — (header `x-sweep-secret`) | `200 { processed }` | `403` |
 
 `nonce` = `base64(serverNow).HMAC-SHA256(secret)`. It's valid for 5 s and single use.
@@ -39,7 +42,10 @@ same state change is broadcast to the room channel (see [realtime-events.md](./r
 |---|---|---|
 | `NOT_FOUND` / `ROOM_CLOSED` | 404 / 410 | `battle.join.notFound` — "We can't find that battle. Check the code!" |
 | `ROOM_FULL` | 409 | `battle.join.full` — "This battle is full" |
-| `RATE_LIMITED` | 429 | `battle.join.slowDown` |
+| `RATE_LIMITED` | 429 | `battle.join.slowDown` / `account.slowDown` |
+| `AGE_NOT_CONFIRMED` | 422 | `account.signup.over13` — "Accounts are for players 13 and older" |
+| `WRONG_PASSWORD` | 403 | `account.delete.wrongPassword` — "That password didn't match" |
+| `WEAK_PASSWORD` / `EMAIL_TAKEN` | 422 / 409 | `account.signup.weakPassword` / `account.signup.emailTaken` |
 | `BAD_NICKNAME` | 422 | same message as solo |
 | `NOT_HOST`, `NEEDS_GUEST`, `WRONG_PHASE`, `ALREADY_ANSWERED`, `QUESTION_CLOSED`, `BAD_CHOICE`, `BAD_SETTINGS`, `NOT_MEMBER`, `NOT_ACCOUNT`, `BAD_NONCE` | 403/409/422 | none (the UI prevents these; they're logged) |
 | `VERSION_CONFLICT` | — | never returned: the function retries up to 3 times internally |
@@ -54,6 +60,7 @@ same state change is broadcast to the room channel (see [realtime-events.md](./r
 
 - A caller acts only as the seat whose `user_id = auth.uid()` (FR-032); `role` is never taken
   from the body.
-- `GET /me` and `PUT /me/nickname` only touch the caller's own rows (FR-038).
+- `GET /me`, `PUT /me/nickname` and `DELETE /me` only touch the caller's own rows (FR-038, FR-040); the email used for re-authentication comes from the caller's JWT, never the body.
+- `GET /me` returns `emailConfirmed: boolean`; history/stats are written only for confirmed accounts (FR-001d).
 - The response never includes another user's `user_id` or email.
 - `/sweep` only accepts the secret from `pg_cron` (stored in Supabase Vault).

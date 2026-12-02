@@ -25,8 +25,8 @@ there's no network (or Supabase env vars are missing), every battle entry point 
 |---|---|
 | Share URL | `https://<WEB_ORIGIN>/join/<CODE>` (`WEB_ORIGIN` from env: `NEXT_PUBLIC_WEB_ORIGIN` / `EXPO_PUBLIC_WEB_ORIGIN`) |
 | Web | `/join/[code]` page pre-fills the code and nickname, so it's one tap to join |
-| iOS | `app.json` → `ios.associatedDomains: ["applinks:<host>"]`; web serves `GET /.well-known/apple-app-site-association` (JSON, no redirect, no extension) with `applinks.details[].appIDs: ["<APPLE_TEAM_ID>.app.flagrumble.mobile"]`, `components: [{ "/": "/join/*" }]` |
-| Android | `app.json` → `android.intentFilters: [{ action: "VIEW", autoVerify: true, data: [{ scheme: "https", host: "<host>", pathPrefix: "/join" }], category: ["BROWSABLE","DEFAULT"] }]`; web serves `GET /.well-known/assetlinks.json` with `package_name: "app.flagrumble.mobile"` and `sha256_cert_fingerprints` from `ANDROID_SHA256_FINGERPRINTS` |
+| iOS | `app.json` → `ios.associatedDomains: ["applinks:<host>"]`; web serves `GET /.well-known/apple-app-site-association` (JSON, no redirect, no extension) with `applinks.details[].appIDs: ["<APPLE_TEAM_ID>.app.flagrumble.mobile"]`, `components: [{ "/": "/join/*" }, { "/": "/account/confirmed" }]` |
+| Android | `app.json` → `android.intentFilters: [{ action: "VIEW", autoVerify: true, data: [{ scheme: "https", host: "<host>", pathPrefix: "/join" }, { scheme: "https", host: "<host>", path: "/account/confirmed" }], category: ["BROWSABLE","DEFAULT"] }]`; web serves `GET /.well-known/assetlinks.json` with `package_name: "app.flagrumble.mobile"` and `sha256_cert_fingerprints` from `ANDROID_SHA256_FINGERPRINTS` |
 | Fallback | Scheme `flagrumble://join/<CODE>` (dev builds / Expo Go) |
 | Share action | Web: `navigator.share` if available, otherwise copy to clipboard. Mobile: `Share.share` (iOS share sheet / Android chooser) |
 
@@ -42,7 +42,8 @@ there's no network (or Supabase env vars are missing), every battle entry point 
   values shown read-only, with the hint "Your friend picks" (FR-010).
 - Start button (host only): disabled with "Waiting for your friend…" until a guest joins (FR-011).
 - Leave button. When the host leaves, the guest sees `battle.closed` and goes to Join (FR-029).
-  When the guest leaves, the host's guest seat empties and the room stays open.
+  When the guest leaves, the host's guest seat empties, the room stays open with the same code,
+  and the host sees `battle.wait.guestLeft` ("<friend> left. Share the code again!") (FR-029a).
 
 ## Join screen
 
@@ -71,6 +72,8 @@ there's no network (or Supabase env vars are missing), every battle entry point 
   shows a static badge). Tie: both are celebrated with `battle.result.tie`. Not winning:
   `battle.result.encourage.*` (FR-025). A forfeit shows `battle.result.friendLeft`.
 - "Flags to learn": your missed flags with country names (FR-026).
+- Cancelled battle (both dropped): a returning player sees `battle.cancelled` ("This battle
+  ended. Start a new one?") with New battle and Home (FR-028).
 - Buttons: **Rematch** (shows "Waiting for <friend>…" and the friend's "Wants a rematch!" badge
   once requested), **Home**. If the friend leaves, show `battle.rematch.friendLeft` with Home
   and "New battle".
@@ -80,6 +83,16 @@ there's no network (or Supabase env vars are missing), every battle entry point 
 
 - Logged out: "Log in" and "Make an account" tabs (email, password ≥ 8 chars, show-password
   toggle), plus "Forgot password?". Copy says it's optional: "You can always play as a guest."
+- Make an account: the line "Accounts are for players 13 and older" and a required checkbox
+  "I'm 13 or older" (≥ 48 pt target, labeled for screen readers). Create is disabled until it's
+  ticked, with a "Play as a guest" link for younger players (FR-001c). No birthdate field.
+- Unconfirmed email: a persistent banner on Home and Account, icon + words: "Check your email to
+  save your battles", plus a "Send again" button (FR-001d). Results show "Confirm your email to
+  save battles" instead of "Saved to your battles".
+- Delete my account: at the bottom of Account, a secondary-style button. A confirm sheet explains
+  what is deleted (nickname, stats, battle history) and asks for the password. A wrong password
+  shows `account.delete.wrongPassword`. On success: signed out, guest mode, `account.deleted`
+  ("Your account is gone. You can still play as a guest.") (FR-040).
 - Logged in: nickname (editable, same rules), lifetime totals as four tiles (Played, Wins,
   Losses, Ties, each with an icon + number + word), past battles list (opponent nickname, both
   scores, result word + icon, date), and a Log out button. Email is shown only here, to its
@@ -90,7 +103,8 @@ there's no network (or Supabase env vars are missing), every battle entry point 
 
 - New families: `battle.home.*`, `battle.wait.*`, `battle.join.*`, `battle.countdown.*`,
   `battle.answered.*`, `battle.away.*`, `battle.reveal.*`, `battle.result.win|tie|encourage|friendLeft`,
-  `battle.rematch.*`, `battle.closed`, `battle.offline`, `account.*`.
+  `battle.rematch.*`, `battle.closed`, `battle.cancelled`, `battle.wait.guestLeft`, `battle.offline`,
+  `account.*` (incl. `account.signup.over13`, `account.confirm.banner`, `account.delete.*`).
 - The existing banned-words test is extended to `battle.result.encourage.*`,
   `battle.result.friendLeft`, `battle.reveal.*` and `battle.away.*` (SC-009).
 - Max 8 words per in-game line.

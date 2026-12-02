@@ -259,19 +259,16 @@ A nightly job deletes `join_attempts` older than 1 day.
   a full room, a bad code, a disconnect and rejoin, and a rematch. Mobile gets Maestro flows on
   the iOS simulator and Android emulator for join via link and backgrounding during a battle.
 
-## R16. Constitution conflict: accounts with email
+## R16. Constitution check for accounts (resolved)
 
-**Finding**: Principle III (NON-NEGOTIABLE) says *"The only personal data collected from a
-player MUST be a nickname… No email… may be collected from a child player"* and frames the
-primary player as a child. The clarified spec (audience is kids **and** adults; email + password
-accounts; history) conflicts with the first sentence.
+**Finding**: Constitution v1.0.0 Principle III allowed only a nickname as personal data. The owner
+amended it to **v2.0.0** (2026-12-02): guests are nickname-only, while optional accounts may hold an
+email and password used only to sign in. That email is never shown to others, and account data
+must be deleted with the account.
 
-**Decision**: The design keeps every other part of III intact: no chat, invite-only, no public
-profiles, an email that's never shown to anyone, and guests with no personal data. But **the
-constitution must be amended before implementation** (see plan Complexity Tracking). The
-proposed amendment (MAJOR, so v2.0.0) narrows the rule. Guests: nickname only. Accounts: email +
-password, used only for sign-in and never shown to other players. Plus a statement that the
-audience is kids and adults.
+**Decision**: The design matches v2.0.0. Email lives only in Supabase Auth, never in app tables,
+snapshots or history. Account deletion is in-app (R18), accounts are 13+ (R19), and guests keep
+working with no personal data.
 
 ## R17. Accepted limit: the device knows which flag it draws
 
@@ -287,3 +284,83 @@ invite-only between people who know each other, so the risk is low.
 **Alternatives considered**: sending rasterized, noise-perturbed flag images from the server
 (heavy, hurts offline-bundled assets and accessibility, and is still matchable); dropping the
 speed bonus (doesn't address it).
+
+## R18. In-app account deletion (FR-040)
+
+**Decision**: The `battle` function exposes `DELETE /me` with body `{ password }`:
+1. It rejects anonymous callers (`NOT_ACCOUNT`).
+2. It re-verifies the password by calling GoTrue `signInWithPassword(email, password)` with a
+   throwaway anon client (the email comes from the caller's verified JWT, never the body). A failure
+   returns `WRONG_PASSWORD`, with a rate limit of 5 attempts per 10 min.
+3. If the caller holds a seat in a non-closed room, it applies `LEAVE` first (a forfeit if
+   playing, per FR-040's edge case).
+4. It calls `auth.admin.deleteUser(uid)` with the service role. `ON DELETE CASCADE` on
+   `profiles`, `player_stats`, `battle_history`, `room_seats` and `join_attempts` removes all
+   linked rows in the same operation.
+5. The client signs out and starts a fresh anonymous session, so the player can keep playing as
+   a guest.
+
+Other players' `battle_history` rows hold only a nickname snapshot, so they're unaffected.
+
+**Rationale**: This meets constitution III (data deleted with the account) and the App Store and
+Google Play in-app deletion rules, with a password check against accidental deletion on a shared
+device.
+
+**Alternatives considered**: a 7-day grace period or deletion by email request (both rejected by
+the owner in clarification).
+
+## R19. 13+ account gate without storing age (FR-001c)
+
+**Decision**: Sign-up goes through the function, `POST /account/signup` with
+`{ email, password, nickname, over13: true }`. The function returns `AGE_NOT_CONFIRMED` unless
+`over13 === true`, then validates the nickname. With the **caller's** JWT it:
+- **anonymous caller** (normal case): calls `auth.updateUser({ email, password })`. This converts
+  the guest in place (R6), keeps the same `uid` and sends the confirmation email.
+- **no session**: calls `auth.signUp({ email, password })`.
+
+The function then inserts `profiles(nickname)`. `over13` is never written anywhere: not to user
+metadata, a table or logs.
+
+**Rationale**: The check is enforced server-side, not just in the UI. No age data is stored
+(constitution III forbids precise age).
+
+**Alternatives considered**: a Supabase "before user created" auth hook reading user metadata
+(that would persist `over13` in `raw_user_meta_data`); client-only checkbox (bypassable).
+
+## R20. Play before email confirmation (FR-001d)
+
+**Decision**:
+- Supabase Auth setting: **"Allow unverified email sign-ins" on** (email confirmation enabled,
+  but sessions are issued before confirmation). The confirmation link opens
+  `https://<web-origin>/account/confirmed`, which is also deep-linked into the app (same
+  Universal Link / App Link setup as R9, path `/account/*`).
+- History and stats: at battle finish, the function writes `battle_history` and `player_stats`
+  only for account seats whose `auth.users.email_confirmed_at IS NOT NULL` **at that moment**,
+  read via the service role. Earlier battles are never back-filled.
+- Banner: shown while `session.user.email_confirmed_at` is null, with "Send again" calling
+  `auth.resend({ type: 'signup', email })`.
+- Password reset goes through the function, `POST /account/password-reset` with `{ email }`. It
+  sends a reset email only if that user exists **and** is confirmed, and always answers `200` so
+  it never reveals whether an email has an account.
+
+## R21. Both players gone (FR-028 cancelled battles)
+
+**Decision**: When both seats are away for more than 30 s during `playing`, the reducer moves the
+battle to `finished` with `result.reason = 'cancelled'`, `outcome = null`, and the room to
+`closed` (`closedReason: 'cancelled'`). The minute sweep detects this, since neither client can
+send a tick. Cancelled battles write no history or stats. A player who returns gets `GET state`
+with `status: 'closed'`, `closedReason: 'cancelled'`, and sees "This battle ended. Start a new one?"
+
+**Note**: With a 1-minute sweep, the cancellation is applied 30–90 s after the second drop. That's
+fine because nobody is watching, and if one player returns before the sweep they rejoin normally,
+as long as their own 30 s haven't run out while the other is still present. Order of checks in
+`TICK`/`SWEEP`: if both are away for more than 30 s, cancel; otherwise, if one is, forfeit.
+
+## R22. Guest leaves the waiting room (FR-029a)
+
+**Decision**: Guest `LEAVE` (or guest heartbeat lost for more than 30 s) while `waiting` frees the
+guest seat and deletes that `room_seats` row. The guest's Realtime access ends because the
+`realtime.messages` policy checks membership on join, and the client unsubscribes. The room
+resets `expiresAt = now + 10 min`. The code stays the same, and the host's snapshot carries
+`lastEvent: { type: 'guestLeft', nickname }` so the UI can say "<friend> left. Share the code
+again!".

@@ -74,7 +74,8 @@ export function toSnapshot(room: Room, now: number): RoomSnapshot;   // seat-neu
 | B11 | `TICK` before a deadline is a no-op (same object); `TICK` is idempotent | R2 |
 | B12 | After reveal 10 → `finished` with `result`; `decideOutcome` uses score, then correct count, then tie | FR-023, FR-024 |
 | B13 | A seat with `now − lastSeenAt > 30 000` during `playing` → `finished`, `reason: 'forfeit'`, the other seat wins; `LEAVE` during `playing` does the same immediately | FR-028, FR-039 |
-| B14 | Host `LEAVE` while `waiting` → `closed`; guest `LEAVE` while `waiting` → seat freed, room stays `waiting` | FR-029 |
+| B14 | Host `LEAVE` while `waiting` → `closed` (`hostLeft`); guest `LEAVE` while `waiting` → seat freed, room stays `waiting` with the same code, `expiresAt = now + 10 min`, `lastEvent = guestLeft` | FR-029, FR-029a |
 | B15 | Rematch starts only when both seats requested it; the new battle uses a new seed, the same settings and `number + 1` | FR-027 |
 | B16 | `SWEEP`: `waiting` past `expiresAt` → `closed`; `finished` idle over 10 min → `closed` | FR-006 |
 | B17 | The snapshot is seat-neutral: both players get the identical object, so `choices` order and `showAt` always match | FR-013, FR-014 |
+| B18 | Both seats away for more than 30 s while `playing` → `finished` with `reason: 'cancelled'`, `outcome: null`, room `closed` (`cancelled`); checked before the single-seat forfeit | FR-028, R21 |
