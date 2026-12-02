@@ -12,6 +12,8 @@ const gentleFamilies = [
   'battle.reveal',
   'battle.away',
   'battle.cancelled',
+  // Issue #6: the crash fallback never blames the player
+  'error',
 ];
 
 const wordCount = (s: string) =>
@@ -37,7 +39,7 @@ describe('kid-copy tone rules (FR-017, FR-018, SC-006)', () => {
       ([p]) =>
         p.startsWith('feedback') ||
         p.startsWith('streak') ||
-        ['battle.reveal', 'battle.answered', 'battle.away', 'battle.result.encourage', 'battle.countdown'].some((f) => p.startsWith(f)),
+        ['battle.reveal', 'battle.answered', 'battle.away', 'battle.result.encourage', 'battle.countdown', 'error'].some((f) => p.startsWith(f)),
     ),
   )(
     '%s is at most 8 words',
@@ -45,6 +47,12 @@ describe('kid-copy tone rules (FR-017, FR-018, SC-006)', () => {
       expect(wordCount(text)).toBeLessThanOrEqual(8);
     },
   );
+
+  it('has a full crash-fallback family (issue #6)', () => {
+    for (const key of ['title', 'body', 'battleBody', 'retry', 'home'] as const) {
+      expect(messages.error[key].length).toBeGreaterThan(0);
+    }
+  });
 
   it('every miss/timeout line names the correct country', () => {
     for (const t of [...messages.feedback.miss, ...messages.feedback.timeout]) {

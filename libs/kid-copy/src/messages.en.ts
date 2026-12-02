@@ -235,6 +235,14 @@ export const messages = {
     },
     deleted: 'Your account is gone. You can still play as a guest.',
   },
+  /** Shown by the error boundaries when a screen breaks (issue #6). Gentle, no blame. */
+  error: {
+    title: 'Uh-oh! This screen got mixed up.',
+    body: "Let's try that again!",
+    battleBody: 'You can try again or play solo.',
+    retry: 'Try again',
+    home: 'Go home',
+  },
   regions: {
     World: 'World',
     Africa: 'Africa',

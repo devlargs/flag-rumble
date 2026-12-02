@@ -126,6 +126,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Web and mobile: a screen that throws while rendering now shows a friendly "Uh-oh! This screen
+  got mixed up." card with Try again and Go home, instead of a blank or red screen. A battle crash
+  on web stays inside `/battle`, so solo play keeps working. Errors are only logged on the device
+  (#6).
 - Security (mobile): deep-link parsing in expo-router no longer ships the vulnerable
   `decode-uri-component@0.2.2`. A pnpm override moves it to 0.5.1, and a small `query-string`
   patch loads its ESM export, so a crafted invite link can no longer freeze the app on iPhone or
