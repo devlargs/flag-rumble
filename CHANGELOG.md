@@ -63,6 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Branch-name hook now accepts `staging` as a trunk branch, so commits and pushes to it are no
+  longer blocked.
 - E2E banned-word checks now match whole words (country names like "Barbados" tripped them).
 
 - iOS native build: `react-native-svg` updated to 15.15.4 and React pinned to 19.2.3 across the

@@ -5,7 +5,7 @@ import { execSync } from 'node:child_process';
 const branch =
   process.argv[2] ?? execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8' }).trim();
 
-const trunk = /^(main|master|develop)$/;
+const trunk = /^(main|master|develop|staging)$/;
 const pattern = /^(feature|feat|bugfix|fix|hotfix|release|chore)\/[a-z0-9]+(?:[-.][a-z0-9]+)*$/;
 
 if (trunk.test(branch) || pattern.test(branch)) process.exit(0);

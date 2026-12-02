@@ -156,7 +156,8 @@ platforms predictable and reviewable.
 
 ## Development Workflow & Quality Gates
 
-- Work happens on a conventionalbranch.org-named branch and merges to `main` via pull request.
+- Work happens on a conventionalbranch.org-named branch and merges to `main` via pull request;
+  trunk branches (`main`, `staging`) are exempt from the branch-name rule.
 - Before merge, CI MUST pass: type-check (strict), lint (including Nx module boundaries), and
   tests for affected projects (`nx affected`), with shared game-logic tests required.
 - Every PR MUST be checked against this constitution, in particular:
