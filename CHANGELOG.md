@@ -126,6 +126,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Battle: a failed Realtime broadcast no longer turns a saved room change into a 500 or drops
+  battle history, stats or answer records; the broadcast is now best-effort (#3).
 - Password reset: the reset email now opens `/account/reset` (web, iPhone and Android), where
   the player picks a new password. Before, the link only signed them in and there was no way to
   set a new password (#1).

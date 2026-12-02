@@ -25,10 +25,12 @@ export class RealtimeBroadcaster implements Broadcaster {
   }
 }
 
-/** Test double: records every snapshot sent. */
+/** Test double: records every snapshot sent; set `failing` to simulate a Realtime outage. */
 export class FakeBroadcaster implements Broadcaster {
   readonly sent: { roomId: string; snapshot: RoomSnapshot }[] = [];
+  failing = false;
   async sendSnapshot(roomId: string, snapshot: RoomSnapshot): Promise<void> {
+    if (this.failing) throw new Error('broadcast failed: 503');
     this.sent.push({ roomId, snapshot });
   }
 }

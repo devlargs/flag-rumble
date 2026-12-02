@@ -69,12 +69,21 @@ async function recordFinish(deps: Deps, before: Room, after: Room): Promise<void
   }
 }
 
+/**
+ * Side effects after a committed save. The change already succeeded, so none of
+ * these may fail the request: history is written first (it can't be recovered
+ * later), and the broadcast is best-effort since clients resync via GET /rooms/:id.
+ */
 async function afterSave(deps: Deps, before: Room, saved: Room): Promise<void> {
-  await deps.broadcaster.sendSnapshot(saved.id, toSnapshot(saved, deps.now()));
   try {
     await recordFinish(deps, before, saved);
   } catch (err) {
-    deps.log?.('history write failed', String(err));
+    deps.log?.('history write failed', { roomId: saved.id, err: String(err) });
+  }
+  try {
+    await deps.broadcaster.sendSnapshot(saved.id, toSnapshot(saved, deps.now()));
+  } catch (err) {
+    deps.log?.('broadcast failed', { roomId: saved.id, err: String(err) });
   }
 }
 
