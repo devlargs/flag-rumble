@@ -11,6 +11,8 @@
     "app": "node tools/run-app.mjs",
     "web": "node tools/run-app.mjs web",
     "web:prod": "node tools/run-app.mjs web:prod",
+    "build": "nx run web:build",
+    "start": "next start apps/web",
     "ios": "node tools/run-app.mjs ios",
     "android": "node tools/run-app.mjs android",
     "test": "nx run-many -t test",
