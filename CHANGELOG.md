@@ -80,6 +80,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   confirmation page, `.well-known` files for iPhone/Android links, and an offline gate. Battle
   copy added to `kid-copy`. Battle pages are not precached by the service worker.
 - Mobile app linked to its EAS project (`extra.eas.projectId`, owner `devlargs`).
+- Mobile 1v1 battles (iPhone and Android): the same Home entries, create/join, waiting room with
+  the share sheet, battle, results and account screens as the web, plus `app.config.ts` that adds
+  universal links / app links for `/join`, `/battle` and `/account/confirmed` when
+  `EXPO_PUBLIC_WEB_ORIGIN` is an https site, and Maestro flows for joining and backgrounding.
 
 ### Changed
 

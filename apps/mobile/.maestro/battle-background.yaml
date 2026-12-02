@@ -1,0 +1,31 @@
+# Background the app for 10 s mid-question, come back and keep playing (T062, FR-024).
+# Works on the iOS simulator and the Android emulator.
+# Run after the web player has created a room and both players are in it and started:
+#   maestro test -e ROOM_CODE=ABC234 apps/mobile/.maestro/battle-background.yaml
+appId: app.flagrumble.mobile
+---
+- launchApp:
+    clearState: true
+- openLink: flagrumble://join/${ROOM_CODE}
+- tapOn:
+    id: battle-join-go
+- assertVisible:
+    id: battle-waiting
+# The web host taps Start now.
+- extendedWaitUntil:
+    visible:
+      id: battle-play
+    timeout: 60000
+- pressKey: Home
+- waitForAnimationToEnd:
+    timeout: 10000
+- launchApp
+- assertVisible:
+    id: battle-play
+- tapOn:
+    id: battle-answer-.*
+    index: 0
+- extendedWaitUntil:
+    visible:
+      id: battle-results
+    timeout: 180000

@@ -103,6 +103,7 @@
     "react-native": "0.85.3",
     "react-native-svg": "15.12.1",
     "react-native-svg-transformer": "~1.5.1",
+    "react-native-url-polyfill": "^3.0.0",
     "react-native-web": "~0.21.0",
     "serwist": "9.6.0"
   }

@@ -6,7 +6,7 @@ import { ActivityIndicator, StyleSheet, Text, TextInput, View } from 'react-nati
 import { FlagStack } from '../src/features/solo/components/FlagStack';
 import { DifficultyToggle, RegionPicker, RelaxedSwitch } from '../src/features/solo/components/SettingsPickers';
 import { useSolo } from '../src/features/solo/RoundProvider';
-import { PrimaryButton, ui } from '../src/features/solo/ui';
+import { PrimaryButton, SecondaryButton, ui } from '../src/features/solo/ui';
 import { Screen } from '../src/features/solo/Screen';
 import { colors, fonts, sizes, space } from '../src/theme/tokens';
 
@@ -83,6 +83,14 @@ function StartForm({ initial }: { initial: Profile | null }) {
         <PrimaryButton testID="play" label={messages.ui.play} onPress={onPlay} disabled={!result.ok} />
       </View>
 
+      <View style={styles.battle}>
+        <PrimaryButton testID="battle-home-create" label={`⚔️ ${messages.battle.home.create}`} onPress={() => router.push('/battle')} />
+        <View style={styles.battleRow}>
+          <SecondaryButton label={messages.battle.home.join} onPress={() => router.push('/join')} />
+          <SecondaryButton label={messages.battle.home.account} onPress={() => router.push('/account')} />
+        </View>
+      </View>
+
       <View style={styles.foot}>
         <Text style={ui.muted}>{messages.ui.footer}</Text>
         <Text style={ui.muted}>{messages.ui.flagCredit}</Text>
@@ -92,6 +100,8 @@ function StartForm({ initial }: { initial: Profile | null }) {
 }
 
 const styles = StyleSheet.create({
+  battle: { gap: space.xs },
+  battleRow: { flexDirection: 'row', flexWrap: 'wrap', gap: space.xs },
   card: {
     gap: space.md,
     padding: space.md,
