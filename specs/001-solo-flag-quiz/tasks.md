@@ -232,17 +232,22 @@ names and correct counts.
 **Purpose**: Offline, accessibility, sound, mobile e2e and release hygiene across all stories.
 
 - [ ] T083 [P] Screen-reader-aware auto-advance: when a screen reader is active, start the 3 s feedback delay only after the feedback announcement finishes (dispatch PAUSE until announced, then RESUME) in `apps/web/src/features/solo/useRound.ts` and `apps/mobile/src/features/solo/useRound.ts` (plan.md Complexity Tracking)
-- [ ] T084 [P] Optional sounds (cheerful correct, soft neutral reveal, celebration; no sad sounds) with mute toggle persisted in profile settings, in `apps/web/src/features/solo/sound.ts` and `apps/mobile/src/features/solo/sound.ts` using `expo-audio`; sound assets + licenses in `apps/*/assets/sounds/`
-- [ ] T085 [P] Playwright offline test: load once, `context.setOffline(true)`, play a full round with every flag image loaded (no failed requests) (SC-007) in `apps/web-e2e/src/offline.spec.ts`
-- [ ] T086 [P] Playwright axe scan (`@axe-core/playwright`) on Start, Quiz (question + feedback states), Summary: 0 serious/critical violations; keyboard-only full round; 200% zoom keeps four answers visible, in `apps/web-e2e/src/a11y.spec.ts`
-- [ ] T087 [P] Playwright test: hiding the tab mid-question pauses the timer and resumes with the same remaining time, in `apps/web-e2e/src/pause.spec.ts`
+  - ⚠️ Partial: done on mobile (pause until spoken; iOS `announcementFinished`, Android time estimate). Web has no reliable way to detect a screen reader, so web keeps the plain 3 s auto-advance with an `aria-live` status and autofocused Next.
+- [X] T084 [P] Optional sounds (cheerful correct, soft neutral reveal, celebration; no sad sounds) with mute toggle persisted in profile settings, in `apps/web/src/features/solo/sound.ts` and `apps/mobile/src/features/solo/sound.ts` using `expo-audio`; sound assets + licenses in `apps/*/assets/sounds/`
+- [X] T085 [P] Playwright offline test: load once, `context.setOffline(true)`, play a full round with every flag image loaded (no failed requests) (SC-007) in `apps/web-e2e/src/offline.spec.ts`
+- [X] T086 [P] Playwright axe scan (`@axe-core/playwright`) on Start, Quiz (question + feedback states), Summary: 0 serious/critical violations; keyboard-only full round; 200% zoom keeps four answers visible, in `apps/web-e2e/src/a11y.spec.ts`
+- [X] T087 [P] Playwright test: hiding the tab mid-question pauses the timer and resumes with the same remaining time, in `apps/web-e2e/src/pause.spec.ts`
 - [ ] T088 [P] Maestro flow for a full round in airplane mode including background/resume in `apps/mobile/.maestro/solo-round.yaml`
+  - ⚠️ Flow written (`apps/mobile/.maestro/solo-round.yaml`) but not run: Maestro isn't installed here.
 - [ ] T088a [P] Mobile accessibility: RNTL tests asserting `accessibilityLabel`/`accessibilityRole` on Flag, answer buttons, Next, Play and region pickers; plus a manual check (recorded in the PR) at the largest system font size that all four answers stay visible, in `apps/mobile/src/features/solo/__tests__/a11y.spec.tsx`
-- [ ] T089 [P] Verify no network requests in solo mode: Playwright request listener asserts only same-origin requests in `apps/web-e2e/src/no-network.spec.ts`; confirm no analytics/ads deps via a dependency allow-list check in `tools/check-forbidden-deps.mjs` wired into CI
-- [ ] T090 Enforce ≥90% line/branch coverage for `libs/game-core` in `libs/game-core/vite.config.ts`
+  - ⚠️ Automated part done (`a11y.spec.tsx`, 5 tests). The manual largest-font-size check on a device still needs doing.
+- [X] T089 [P] Verify no network requests in solo mode: Playwright request listener asserts only same-origin requests in `apps/web-e2e/src/no-network.spec.ts`; confirm no analytics/ads deps via a dependency allow-list check in `tools/check-forbidden-deps.mjs` wired into CI
+- [X] T090 Enforce ≥90% line/branch coverage for `libs/game-core` in `libs/game-core/vite.config.ts`
 - [ ] T091 Run `pnpm nx run kid-copy:print` and conduct the parent/child tone review (SC-006); revise `libs/kid-copy/src/messages.en.ts` as needed
+  - ⏳ Needs a parent and child: run `pnpm exec nx run kid-copy:print` and review every line.
 - [ ] T092 Run all steps of `specs/001-solo-flag-quiz/quickstart.md` on web and at least one mobile platform and record results in the PR description
-- [ ] T093 Update `CHANGELOG.md` `## [Unreleased]` → `### Added` with a summary entry for Solo Flag Quiz Mode and add `README.md` with setup/run commands
+  - ⚠️ Partial: quickstart §1–§3 (shared logic, boundaries, web incl. offline) verified; §4 mobile verified by unit tests and an iOS bundle/simulator build only.
+- [X] T093 Update `CHANGELOG.md` `## [Unreleased]` → `### Added` with a summary entry for Solo Flag Quiz Mode and add `README.md` with setup/run commands
 
 ---
 

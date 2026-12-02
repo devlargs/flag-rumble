@@ -49,4 +49,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- iOS native build: `react-native-svg` updated to 15.15.4 and React pinned to 19.2.3 across the
+  workspace (the versions Expo SDK 56 expects), avoiding two copies of React.
 - "Play again" on the summary screen sent players back to Start instead of a new round.
