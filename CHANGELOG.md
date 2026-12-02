@@ -63,6 +63,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `game-core` battle engine: room codes, a pure battle reducer (join, leave, settings, start,
   answers with latency-fair scoring, timed ticks, forfeit/cancel, rematch, sweep) and a
   seat-neutral snapshot that hides answers until the reveal, with tests for B1–B18.
+- Supabase migrations for battles and accounts: rooms, seats, answers, join attempts, profiles,
+  stats and history with RLS on every table, a heartbeat RPC, members-only Realtime topics,
+  account data that cascades on delete, and `pg_cron` sweep/cleanup jobs; pgTAP tests.
 - Mobile app linked to its EAS project (`extra.eas.projectId`, owner `devlargs`).
 
 ### Changed

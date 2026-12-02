@@ -70,9 +70,9 @@ app wiring that every story needs.
 
 ### Database and RLS
 
-- [ ] T014 Create migration `supabase/migrations/<ts>_battle_tables.sql`: `rooms`, `room_seats`, `battle_answers`, `join_attempts` with the columns, CHECKs, indexes (partial unique `code`) and `ON DELETE CASCADE` FKs from data-model.md §2; enable RLS on every table with no client policies
-- [ ] T015 Create migration `supabase/migrations/<ts>_realtime_auth.sql`: `is_room_member(room_id uuid)` SECURITY DEFINER helper, `touch_seat(p_room_id uuid)` SECURITY DEFINER RPC, and a `realtime.messages` SELECT policy allowing topic `battle:<room_id>` for members only (no INSERT policy)
-- [ ] T016 [P] Write pgTAP tests in `supabase/tests/rls.test.sql`: anon and authenticated users can't select `rooms`, `room_seats`, `battle_answers` or `join_attempts`; `touch_seat` updates only the caller's seat; non-members can't read the `battle:<id>` topic
+- [X] T014 Create migration `supabase/migrations/<ts>_battle_tables.sql`: `rooms`, `room_seats`, `battle_answers`, `join_attempts` with the columns, CHECKs, indexes (partial unique `code`) and `ON DELETE CASCADE` FKs from data-model.md §2; enable RLS on every table with no client policies
+- [X] T015 Create migration `supabase/migrations/<ts>_realtime_auth.sql`: `is_room_member(room_id uuid)` SECURITY DEFINER helper, `touch_seat(p_room_id uuid)` SECURITY DEFINER RPC, and a `realtime.messages` SELECT policy allowing topic `battle:<room_id>` for members only (no INSERT policy)
+- [X] T016 [P] Write pgTAP tests in `supabase/tests/rls.test.sql`: anon and authenticated users can't select `rooms`, `room_seats`, `battle_answers` or `join_attempts`; `touch_seat` updates only the caller's seat; non-members can't read the `battle:<id>` topic
 
 ### Edge Function skeleton
 
@@ -161,7 +161,7 @@ player for 15 s (rejoins) and for 35 s (forfeit), and drop both for 35 s (cancel
 - [X] T054 [US2] Implement reducer cases `START` (uses `buildPool` + `generateQuestions` with the solo top-up rule), `ANSWER`, `TICK` (countdown → question, question close, reveal → next question, last reveal → finished), `SET_RTT`, forfeit and cancel checks (in `TICK`/`SWEEP`), and `LEAVE` while playing in `libs/game-core/src/battle/reducer.ts`
 - [X] T055 [US2] Extend `toSnapshot` in `libs/game-core/src/battle/snapshot.ts` for countdown, question (flag, choices, `showAt`, `closesAt`, `answered` flags only) and reveal (answer, picks, correct, points, scores)
 - [ ] T056 [US2] Implement handlers `POST /rooms/:id/start`, `/answer` (stores `battle_answers` row, uses the seat's RTT), `/tick` and `POST /sweep` (loops over due rooms) in `supabase/functions/battle/handlers.ts`
-- [ ] T057 [US2] Create migration `supabase/migrations/<ts>_cron.sql`: enable `pg_cron`, `pg_net`, `supabase_vault`; schedule `battle_sweep` every minute calling `/functions/v1/battle/sweep` with the vault secret; daily `join_attempts` cleanup; hourly hard-delete of `closed` rooms older than 24 h
+- [X] T057 [US2] Create migration `supabase/migrations/<ts>_cron.sql`: enable `pg_cron`, `pg_net`, `supabase_vault`; schedule `battle_sweep` every minute calling `/functions/v1/battle/sweep` with the vault secret; daily `join_attempts` cleanup; hourly hard-delete of `closed` rooms older than 24 h
 - [ ] T058 [US2] Add `start` and `answer` actions to `libs/battle-client/src/store.ts`, measuring `clientElapsedMs` from local render at `showAt` (via `serverNow()`), and add away/cancelled/forfeit state mapping
 - [ ] T059 [P] [US2] Build the web battle screen `apps/web/src/app/battle/[roomId]/page.tsx` + `apps/web/src/features/battle/BattleScreen.tsx`, reusing the solo Flag, timer and answer-button components: countdown, two score chips, locked pick with "Waiting for <friend>…", ✓ "Answered" badge, away banner, reveal with icon + words per player, auto-advance (screen-reader aware), Leave confirm sheet
 - [ ] T060 [P] [US2] Build the mobile battle screen `apps/mobile/app/battle/[roomId].tsx` + `apps/mobile/src/features/battle/BattleScreen.tsx` with the same behavior, reusing the solo components and announcing state changes with `AccessibilityInfo`
@@ -231,12 +231,12 @@ history, then delete the account (wrong password refused; right password removes
 
 ### Tests for User Story 5
 
-- [ ] T075 [P] [US5] Write pgTAP tests in `supabase/tests/accounts.test.sql`: users read only their own `profiles`, `player_stats` and `battle_history`; no client INSERT/UPDATE/DELETE; deleting an `auth.users` row cascades to all account rows
+- [X] T075 [P] [US5] Write pgTAP tests in `supabase/tests/accounts.test.sql`: users read only their own `profiles`, `player_stats` and `battle_history`; no client INSERT/UPDATE/DELETE; deleting an `auth.users` row cascades to all account rows
 - [ ] T076 [P] [US5] Write handler tests in `supabase/functions/battle/account.test.ts`: `account/signup` (`AGE_NOT_CONFIRMED` without `over13`, guest conversion keeps the uid, `over13` never persisted), `password-reset` (always 200, sends only for confirmed users), `DELETE /me` (`NOT_ACCOUNT`, `WRONG_PASSWORD`, rate limit, leaves the room first), and history written at finish only for confirmed accounts, never for cancelled battles, with forfeits counted
 
 ### Implementation for User Story 5
 
-- [ ] T077 [US5] Create migration `supabase/migrations/<ts>_accounts.sql`: `profiles`, `player_stats` (CHECK `played = wins + losses + ties`) and `battle_history` per data-model.md §2, with `ON DELETE CASCADE` to `auth.users`, RLS enabled and SELECT-own policies only
+- [X] T077 [US5] Create migration `supabase/migrations/<ts>_accounts.sql`: `profiles`, `player_stats` (CHECK `played = wins + losses + ties`) and `battle_history` per data-model.md §2, with `ON DELETE CASCADE` to `auth.users`, RLS enabled and SELECT-own policies only
 - [ ] T078 [US5] Implement `POST /account/signup`, `POST /account/password-reset` and `DELETE /me` (password re-check via a throwaway anon client, LEAVE any active room, `auth.admin.deleteUser`) in `supabase/functions/battle/account.ts` and register them in `supabase/functions/battle/index.ts`
 - [ ] T079 [US5] Implement `GET /me` (kind, nickname, `emailConfirmed`, stats, last 50 history rows) and `PUT /me/nickname` in `supabase/functions/battle/account.ts`
 - [ ] T080 [US5] On battle finish in `supabase/functions/battle/handlers.ts`, write `battle_history` and upsert `player_stats` in the same transaction, only for account seats whose `email_confirmed_at` is set at that moment; skip cancelled battles (FR-001d, FR-037–FR-039)
