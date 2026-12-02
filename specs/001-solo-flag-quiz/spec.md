@@ -214,7 +214,8 @@ with their names.
 - **FR-019**: After feedback, the game MUST automatically advance to the next question after 3
   seconds; the player MAY tap Next to advance sooner. The next question's timer MUST NOT start
   until that question is shown. The 3-second feedback pause MUST pause while the app is in the
-  background.
+  background. When a screen reader is active, the 3-second pause MUST start only after the
+  feedback has finished being announced.
 
 **End of round**
 
@@ -275,8 +276,9 @@ with their names.
   review of all feedback copy and sounds.
 - **SC-007**: Solo mode works identically with no network connection (verified on web and mobile
   in offline mode).
-- **SC-008**: In timed rounds, the faster of two correct answers to the same question always scores
-  higher (verified across all timer values); in Relaxed rounds every correct answer scores the same.
+- **SC-008**: In timed rounds, a correct answer given at least 0.1 seconds sooner than another
+  correct answer to the same question always scores more points; in Relaxed rounds every correct
+  answer scores the same.
 
 ## Assumptions
 

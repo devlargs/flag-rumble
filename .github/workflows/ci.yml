@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: nrwl/nx-set-shas@v4
+      - name: Branch name (constitution VIII)
+        if: github.event_name == 'pull_request'
+        run: node tools/check-branch-name.mjs "${{ github.head_ref }}"
+      - name: Lint, typecheck, test, build (affected)
+        run: pnpm exec nx affected -t lint typecheck test build --configuration=ci --parallel=3
+      - name: Mobile flag assets are up to date
+        run: pnpm exec nx run flag-data:gen-mobile-assets && git diff --exit-code apps/mobile/src/platform/flagAssets.ts
+      - name: No forbidden dependencies (constitution III)
+        run: node tools/check-forbidden-deps.mjs
+
+  changelog:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: CHANGELOG.md updated (constitution VIII)
+        run: |
+          git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -qx CHANGELOG.md \
+            || { echo "::error::Add an entry under ## [Unreleased] in CHANGELOG.md"; exit 1; }
+
+  e2e-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm exec nx e2e web-e2e

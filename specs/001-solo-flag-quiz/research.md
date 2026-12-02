@@ -98,8 +98,9 @@ tooling that every later feature inherits. Each item: Decision / Rationale / Alt
 ## R9. Nickname filtering
 
 - **Decision**: `obscenity` (TS, platform-agnostic, handles leetspeak) with its English preset,
-  wrapped in `validateNickname()` in `game-core` (length 1–12 after trim, allowed chars:
-  letters, digits, space, `-`, `_`, common emoji-free set).
+  wrapped in `validateNickname()` in `game-core`. Allowed: Unicode letters (`\p{L}`, so names like
+  Zoë or José work), combining marks, digits, space, `-` and `_`; no emoji or other symbols.
+  Length measured in grapheme clusters, 1–12 after trimming.
 - **Rationale**: FR-002 + Constitution III; works identically on both platforms.
 - **Alternatives**: Custom word list (weaker against variants); server-side check (solo is
   offline).

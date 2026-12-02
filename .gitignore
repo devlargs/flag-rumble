@@ -1,0 +1,45 @@
+# deps
+node_modules/
+# build output
+dist/
+build/
+out-tsc/
+.next/
+.expo/
+web-build/
+coverage/
+tmp/
+# nx
+.nx/cache
+.nx/workspace-data
+# env
+.env*
+!.env.example
+# logs
+*.log
+# os / editors
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.idea/
+.vscode/*
+!.vscode/extensions.json
+# test output
+test-results/
+playwright-report/
+# generated service worker
+apps/web/public/sw.js
+apps/web/public/swe-worker*.js
+# copied flags
+apps/web/public/flags/
+# native
+ios/
+android/
+*.tsbuildinfo
+vitest.config.*.timestamp*
+.vitest
+
+# Next.js
+.next
+out

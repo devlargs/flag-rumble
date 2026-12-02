@@ -1,0 +1,10 @@
+packages:
+  - 'apps/*'
+  - 'libs/*'
+allowBuilds:
+  '@parcel/watcher': true
+  nx: true
+  sharp: false
+  unrs-resolver: false
+  "@swc/core": false
+  lefthook: true

@@ -74,5 +74,5 @@ export const DEFAULT_SETTINGS: RoundSettings;                 // World / easy / 
 | G12 | Feedback auto-advances when ≥ 3000 ms (unpaused) elapsed on `TICK`; `ADVANCE` advances immediately. | FR-019 |
 | G13 | Relaxed: no timeout ever occurs regardless of `TICK` timing. | FR-009a |
 | G14 | Same seed + same events ⇒ identical state (determinism). | Constitution VII |
-| G15 | Miss/timeout `messageId`s only reference the `encourage.*` copy family. | FR-017 |
+| G15 | A wrong answer gives `feedback: 'miss'`, a timeout gives `'timeout'`, and no result ever carries a "streak lost" signal. | FR-014, FR-017 |
 | G16 | `validateNickname` rejects empty, >12 chars, disallowed chars, profanity (incl. leetspeak). | FR-002 |

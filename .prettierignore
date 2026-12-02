@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.expo/
+.nx/
+pnpm-lock.yaml
+libs/flag-data/assets/
