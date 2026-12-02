@@ -66,6 +66,10 @@ export function ResultsScreen({
         {(['host', 'guest'] as const).map((role) => (
           <div key={role} className={styles.scoreCard} data-winner={outcome !== null && 'winner' in outcome && outcome.winner === role}>
             <span className={styles.seatName}>{seatLabel(snap, me, role, messages.battle.wait.you)}</span>
+            <span className={styles.badge}>
+              <span aria-hidden="true">{snap.seats[role]?.kind === 'account' ? '⭐' : '👤'}</span>
+              {snap.seats[role]?.kind === 'account' ? messages.battle.wait.badgePlayer : messages.battle.wait.badgeGuest}
+            </span>
             <span className={styles.big}>{battle.scores[role]}</span>
             <span>{format(messages.battle.result.outOf, { correct: result.correct[role], total: BATTLE_QUESTIONS })}</span>
             {outcome !== null && 'winner' in outcome && outcome.winner === role ? (

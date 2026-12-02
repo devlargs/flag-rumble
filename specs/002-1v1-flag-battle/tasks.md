@@ -243,9 +243,9 @@ history, then delete the account (wrong password refused; right password removes
 - [X] T081 [US5] Set the seat `kind` from the JWT `is_anonymous` claim and pre-fill the account nickname on create/join in `supabase/functions/battle/handlers.ts` (FR-001a, FR-036)
 - [X] T082 [US5] Add `signUp`, `logIn`, `logOut`, `resendConfirmation`, `requestPasswordReset`, `deleteAccount` (sign out, then new anonymous session) and `loadMe` to `libs/battle-client/src/auth.ts` and `libs/battle-client/src/api.ts`, with tests in `libs/battle-client/src/__tests__/auth.spec.ts`
 - [X] T083 [P] [US5] Build the web account screen `apps/web/src/app/account/page.tsx` + `apps/web/src/features/account/AccountScreen.tsx`: log in / make an account tabs, "Accounts are for players 13 and older" + required "I'm 13 or older" checkbox and "Play as a guest" link, unconfirmed-email banner with "Send again", nickname edit, stats tiles, history list, Log out, Delete my account sheet with password
-- [ ] T084 [P] [US5] Build the web confirmation landing `apps/web/src/app/account/confirmed/page.tsx` and show the confirm-email banner on Home in `apps/web/src/features/solo/` start screen
+- [X] T084 [P] [US5] Build the web confirmation landing `apps/web/src/app/account/confirmed/page.tsx` and show the confirm-email banner on Home in `apps/web/src/features/solo/` start screen
 - [X] T085 [P] [US5] Build the mobile account screen `apps/mobile/app/account.tsx` + `apps/mobile/src/features/account/AccountScreen.tsx` and the confirmation route `apps/mobile/app/account/confirmed.tsx`, with the same behavior as T083–T084
-- [ ] T086 [US5] Show Guest/Player badges and the "Saved to your battles" / "Confirm your email to save battles" line on results in `apps/web/src/features/battle/ResultsScreen.tsx` and `apps/mobile/src/features/battle/ResultsScreen.tsx`
+- [X] T086 [US5] Show Guest/Player badges and the "Saved to your battles" / "Confirm your email to save battles" line on results in `apps/web/src/features/battle/ResultsScreen.tsx` and `apps/mobile/src/features/battle/ResultsScreen.tsx`
 - [ ] T087 [US5] Write Playwright e2e `apps/web-e2e/src/accounts.spec.ts` using Inbucket (`http://localhost:54324`): checkbox gate, play before confirming (not saved), confirm, play (saved), logged-in vs guest battle, history shows the opponent nickname and no email, delete with a wrong then right password
 
 **Checkpoint**: Accounts work end to end; guests are unaffected.
@@ -258,7 +258,7 @@ history, then delete the account (wrong password refused; right password removes
 - [ ] T089 [P] Accessibility pass on all battle and account screens: axe (web), VoiceOver (iOS) and TalkBack (Android) labels and announcements, 200% font scale, 48 pt targets (answers 64 pt), no color-only states
 - [ ] T090 [P] Tone review of all new `battle.*` and `account.*` copy with a parent/child reader (SC-009); update `libs/kid-copy/src/messages.en.ts`
 - [X] T091 [P] Anti-cheat checks from quickstart.md §7 as an automated test in `supabase/functions/battle/anticheat.test.ts` (SC-005)
-- [ ] T092 [P] Update `README.md` with local Supabase setup, required env vars (names only) and the owner-supplied values (Supabase URL/keys, web domain, Apple Team ID, Android SHA-256), stressing that `supabase login` is never needed
+- [X] T092 [P] Update `README.md` with local Supabase setup, required env vars (names only) and the owner-supplied values (Supabase URL/keys, web domain, Apple Team ID, Android SHA-256), stressing that `supabase login` is never needed
 - [ ] T093 Run `node tools/check-forbidden-deps.mjs`, `npm run lint`, `npm run typecheck` and `npm run test`; add the final `CHANGELOG.md` entries under `## [Unreleased]`
 
 ---

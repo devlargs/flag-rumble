@@ -2,6 +2,7 @@ import { DEFAULT_SETTINGS, validateNickname, type Profile, type RoundSettings } 
 import { messages } from '@flag-rumble/kid-copy';
 import Link from 'next/link';
 import { useId, useState, type FormEvent } from 'react';
+import { HomeConfirmBanner } from '../../account/HomeConfirmBanner';
 import { FlagStack } from '../components/FlagStack';
 import { DifficultyToggle, RegionPicker, RelaxedSwitch } from '../components/SettingsPickers';
 import { useSolo } from '../RoundProvider';
@@ -41,6 +42,8 @@ function StartForm({ initial }: { initial: Profile | null }) {
       <div className={styles.startCopy}>
         <h1 className={styles.display}>{messages.ui.headline}</h1>
         <p className={styles.lede}>{messages.ui.tagline}</p>
+
+        <HomeConfirmBanner />
 
         <form onSubmit={onSubmit} className={styles.setup} noValidate>
           <div className={styles.field}>

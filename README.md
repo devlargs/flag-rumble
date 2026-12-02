@@ -17,6 +17,8 @@ The rules for how the project is built live in
 | `apps/web` | Next.js web app. Installable and works offline after the first visit. |
 | `apps/web-e2e` | Playwright end-to-end tests (full rounds, offline, accessibility, pause). |
 | `apps/mobile` | Expo (React Native) app for iOS and Android. |
+| `libs/battle-client` | Shared 1v1 battle client: API calls, sign-in, clock sync, realtime channel and the battle store. |
+| `supabase/` | Database migrations, the `battle` Edge Function and their tests. |
 
 The apps only draw screens and pass taps and timer ticks to `game-core`; they hold no game rules.
 
@@ -52,6 +54,51 @@ maestro test apps/mobile/.maestro/solo-round.yaml   # mobile end-to-end (needs M
 
 `game-core` must keep at least 90% line/branch coverage (`npx vitest run --coverage` in
 `libs/game-core`).
+
+## 1v1 battles (Supabase)
+
+Battles run on Supabase. Locally everything runs in Docker; **`supabase login` is never needed**
+(and should not be used: the CLI account on a dev machine may not own the project).
+
+```bash
+pnpm exec supabase start                          # local stack (needs Docker)
+pnpm exec supabase db reset                       # apply migrations
+pnpm exec nx run supabase:serve                   # bundle game-core and serve the battle function
+```
+
+Copy each `.env.example` to `.env.local` next to it and fill it in. The files list names only;
+never commit values.
+
+| File | Variables |
+|------|-----------|
+| `supabase/.env.local` | `SWEEP_SECRET`, `NONCE_SECRET` (any long random strings), `WEB_ORIGIN` |
+| `apps/web/.env.local` | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_WEB_ORIGIN`, `APPLE_TEAM_ID`, `ANDROID_SHA256_FINGERPRINTS` |
+| `apps/mobile/.env.local` | `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_ANON_KEY`, `EXPO_PUBLIC_WEB_ORIGIN` (use your LAN IP on a device) |
+
+Local values for the Supabase URL and publishable key come from `supabase status`. Local emails
+(sign-up confirmation, password reset) land in Mailpit at http://localhost:54324.
+
+Values the project owner supplies for the hosted setup:
+
+- **Supabase**: project URL, publishable (anon) key, project ref, an access token and the DB
+  password. CI deploys use them as GitHub secrets `SUPABASE_ACCESS_TOKEN`,
+  `SUPABASE_PROJECT_REF` and `SUPABASE_DB_PASSWORD`; the function needs `SWEEP_SECRET`,
+  `NONCE_SECRET` and `WEB_ORIGIN` as function secrets, and Vault needs `battle_sweep_url` and
+  `battle_sweep_secret` for the minute sweep job.
+- **Web domain** (`WEB_ORIGIN`): share links and email links point here. iPhone/Android links only
+  turn on when this is an `https://` site.
+- **Apple Team ID** (`APPLE_TEAM_ID`): for iPhone universal links.
+- **Android SHA-256 fingerprints** (`ANDROID_SHA256_FINGERPRINTS`, comma-separated): for Android
+  app links.
+
+Battle tests that need the local stack:
+
+```bash
+pnpm exec nx run supabase:db-test                 # pgTAP: RLS, realtime, accounts
+pnpm exec nx run supabase:test                    # Edge Function tests
+BATTLE_E2E=1 pnpm exec nx e2e web-e2e             # two-player web battles (stack + function running)
+maestro test -e ROOM_CODE=ABC234 apps/mobile/.maestro/battle-join.yaml
+```
 
 ## Working on it
 

@@ -84,6 +84,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the share sheet, battle, results and account screens as the web, plus `app.config.ts` that adds
   universal links / app links for `/join`, `/battle` and `/account/confirmed` when
   `EXPO_PUBLIC_WEB_ORIGIN` is an https site, and Maestro flows for joining and backgrounding.
+- "Confirm your email" banner on the web and mobile Home screens, Guest/Player badges on battle
+  results, and a README section on running battles locally (Supabase in Docker, no CLI login),
+  the env var names and the values the project owner supplies.
 
 ### Changed
 

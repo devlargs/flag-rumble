@@ -68,6 +68,9 @@ export function ResultsScreen({
         {(['host', 'guest'] as const).map((role) => (
           <View key={role} style={[styles.scoreCard, winner === role && { backgroundColor: colors.pearTint }]}>
             <Text style={ui.label}>{seatLabel(snap, me, role, messages.battle.wait.you)}</Text>
+            <Text style={b.hint}>
+              {snap.seats[role]?.kind === 'account' ? `⭐ ${messages.battle.wait.badgePlayer}` : `👤 ${messages.battle.wait.badgeGuest}`}
+            </Text>
             <Text style={b.big}>{battle.scores[role]}</Text>
             <Text style={ui.body}>{format(messages.battle.result.outOf, { correct: result.correct[role], total: BATTLE_QUESTIONS })}</Text>
             {winner === role ? <Text style={ui.label}>🏆 {messages.battle.result.winner}</Text> : null}

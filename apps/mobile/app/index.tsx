@@ -6,6 +6,7 @@ import { ActivityIndicator, StyleSheet, Text, TextInput, View } from 'react-nati
 import { FlagStack } from '../src/features/solo/components/FlagStack';
 import { DifficultyToggle, RegionPicker, RelaxedSwitch } from '../src/features/solo/components/SettingsPickers';
 import { useSolo } from '../src/features/solo/RoundProvider';
+import { HomeConfirmBanner } from '../src/features/account/HomeConfirmBanner';
 import { PrimaryButton, SecondaryButton, ui } from '../src/features/solo/ui';
 import { Screen } from '../src/features/solo/Screen';
 import { colors, fonts, sizes, space } from '../src/theme/tokens';
@@ -49,6 +50,8 @@ function StartForm({ initial }: { initial: Profile | null }) {
         </Text>
         <Text style={ui.lede}>{messages.ui.tagline}</Text>
       </View>
+
+      <HomeConfirmBanner />
 
       <View style={styles.card}>
         <View style={{ gap: space.s2xs }}>
