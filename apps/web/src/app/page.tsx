@@ -4,6 +4,7 @@ import { DEFAULT_SETTINGS, validateNickname, type Profile, type RoundSettings } 
 import { messages } from '@flag-rumble/kid-copy';
 import { useRouter } from 'next/navigation';
 import { useId, useState, type FormEvent } from 'react';
+import { DifficultyToggle, RegionPicker, RelaxedSwitch } from '../features/solo/components/SettingsPickers';
 import { useSolo } from '../features/solo/RoundProvider';
 import styles from '../features/solo/solo.module.css';
 
@@ -19,7 +20,7 @@ function StartForm({ initial }: { initial: Profile | null }) {
   const { play } = useSolo();
   const [nickname, setNickname] = useState(initial?.nickname ?? '');
   const [touched, setTouched] = useState(false);
-  const [settings] = useState<RoundSettings>(initial?.settings ?? DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<RoundSettings>(initial?.settings ?? DEFAULT_SETTINGS);
   const inputId = useId();
   const errorId = useId();
 
@@ -37,7 +38,7 @@ function StartForm({ initial }: { initial: Profile | null }) {
   return (
     <main className={styles.screen}>
       <h1 className={styles.title}>🚩 {messages.ui.appName}</h1>
-      <form onSubmit={onSubmit} className={styles.stage} noValidate>
+      <form onSubmit={onSubmit} className={styles.stage} style={{ alignItems: "stretch" }} noValidate>
         <div className={styles.field} style={{ width: '100%' }}>
           <label htmlFor={inputId} className={styles.label}>
             {messages.ui.nameLabel}
@@ -62,6 +63,12 @@ function StartForm({ initial }: { initial: Profile | null }) {
             </p>
           ) : null}
         </div>
+        <RegionPicker value={settings.region} onChange={(region) => setSettings((s) => ({ ...s, region }))} />
+        <DifficultyToggle
+          value={settings.difficulty}
+          onChange={(difficulty) => setSettings((s) => ({ ...s, difficulty }))}
+        />
+        <RelaxedSwitch value={settings.relaxed} onChange={(relaxed) => setSettings((s) => ({ ...s, relaxed }))} />
         <button type="submit" className={styles.primary} disabled={!result.ok} style={{ width: '100%' }}>
           {messages.ui.play}
         </button>

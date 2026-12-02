@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   pause and screen-reader announcements.
 - Speed scoring (100 base + up to 100 bonus, 1 point per 0.2 s) and streak celebrations at 3, 5
   and 10 in a row on web and mobile; streaks reset quietly after a miss.
+- Region (World, Africa, Americas, Asia, Europe, Oceania), difficulty (Easy/Hard) and Relaxed
+  "No timer" settings, remembered on the device.
 
 ### Changed
 

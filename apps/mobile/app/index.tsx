@@ -3,6 +3,7 @@ import { messages } from '@flag-rumble/kid-copy';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, StyleSheet, Text, TextInput, View } from 'react-native';
+import { DifficultyToggle, RegionPicker, RelaxedSwitch } from '../src/features/solo/components/SettingsPickers';
 import { useSolo } from '../src/features/solo/RoundProvider';
 import { PrimaryButton, Screen, ui } from '../src/features/solo/ui';
 import { colors, sizes } from '../src/theme/tokens';
@@ -24,7 +25,7 @@ function StartForm({ initial }: { initial: Profile | null }) {
   const { play } = useSolo();
   const [nickname, setNickname] = useState(initial?.nickname ?? '');
   const [touched, setTouched] = useState(false);
-  const [settings] = useState<RoundSettings>(initial?.settings ?? DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<RoundSettings>(initial?.settings ?? DEFAULT_SETTINGS);
 
   const result = validateNickname(nickname);
   const error = !result.ok && (touched || nickname.length > 0) ? messages.nickname[result.reason] : null;
@@ -66,6 +67,9 @@ function StartForm({ initial }: { initial: Profile | null }) {
           </Text>
         ) : null}
       </View>
+      <RegionPicker value={settings.region} onChange={(region) => setSettings((s) => ({ ...s, region }))} />
+      <DifficultyToggle value={settings.difficulty} onChange={(difficulty) => setSettings((s) => ({ ...s, difficulty }))} />
+      <RelaxedSwitch value={settings.relaxed} onChange={(relaxed) => setSettings((s) => ({ ...s, relaxed }))} />
       <PrimaryButton testID="play" label={messages.ui.play} onPress={onPlay} disabled={!result.ok} />
     </Screen>
   );

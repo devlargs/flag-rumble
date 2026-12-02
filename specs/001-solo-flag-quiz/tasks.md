@@ -190,15 +190,15 @@ choice comes from the chosen pool; Relaxed shows no timer and scores base points
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T072 [P] [US3] Tests for settings-driven rounds: for every region × difficulty, all answers and choices ∈ `buildPool(region, difficulty)` (FR-007); Easy choices all from Easy pool; Oceania Easy yields 10 questions; fast-check over seeds, in `libs/game-core/src/__tests__/settings.spec.ts`
-- [ ] T073 [P] [US3] Tests for Relaxed: no timeout regardless of TICK timing (G13), `remainingMs` returns null, correct = 100 points, streaks still counted, in `libs/game-core/src/__tests__/relaxed.spec.ts`
+- [X] T072 [P] [US3] Tests for settings-driven rounds: for every region × difficulty, all answers and choices ∈ `buildPool(region, difficulty)` (FR-007); Easy choices all from Easy pool; Oceania Easy yields 10 questions; fast-check over seeds, in `libs/game-core/src/__tests__/settings.spec.ts`
+- [X] T073 [P] [US3] Tests for Relaxed: no timeout regardless of TICK timing (G13), `remainingMs` returns null, correct = 100 points, streaks still counted, in `libs/game-core/src/__tests__/relaxed.spec.ts`
 
 ### Implementation for User Story 3
 
-- [ ] T074 [US3] Use `settings.region/difficulty` in `createRound` (pool + `avoidLookAlikes` when Easy) and implement Relaxed handling (skip timeout, `pointsFor(..., relaxed=true)`) in `libs/game-core/src/round/reducer.ts`, `libs/game-core/src/round/selectors.ts`, `libs/game-core/src/scoring.ts`; make T072 and T073 pass
-- [ ] T075 [P] [US3] Web: `RegionPicker` (6 large icon+word buttons), `DifficultyToggle` ("Famous flags" / "All flags"), `RelaxedSwitch` ("No timer") in `apps/web/src/features/solo/components/`, added to `apps/web/src/app/page.tsx`; persist settings in profile; hide TimerRing when relaxed in `apps/web/src/app/play/page.tsx`
-- [ ] T076 [P] [US3] Mobile: same pickers in `apps/mobile/src/features/solo/components/`, added to `apps/mobile/app/index.tsx`; persist settings; hide TimerRing when relaxed in `apps/mobile/app/play.tsx`
-- [ ] T077 [US3] Playwright e2e: Europe/Hard round only shows European countries (check via `data-country` attrs); Relaxed shows no timer and never times out with `page.clock` fast-forward; settings retained after Play Again and reload, in `apps/web-e2e/src/settings.spec.ts`
+- [X] T074 [US3] Use `settings.region/difficulty` in `createRound` (pool + `avoidLookAlikes` when Easy) and implement Relaxed handling (skip timeout, `pointsFor(..., relaxed=true)`) in `libs/game-core/src/round/reducer.ts`, `libs/game-core/src/round/selectors.ts`, `libs/game-core/src/scoring.ts`; make T072 and T073 pass
+- [X] T075 [P] [US3] Web: `RegionPicker` (6 large icon+word buttons), `DifficultyToggle` ("Famous flags" / "All flags"), `RelaxedSwitch` ("No timer") in `apps/web/src/features/solo/components/`, added to `apps/web/src/app/page.tsx`; persist settings in profile; hide TimerRing when relaxed in `apps/web/src/app/play/page.tsx`
+- [X] T076 [P] [US3] Mobile: same pickers in `apps/mobile/src/features/solo/components/`, added to `apps/mobile/app/index.tsx`; persist settings; hide TimerRing when relaxed in `apps/mobile/app/play.tsx`
+- [X] T077 [US3] Playwright e2e: Europe/Hard round only shows European countries (check via `data-country` attrs); Relaxed shows no timer and never times out with `page.clock` fast-forward; settings retained after Play Again and reload, in `apps/web-e2e/src/settings.spec.ts`
 
 **Checkpoint**: US1–US3 independently functional.
 
