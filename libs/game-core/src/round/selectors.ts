@@ -1,5 +1,5 @@
 import { FEEDBACK_MS, QUESTION_TIME_MS } from '../constants';
-import type { Question, RoundState } from './types';
+import type { Question, RoundState, RoundSummary } from './types';
 
 /** Active (unpaused) time spent in the current phase. */
 export function activeElapsedMs(state: RoundState, now: number): number {
@@ -26,4 +26,19 @@ export function currentQuestion(state: RoundState): Question | null {
 
 export function isPaused(state: RoundState): boolean {
   return state.pausedAt !== null;
+}
+
+/** End-of-round results (FR-020, FR-021); `null` unless the round is finished. */
+export function summary(state: RoundState): RoundSummary | null {
+  if (state.phase !== 'finished') return null;
+  const missed = state.questions.filter((q) => q.result && !q.result.correct).map((q) => q.answer);
+  return {
+    nickname: state.nickname,
+    score: state.score,
+    correctCount: state.correctCount,
+    total: state.questions.length,
+    missed,
+    perfect: state.correctCount === state.questions.length,
+    bestStreak: state.bestStreak,
+  };
 }

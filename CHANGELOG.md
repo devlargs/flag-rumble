@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and 10 in a row on web and mobile; streaks reset quietly after a miss.
 - Region (World, Africa, Americas, Asia, Europe, Oceania), difficulty (Easy/Hard) and Relaxed
   "No timer" settings, remembered on the device.
+- End-of-round summary: score, "X out of 10", the flags to learn with their names, a perfect-round
+  celebration, and Play again / Change game.
 
 ### Changed
 

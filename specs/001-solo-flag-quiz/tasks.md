@@ -214,14 +214,14 @@ names and correct counts.
 
 ### Tests for User Story 4 ⚠️
 
-- [ ] T078 [P] [US4] Tests for `summary(state)`: null unless finished; correct score/correctCount/total; `missed` = wrong + timeout answers in question order; `perfect` true only at 10/10; message id `summary.zero` at 0 correct, in `libs/game-core/src/__tests__/summary.spec.ts`
+- [X] T078 [P] [US4] Tests for `summary(state)`: null unless finished; correct score/correctCount/total; `missed` = wrong + timeout answers in question order; `perfect` true only at 10/10; message id `summary.zero` at 0 correct, in `libs/game-core/src/__tests__/summary.spec.ts`
 
 ### Implementation for User Story 4
 
-- [ ] T079 [US4] Implement `summary(state)` selector in `libs/game-core/src/round/selectors.ts` and export it; make T078 pass
-- [ ] T080 [P] [US4] Web: full Summary screen (nickname, score, "You got X out of 10!", "Flags to learn" grid with Flag + name, perfect celebration, 0-correct encouragement, Play Again / Change Settings) in `apps/web/src/app/play/summary/page.tsx` replacing the T056 minimal version
-- [ ] T081 [P] [US4] Mobile: full Summary screen with same content in `apps/mobile/app/summary.tsx` replacing the T063 minimal version
-- [ ] T082 [US4] Playwright e2e: round with 3 misses shows exactly those 3 flags + names; perfect round shows celebration and no list; Change Settings returns to `/` with settings kept, in `apps/web-e2e/src/summary.spec.ts`
+- [X] T079 [US4] Implement `summary(state)` selector in `libs/game-core/src/round/selectors.ts` and export it; make T078 pass
+- [X] T080 [P] [US4] Web: full Summary screen (nickname, score, "You got X out of 10!", "Flags to learn" grid with Flag + name, perfect celebration, 0-correct encouragement, Play Again / Change Settings) in `apps/web/src/app/play/summary/page.tsx` replacing the T056 minimal version
+- [X] T081 [P] [US4] Mobile: full Summary screen with same content in `apps/mobile/app/summary.tsx` replacing the T063 minimal version
+- [X] T082 [US4] Playwright e2e: round with 3 misses shows exactly those 3 flags + names; perfect round shows celebration and no list; Change Settings returns to `/` with settings kept, in `apps/web-e2e/src/summary.spec.ts`
 
 **Checkpoint**: All four user stories functional on web and mobile.
 
