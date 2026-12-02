@@ -120,6 +120,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Supabase deploy workflow: Supabase CLI 3 needs `--remote` (and `--yes` for hosted changes)
+  on `db push` and `functions deploy`, otherwise it targets the local database.
 - Branch-name hook now accepts `staging` as a trunk branch, so commits and pushes to it are no
   longer blocked.
 - E2E banned-word checks now match whole words (country names like "Barbados" tripped them).

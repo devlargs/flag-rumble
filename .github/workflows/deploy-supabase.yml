@@ -51,7 +51,7 @@ jobs:
         run: pnpm exec supabase link --project-ref "$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
       - name: Push database migrations
         if: steps.secrets.outputs.ready == 'true'
-        run: pnpm exec supabase db push --password "$SUPABASE_DB_PASSWORD"
+        run: pnpm exec supabase db push --remote="$SUPABASE_PROJECT_REF" --password "$SUPABASE_DB_PASSWORD" --yes
       - name: Bundle game-core for the Edge Function
         if: steps.secrets.outputs.ready == 'true'
         run: pnpm exec nx run supabase:bundle-core
@@ -59,7 +59,7 @@ jobs:
         if: steps.secrets.outputs.ready == 'true'
         run: |
           if [ -f supabase/functions/battle/index.ts ]; then
-            pnpm exec supabase functions deploy battle --project-ref "$SUPABASE_PROJECT_REF" --use-api
+            pnpm exec supabase functions deploy battle --remote="$SUPABASE_PROJECT_REF" --use-api --yes
           else
             echo "::notice::No battle function yet; skipping."
           fi
