@@ -87,3 +87,38 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec nx e2e web-e2e
+
+  # Deploy gate (issue #2): only push to the hosted Supabase project after the
+  # tests above pass, and only when deploy-relevant files changed.
+  supabase-changes:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    outputs:
+      deploy: ${{ steps.diff.outputs.deploy }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          # New branch or force-push with an unknown base: deploy to be safe.
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] \
+            || ! git cat-file -e "${BEFORE}^{commit}" 2>/dev/null; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if git diff --name-only "$BEFORE" "$GITHUB_SHA" | grep -qE \
+            '^(supabase/|libs/game-core/|libs/flag-data/|tools/scripts/bundle-game-core\.mjs$|\.github/workflows/(ci|deploy-supabase)\.yml$)'; then
+            echo "deploy=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "deploy=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No Supabase-related changes; skipping deploy."
+          fi
+
+  deploy-supabase:
+    needs: [checks, supabase, supabase-changes]
+    if: needs.supabase-changes.outputs.deploy == 'true'
+    uses: ./.github/workflows/deploy-supabase.yml
+    secrets: inherit
