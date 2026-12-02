@@ -1,26 +1,29 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 1.0.0 → 2.0.0
-Bump rationale: MAJOR. Principle III (NON-NEGOTIABLE) is redefined: the "nickname is the only
-personal data" rule is replaced by a guest/account split that allows optional accounts with an
-email and password. The stated audience changes from "primary player is a child" to kids and adults.
+Version change: 2.0.0 → 2.1.0
+Bump rationale: MINOR. The Development Workflow section is expanded to allow a second, owner-chosen
+workflow: direct commits to the `staging` trunk, guarded by local gates before push and CI on
+`staging`. The existing branch + pull request workflow still holds, so nothing that was compliant
+becomes non-compliant (no MAJOR).
 
-Modified principles:
-  - III. Kid-First Safety & Privacy (NON-NEGOTIABLE) → III. Kid-Safe Privacy for Guests and Accounts
-    (NON-NEGOTIABLE): guests stay nickname-only; optional accounts may hold an email + password
-    used only for sign-in, never shown to other players, never used for marketing; account data
-    is deletable; all other III rules unchanged.
-  - Preamble: audience is kids and adults; the product stays safe for a child at all times.
+Modified principles: none (I–VIII unchanged).
+Modified sections:
+  - Development Workflow & Quality Gates: added "Direct-to-staging workflow" rules (local
+    `npm run test` + `npm run typecheck` before push, Conventional Commits + CHANGELOG still
+    required, CI MUST run on pushes to `staging`, `main` still only via pull request from
+    `staging`); compliance review applies to every commit pushed to `staging`.
+  - Governance: amendments may land as a direct commit to `staging` (under that workflow) or a
+    pull request; compliance is reviewed on every PR and every push to `staging`.
 Added sections: none
 Removed sections: none
 
 Templates requiring updates (read constitution at runtime; not modified by this command):
-  ✅ .specify/templates/plan-template.md — no change needed (Constitution Check reads principles)
+  ✅ .specify/templates/plan-template.md — no change needed
   ✅ .specify/templates/tasks-template.md — no change needed
   ✅ .specify/templates/spec-template.md — no change needed
-  ⚠ specs/002-1v1-flag-battle/plan.md — Constitution Check row III and "BLOCKED" result predate
-    this amendment and should be re-checked (now passes).
+  ⚠ .github/workflows/ci.yml — currently runs on pull requests and pushes to `main` only; it
+    MUST also run on pushes to `staging` (deferred, non-constitution change).
 
 Deferred TODOs: none
 -->
@@ -162,11 +165,19 @@ platforms predictable and reviewable.
 
 ## Development Workflow & Quality Gates
 
-- Work happens on a conventionalbranch.org-named branch and merges to `main` via pull request;
-  trunk branches (`main`, `staging`) are exempt from the branch-name rule.
-- Before merge, CI MUST pass: type-check (strict), lint (including Nx module boundaries), and
-  tests for affected projects (`nx affected`), with shared game-logic tests required.
-- Every PR MUST be checked against this constitution, in particular:
+- Work happens in one of two ways; trunk branches (`main`, `staging`) are exempt from the
+  branch-name rule:
+  - **Branch + pull request**: a conventionalbranch.org-named branch merged via pull request.
+  - **Direct-to-staging**: commits made directly on `staging`. Before every push to `staging`,
+    `npm run test` and `npm run typecheck` MUST pass locally. Conventional Commits and the
+    `CHANGELOG.md` rule (Principle VIII) still apply to every commit.
+- `main` MUST only change through a pull request (from `staging` or a feature branch).
+- CI MUST run on every pull request and on every push to `staging` and `main`, and MUST pass
+  before a pull request merges: type-check (strict), lint (including Nx module boundaries), and
+  tests for affected projects (`nx affected`), with shared game-logic tests required. A red CI
+  run on `staging` MUST be fixed before further feature work lands there.
+- Every PR and every commit pushed to `staging` MUST be checked against this constitution, in
+  particular:
   - no game rules added to an app layer (Principle II),
   - no new personal data beyond Principle III's guest/account rules, and no ads, trackers or open
     communication (Principle III),
@@ -180,14 +191,16 @@ platforms predictable and reviewable.
 
 - This constitution supersedes all other project practices and guidance. Where another
   document conflicts with it, the constitution wins.
-- Amendments MUST be made by pull request that updates this file, explains the change and its
-  impact, includes a Sync Impact Report, and records a `CHANGELOG.md` entry.
+- Amendments MUST be made by a change that updates this file (a pull request, or a direct commit
+  to `staging` under the Direct-to-staging workflow), explains the change and its impact,
+  includes a Sync Impact Report, and records a `CHANGELOG.md` entry.
 - Versioning follows semantic versioning:
   - MAJOR: removal or backward-incompatible redefinition of a principle or governance rule.
   - MINOR: a new principle or section, or materially expanded guidance.
   - PATCH: clarifications, wording and typo fixes with no change in meaning.
 - Principles marked NON-NEGOTIABLE (III and VII) MUST NOT be waived for any feature; other
   principles may only be deviated from with written justification approved in review.
-- Compliance is reviewed on every PR and during `/speckit-plan` Constitution Checks.
+- Compliance is reviewed on every PR, on every push to `staging`, and during `/speckit-plan`
+  Constitution Checks.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 2.1.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-03
