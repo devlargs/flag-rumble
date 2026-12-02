@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 1v1 battle implementation plan (`specs/002-1v1-flag-battle`): research, data model, contracts
   (game-core battle API, Edge Function API, realtime snapshot, screens and deep links) and
   quickstart. Server-authoritative Supabase Edge Function design with anonymous guest sessions.
+- 1v1 battle spec clarifications (round 2): in-app account deletion, accounts for players 13+
+  (checkbox, no birthdate), play-before-confirming email, guest leaving the waiting room keeps
+  the room open, and battles where both players drop are cancelled.
 - Nx workspace (pnpm, Node 24, strict TypeScript) with `game-core`, `flag-data` and `kid-copy`
   libraries, a Next.js web app, Playwright e2e project and an Expo mobile app.
 - Lint guards for shared libraries (no UI/platform imports, no `any`, no `Date.now`/`Math.random`

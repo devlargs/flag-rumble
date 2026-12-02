@@ -17,6 +17,11 @@
 - Q: What does a logged-in player get that a guest doesn't? → A: A saved nickname, lifetime totals (battles played, wins, losses, ties), and a list of past battles (opponent nickname, scores, date).
 - Q: When a friend taps the share link on a phone, where should it open? → A: Open the mobile app with the code pre-filled if installed (iPhone and Android); otherwise open the website's Join page with the code pre-filled.
 - Q: How should the speed bonus handle internet delay between the two players? → A: The device reports its own see-to-tap time; the server accepts it only if it is not shorter than the server-measured time minus the round-trip delay, with at most 1 second of delay allowance.
+- Q: How should a player delete their account? → A: A "Delete my account" button on the Account screen; the player re-enters their password to confirm; the account, nickname, stats and history are deleted right away.
+- Q: Who should be allowed to make an account? → A: Players 13 and older only, confirmed with a required "I'm 13 or older" checkbox at sign-up (no birthdate asked); younger players use guest mode.
+- Q: Must a new account confirm its email address before it can be used? → A: No. The player can log in and play immediately; a banner asks them to confirm, and battle history and stats only start saving once the email is confirmed. Password reset also requires a confirmed email.
+- Q: What should happen when the guest leaves the waiting room before the battle starts? → A: The room stays open with the same code; the host sees "<friend> left. Share the code again!" and the 10-minute wait timer restarts. Anyone with the code may join the free seat.
+- Q: What should happen if both players lose connection and neither returns within 30 seconds? → A: The battle is cancelled: no winner, not saved to anyone's history or totals; a player who comes back later sees "This battle ended. Start a new one?"
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -148,8 +153,14 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
   question with their score intact; questions missed while away count as not answered. If they do
   not return within 30 seconds, the battle ends and the remaining player is shown as the winner
   with a gentle "Your friend had to leave" message.
+- **Both players disconnect**: if neither player is back within 30 seconds, the battle is
+  cancelled. There's no winner and nothing is saved to history or totals. A player who comes
+  back later sees "This battle ended. Start a new one?" and the room closes.
 - **A player leaves on purpose** (taps Leave or closes the game): treated the same as a disconnect
   that does not come back.
+- **Guest leaves the waiting room before Start**: the room stays open with the same code and
+  the guest seat is freed. The host sees "<friend> left. Share the code again!", and the
+  10-minute wait timer restarts. Anyone with the code (the same friend or someone new) can join.
 - **Host leaves the waiting room before Start**: the room closes and the guest is told "The battle
   was closed" and taken back to Join.
 - **Nobody joins**: an open room with only the host expires after 10 minutes of waiting.
@@ -162,6 +173,12 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
   (within FR-018a limits), so internet delay of up to 1 second does not cost them points.
 - **Same nickname for both players**: allowed; the screen labels them "You" and "<nickname>" so each
   player can always tell who is who.
+- **Account deleted during a room or battle**: the player leaves the room first (treated as
+  leaving on purpose), then the account is deleted.
+- **Under-13 player opens sign-up**: they cannot continue without the checkbox; the screen
+  points them to "Play as a guest", and no data is sent until the box is ticked.
+- **Wrong password when deleting**: nothing is deleted, and a friendly "That password didn't
+  match" message is shown.
 - **Inappropriate nickname**: rejected with the same filter and friendly message as solo mode.
 - **No internet**: "Battle a Friend" and "Join a Battle" show a friendly "You need internet to
   battle. You can still play solo!" message; solo play is never blocked.
@@ -186,6 +203,16 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
   their sign-in status.
 - **FR-001b**: A player MUST be able to create an account and log in with an email address and
   password, and log out. Guest play MUST remain available without an account.
+- **FR-001c**: Account sign-up MUST state "Accounts are for players 13 and older" and MUST require
+  ticking an "I'm 13 or older" checkbox before the account is created. No birthdate or age
+  number may be asked or stored. The sign-up screen MUST tell younger players they can keep
+  playing as a guest. The checkbox confirmation MUST NOT be stored beyond the fact that sign-up
+  succeeded.
+- **FR-001d**: After sign-up, the player MUST be able to log in and battle immediately without
+  confirming their email. Until the email is confirmed, the app MUST show a friendly banner
+  ("Check your email to save your battles") with a "Send again" option, battles MUST NOT be added
+  to that player's history or totals (FR-037), and password reset MUST NOT be offered for that
+  email. Battles played before confirming are not saved later.
 - **FR-002**: Creating a room MUST produce a 6-character room code using only easy-to-read
   characters (no look-alikes such as 0/O or 1/I/L) and a share link containing that code.
 - **FR-002a**: The share link MUST be a normal web address. On iPhone and Android, if the mobile app
@@ -263,22 +290,34 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
 
 - **FR-036**: A logged-in player's nickname MUST be saved to their account and pre-filled on any
   device they log in on.
-- **FR-037**: For each logged-in player, the system MUST keep lifetime totals (battles played,
+- **FR-037**: For each logged-in player with a confirmed email (FR-001d), the system MUST keep lifetime totals (battles played,
   wins, losses, ties) and a list of their past battles showing the opponent's nickname, both
   scores, the result and the date. Guests get no saved history or totals.
 - **FR-038**: Battle history MUST store only the opponent's nickname as shown in that battle; it
   MUST NOT store or reveal the opponent's email or account details. A logged-in player MUST only be
   able to read their own history and totals.
 - **FR-039**: A battle that ends early because a player left or disconnected MUST still count in
-  history and totals (win for the remaining player, loss for the player who left).
+  history and totals (win for the remaining player, loss for the player who left). A battle cancelled because both players
+  disconnected MUST NOT count (FR-028).
+- **FR-040**: A logged-in player MUST be able to delete their account from the Account screen on
+  web, iPhone and Android. Deletion MUST require re-entering the password, MUST happen
+  immediately (no waiting period), and MUST permanently remove the account, its email, nickname,
+  lifetime totals and battle history. Afterwards the player is logged out and can keep playing as
+  a guest. Past battle history entries in **other** players' accounts keep only the nickname
+  snapshot and are not affected.
 
 **Connection & safety**
 
 - **FR-028**: If a player loses connection, the other player MUST be told, and the absent player
   MUST be able to rejoin within 30 seconds with their score kept. After 30 seconds without
-  return, the battle MUST end with the remaining player as winner.
+  return, the battle MUST end with the remaining player as winner. If **both** players are away
+  for more than 30 seconds, the battle MUST be cancelled with no winner, MUST NOT count in any
+  history or totals, and the room MUST close.
 - **FR-029**: If the host leaves before the battle starts, the room MUST close and the guest MUST be
   told kindly and returned to the Join screen.
+- **FR-029a**: If the guest leaves before the battle starts, the room MUST stay open with the same
+  code, the guest seat MUST be freed for anyone with the code, the host MUST be told kindly, and
+  the 10-minute waiting expiry (FR-006) MUST restart.
 - **FR-030**: Battle mode MUST NOT include chat, free-text messages, voice, photos, or links between
   players. The only player-entered text visible to the other player is the nickname.
 - **FR-031**: Battle mode MUST NOT collect or store any personal data beyond the nickname, the
@@ -311,7 +350,7 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
   whether it was correct, and points earned.
 - **Battle Result**: Final scores, correct counts, and the winner or tie for one battle.
 - **Player Account**: A logged-in player's account (email + password) with a
-  saved nickname. Guests have no account.
+  saved nickname. Guests have no account. Deleting it removes its stats and history (FR-040).
 - **Player Stats**: Lifetime totals for one account: battles played, wins, losses, ties.
 - **Battle History Entry**: One past battle for one account: opponent nickname, own score,
   opponent score, result (win/loss/tie) and date. Kept after the room's 24-hour cleanup.
@@ -341,7 +380,8 @@ every flag and choice comes from the chosen pool and the guest saw the settings 
 - **Scope is 1v1 only.** 2v2 and Royal Rumble (allowed by the constitution) are future features
   and are not part of this spec.
 - **Audience is kids and adults.** Flag Rumble is played by children and by adults; the battle
-  must stay safe and simple for kids while being fine for adults too.
+  must stay safe and simple for kids while being fine for adults too. Accounts are for players
+  13 and older (self-confirmed, FR-001c); children under 13 play as guests.
 - **Guest or logged in.** A guest gets an anonymous, account-free session in the backend so rooms
   and answers can be protected. A player may instead be logged in with an account. Either kind of
   player can battle either kind (see FR-001a). Logged-in players sign in with email and password
