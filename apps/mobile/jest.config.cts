@@ -6,7 +6,8 @@ module.exports = {
   moduleFileExtensions: ['ts', 'js', 'html', 'tsx', 'jsx'],
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   moduleNameMapper: {
-    '[.]svg$': '@nx/expo/plugins/jest/svg-mock'
+    '[.]svg$': '@nx/expo/plugins/jest/svg-mock',
+    '^@flag-rumble/(game-core|flag-data|kid-copy)$': '<rootDir>/../../libs/$1/src/index.ts',
   },
   transform: {
     '[.][jt]sx?$': [

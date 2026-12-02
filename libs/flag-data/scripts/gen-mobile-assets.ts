@@ -15,7 +15,7 @@ const lines = [
   "import type { SvgProps } from 'react-native-svg';",
   '',
   ...codes.map(
-    (c) => `import ${c.toLowerCase()}Flag from '../../../../libs/flag-data/assets/flags/${c.toLowerCase()}.svg';`,
+    (c) => `import ${c.toLowerCase()}Flag from '@flag-rumble/flag-data/flags/${c.toLowerCase()}.svg';`,
   ),
   '',
   'export const flagAssets: Readonly<Record<string, FC<SvgProps>>> = {',

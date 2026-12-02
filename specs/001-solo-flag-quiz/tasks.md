@@ -61,43 +61,43 @@ every story needs.
 
 ### Flag data
 
-- [ ] T013 [P] Write dataset tests (checks 1–6 from contracts/flag-data-schema.md: 195 entries, unique codes/names, VA+PS present, region spot-checks RU→Europe TR→Asia CY→Asia EG→Africa SA→Asia MX→Americas JM→Americas KZ→Asia, contiguous unique ranks per region, symmetric lookAlikes, SVG exists for every code and no orphans, ≥10 per region) in `libs/flag-data/src/__tests__/dataset.spec.ts`
-- [ ] T014 [P] Define types `CountryCode`, `Region`, `Difficulty`, `Country` and `REGIONS` constant in `libs/flag-data/src/types.ts`
-- [ ] T015 Author `libs/flag-data/src/data/countries.json`: 195 entries (193 UN members + VA + PS) with kid-friendly English `name`, UN M49 `region`, editorial `easy`, unique `rank` per region, and `lookAlikes` (at least TD↔RO, ID↔MC, NZ↔AU, IE↔CI, NL↔LU, SN↔ML) per FR-024/FR-025/FR-025a
-- [ ] T016 [P] Vendor 195 4:3 SVGs from flag-icons (MIT) into `libs/flag-data/assets/flags/{code}.svg` (lowercase) and record source + license in `libs/flag-data/assets/flags/LICENSES.md`
-- [ ] T017 Export `COUNTRIES`, `getCountry(code)` and types from `libs/flag-data/src/index.ts`; make T013 pass
+- [X] T013 [P] Write dataset tests (checks 1–6 from contracts/flag-data-schema.md: 195 entries, unique codes/names, VA+PS present, region spot-checks RU→Europe TR→Asia CY→Asia EG→Africa SA→Asia MX→Americas JM→Americas KZ→Asia, contiguous unique ranks per region, symmetric lookAlikes, SVG exists for every code and no orphans, ≥10 per region) in `libs/flag-data/src/__tests__/dataset.spec.ts`
+- [X] T014 [P] Define types `CountryCode`, `Region`, `Difficulty`, `Country` and `REGIONS` constant in `libs/flag-data/src/types.ts`
+- [X] T015 Author `libs/flag-data/src/data/countries.json`: 195 entries (193 UN members + VA + PS) with kid-friendly English `name`, UN M49 `region`, editorial `easy`, unique `rank` per region, and `lookAlikes` (at least TD↔RO, ID↔MC, NZ↔AU, IE↔CI, NL↔LU, SN↔ML) per FR-024/FR-025/FR-025a
+- [X] T016 [P] Vendor 195 4:3 SVGs from flag-icons (MIT) into `libs/flag-data/assets/flags/{code}.svg` (lowercase) and record source + license in `libs/flag-data/assets/flags/LICENSES.md`
+- [X] T017 Export `COUNTRIES`, `getCountry(code)` and types from `libs/flag-data/src/index.ts`; make T013 pass
 
 ### Game-core foundations
 
-- [ ] T018 [P] Write tests for `createSeededRng` (determinism, range [0,1)) and `shuffle` (permutation, determinism) in `libs/game-core/src/__tests__/rng.spec.ts`
-- [ ] T019 [P] Write tests for `buildPool` (Hard = all region countries; World Hard = 195; Easy = easy-flagged topped up by lowest rank to ≥10 per region — guarantee G5; World Easy = union of regional Easy pools) in `libs/game-core/src/__tests__/pool.spec.ts`
-- [ ] T020 [P] Add constants (`QUESTIONS_PER_ROUND`, `QUESTION_TIME_MS`, `FEEDBACK_MS`, `BASE_POINTS`, `MAX_SPEED_BONUS`, `STREAK_MILESTONES`, `DEFAULT_SETTINGS`) in `libs/game-core/src/constants.ts`
-- [ ] T021 [P] Define `RoundSettings`, `Question`, `QuestionResult`, `RoundPhase`, `RoundState`, `RoundEvent`, `RoundSummary`, `Profile`, `FeedbackKind` types per data-model.md in `libs/game-core/src/round/types.ts`
-- [ ] T022 Implement `Rng`, `createSeededRng` (mulberry32) and `shuffle` (Fisher–Yates) in `libs/game-core/src/rng.ts`; make T018 pass
-- [ ] T023 Implement `buildPool(countries, region, difficulty)` in `libs/game-core/src/pool.ts`; make T019 pass
-- [ ] T024 Define `ProfileStore` port interface and `parseProfile(raw)` (tolerant: invalid/old data → null; includes `muted`, default false) with tests in `libs/game-core/src/profile.ts` and `libs/game-core/src/__tests__/profile.spec.ts`
-- [ ] T025 Export public API surface from `libs/game-core/src/index.ts` matching contracts/game-core-api.md (stubs allowed for later-story functions)
+- [X] T018 [P] Write tests for `createSeededRng` (determinism, range [0,1)) and `shuffle` (permutation, determinism) in `libs/game-core/src/__tests__/rng.spec.ts`
+- [X] T019 [P] Write tests for `buildPool` (Hard = all region countries; World Hard = 195; Easy = easy-flagged topped up by lowest rank to ≥10 per region — guarantee G5; World Easy = union of regional Easy pools) in `libs/game-core/src/__tests__/pool.spec.ts`
+- [X] T020 [P] Add constants (`QUESTIONS_PER_ROUND`, `QUESTION_TIME_MS`, `FEEDBACK_MS`, `BASE_POINTS`, `MAX_SPEED_BONUS`, `STREAK_MILESTONES`, `DEFAULT_SETTINGS`) in `libs/game-core/src/constants.ts`
+- [X] T021 [P] Define `RoundSettings`, `Question`, `QuestionResult`, `RoundPhase`, `RoundState`, `RoundEvent`, `RoundSummary`, `Profile`, `FeedbackKind` types per data-model.md in `libs/game-core/src/round/types.ts`
+- [X] T022 Implement `Rng`, `createSeededRng` (mulberry32) and `shuffle` (Fisher–Yates) in `libs/game-core/src/rng.ts`; make T018 pass
+- [X] T023 Implement `buildPool(countries, region, difficulty)` in `libs/game-core/src/pool.ts`; make T019 pass
+- [X] T024 Define `ProfileStore` port interface and `parseProfile(raw)` (tolerant: invalid/old data → null; includes `muted`, default false) with tests in `libs/game-core/src/profile.ts` and `libs/game-core/src/__tests__/profile.spec.ts`
+- [X] T025 Export public API surface from `libs/game-core/src/index.ts` matching contracts/game-core-api.md (stubs allowed for later-story functions)
 
 ### Kid copy foundations
 
-- [ ] T026 [P] Write tests in `libs/kid-copy/src/__tests__/copy.spec.ts`: every `FeedbackKind` (correct/miss/timeout) and streak milestone maps to a non-empty family; no string in `encourage.*`, `timeout.*`, `summary.*` contains banned words (wrong, fail, bad, lose, lost, oops — case-insensitive); feedback lines ≤ 8 words
-- [ ] T027 Create English message table for families `correct.*`, `encourage.*`, `timeout.*`, `streak.3|5|10`, `perfect.*`, `summary.*`, `nickname.*`, `ui.*` (button labels, "Question {n} of {total}") with `{country}`/`{n}` placeholders in `libs/kid-copy/src/messages.en.ts`
-- [ ] T028 Implement `t(id, params)` and `feedbackLine(kind, milestone, seed)` (picks a variant from the matching family, same result for the same seed) in `libs/kid-copy/src/pick.ts`, export from `libs/kid-copy/src/index.ts`; make T026 pass
-- [ ] T029 [P] Add Nx target `kid-copy:print` that prints all strings (`libs/kid-copy/project.json`, `libs/kid-copy/scripts/print.ts`) for the SC-006 tone review
+- [X] T026 [P] Write tests in `libs/kid-copy/src/__tests__/copy.spec.ts`: every `FeedbackKind` (correct/miss/timeout) and streak milestone maps to a non-empty family; no string in `encourage.*`, `timeout.*`, `summary.*` contains banned words (wrong, fail, bad, lose, lost, oops — case-insensitive); feedback lines ≤ 8 words
+- [X] T027 Create English message table for families `correct.*`, `encourage.*`, `timeout.*`, `streak.3|5|10`, `perfect.*`, `summary.*`, `nickname.*`, `ui.*` (button labels, "Question {n} of {total}") with `{country}`/`{n}` placeholders in `libs/kid-copy/src/messages.en.ts`
+- [X] T028 Implement `t(id, params)` and `feedbackLine(kind, milestone, seed)` (picks a variant from the matching family, same result for the same seed) in `libs/kid-copy/src/pick.ts`, export from `libs/kid-copy/src/index.ts`; make T026 pass
+- [X] T029 [P] Add Nx target `kid-copy:print` that prints all strings (`libs/kid-copy/project.json`, `libs/kid-copy/scripts/print.ts`) for the SC-006 tone review
 
 ### Web shell
 
-- [ ] T030 [P] Add design tokens (sizes: answer ≥64px, control ≥48px, gap 16px, body ≥20px; AA-contrast palette; reduced-motion media query) in `apps/web/src/styles/tokens.css` and import in `apps/web/src/app/layout.tsx`
-- [ ] T031 [P] Configure Nx asset glob to copy `libs/flag-data/assets/flags/*.svg` to `apps/web/public/flags/` in `apps/web/project.json`; create `Flag` component (`<img src="/flags/{code}.svg">`, a11y label prop) in `apps/web/src/components/Flag.tsx`
-- [ ] T032 [P] Implement web platform adapters: `localStorageProfileStore` (key `flagrumble.profile.v1`) and `randomSeed()` via `crypto.getRandomValues` in `apps/web/src/platform/profileStore.ts` and `apps/web/src/platform/seed.ts`
-- [ ] T033 Set up Serwist (`@serwist/next`) service worker precaching app shell, `/`, `/play`, `/play/summary` and all `/flags/*.svg`, plus PWA manifest, in `apps/web/next.config.js`, `apps/web/src/app/sw.ts`, `apps/web/src/app/manifest.ts` (FR-023)
+- [X] T030 [P] Add design tokens (sizes: answer ≥64px, control ≥48px, gap 16px, body ≥20px; AA-contrast palette; reduced-motion media query) in `apps/web/src/styles/tokens.css` and import in `apps/web/src/app/layout.tsx`
+- [X] T031 [P] Configure Nx asset glob to copy `libs/flag-data/assets/flags/*.svg` to `apps/web/public/flags/` in `apps/web/project.json`; create `Flag` component (`<img src="/flags/{code}.svg">`, a11y label prop) in `apps/web/src/components/Flag.tsx`
+- [X] T032 [P] Implement web platform adapters: `localStorageProfileStore` (key `flagrumble.profile.v1`) and `randomSeed()` via `crypto.getRandomValues` in `apps/web/src/platform/profileStore.ts` and `apps/web/src/platform/seed.ts`
+- [X] T033 Set up Serwist (`@serwist/next`) service worker precaching app shell, `/`, `/play`, `/play/summary` and all `/flags/*.svg`, plus PWA manifest, in `apps/web/next.config.js`, `apps/web/src/app/sw.ts`, `apps/web/src/app/manifest.ts` (FR-023)
 
 ### Mobile shell
 
-- [ ] T034 [P] Add design tokens (same values as web, in pt) and accessibility helpers (`useReduceMotion`, `announce()` wrapping `AccessibilityInfo`) in `apps/mobile/src/theme/tokens.ts` and `apps/mobile/src/platform/a11y.ts`
-- [ ] T035 [P] Configure `react-native-svg-transformer` in `apps/mobile/metro.config.js`; add Nx target `flag-data:gen-mobile-assets` generating `apps/mobile/src/platform/flagAssets.ts` (static imports map `CountryCode → SvgComponent`) via `libs/flag-data/scripts/gen-mobile-assets.ts`, with a CI drift check
-- [ ] T036 [P] Create mobile `Flag` component using `flagAssets` with a11y label prop in `apps/mobile/src/components/Flag.tsx`
-- [ ] T037 [P] Implement mobile platform adapters: AsyncStorage `ProfileStore` and `randomSeed()` via `expo-crypto` in `apps/mobile/src/platform/profileStore.ts` and `apps/mobile/src/platform/seed.ts`
+- [X] T034 [P] Add design tokens (same values as web, in pt) and accessibility helpers (`useReduceMotion`, `announce()` wrapping `AccessibilityInfo`) in `apps/mobile/src/theme/tokens.ts` and `apps/mobile/src/platform/a11y.ts`
+- [X] T035 [P] Configure `react-native-svg-transformer` in `apps/mobile/metro.config.js`; add Nx target `flag-data:gen-mobile-assets` generating `apps/mobile/src/platform/flagAssets.ts` (static imports map `CountryCode → SvgComponent`) via `libs/flag-data/scripts/gen-mobile-assets.ts`, with a CI drift check
+- [X] T036 [P] Create mobile `Flag` component using `flagAssets` with a11y label prop in `apps/mobile/src/components/Flag.tsx`
+- [X] T037 [P] Implement mobile platform adapters: AsyncStorage `ProfileStore` and `randomSeed()` via `expo-crypto` in `apps/mobile/src/platform/profileStore.ts` and `apps/mobile/src/platform/seed.ts`
 
 **Checkpoint**: Libraries build and test green; both apps launch to an empty shell with flags renderable.
 
@@ -115,42 +115,42 @@ score screen (quickstart.md §3 steps 1–4, 7).
 
 ### Tests for User Story 1 ⚠️ (write first, confirm failing)
 
-- [ ] T038 [P] [US1] Tests for `generateQuestions`: length = min(10, pool) (G1), unique answers (G1/FR-008), 4 distinct choices from pool incl. answer (G2), uniform answer position via χ² over 10k seeded rounds (G3), Easy never pairs look-alikes (G4), fast-check property over random pools in `libs/game-core/src/__tests__/questions.spec.ts`
-- [ ] T039 [P] [US1] Tests for `roundReducer` core flow: START→question; first ANSWER only (G6); ANSWER with remaining>0 accepted, ≤0 → timeout with 0 pts (G7); TICK past 20 s → timeout (FR-010); feedback auto-advances on TICK ≥3000 ms and ADVANCE advances immediately (G12); PAUSE/RESUME exclude paused time from timer and feedback delay (G11); ABANDON → abandoned; invalid events return same object; last ADVANCE → finished; determinism for same seed+events (G14) in `libs/game-core/src/__tests__/round.spec.ts`
-- [ ] T040 [P] [US1] Tests for selectors `remainingMs`, `feedbackRemainingMs`, `currentQuestion` in `libs/game-core/src/__tests__/selectors.spec.ts`
-- [ ] T041 [P] [US1] Tests for `validateNickname`: trims/collapses spaces; rejects empty, >12 chars, disallowed chars, profanity incl. leetspeak (G16); accepts `Zoë`, `José`, `Ana-María`; rejects emoji-only and `<script>` in `libs/game-core/src/__tests__/nickname.spec.ts`
-- [ ] T042 [P] [US1] Test G15: miss → `feedback: 'miss'`, timeout → `'timeout'`, no streak-lost signal, in `libs/game-core/src/__tests__/feedback.spec.ts`
+- [X] T038 [P] [US1] Tests for `generateQuestions`: length = min(10, pool) (G1), unique answers (G1/FR-008), 4 distinct choices from pool incl. answer (G2), uniform answer position via χ² over 10k seeded rounds (G3), Easy never pairs look-alikes (G4), fast-check property over random pools in `libs/game-core/src/__tests__/questions.spec.ts`
+- [X] T039 [P] [US1] Tests for `roundReducer` core flow: START→question; first ANSWER only (G6); ANSWER with remaining>0 accepted, ≤0 → timeout with 0 pts (G7); TICK past 20 s → timeout (FR-010); feedback auto-advances on TICK ≥3000 ms and ADVANCE advances immediately (G12); PAUSE/RESUME exclude paused time from timer and feedback delay (G11); ABANDON → abandoned; invalid events return same object; last ADVANCE → finished; determinism for same seed+events (G14) in `libs/game-core/src/__tests__/round.spec.ts`
+- [X] T040 [P] [US1] Tests for selectors `remainingMs`, `feedbackRemainingMs`, `currentQuestion` in `libs/game-core/src/__tests__/selectors.spec.ts`
+- [X] T041 [P] [US1] Tests for `validateNickname`: trims/collapses spaces; rejects empty, >12 chars, disallowed chars, profanity incl. leetspeak (G16); accepts `Zoë`, `José`, `Ana-María`; rejects emoji-only and `<script>` in `libs/game-core/src/__tests__/nickname.spec.ts`
+- [X] T042 [P] [US1] Test G15: miss → `feedback: 'miss'`, timeout → `'timeout'`, no streak-lost signal, in `libs/game-core/src/__tests__/feedback.spec.ts`
 
 ### Implementation for User Story 1 — shared core
 
-- [ ] T043 [US1] Implement `generateQuestions(pool, rng, { avoidLookAlikes })` in `libs/game-core/src/questions.ts`; make T038 pass
-- [ ] T044 [US1] Implement `pointsFor(correct, remainingMs, relaxed)` returning `BASE_POINTS` for correct and 0 otherwise (speed bonus added in US2) in `libs/game-core/src/scoring.ts`
-- [ ] T045 [US1] Implement `createRound` and `roundReducer` (START, ANSWER, TICK timeout + feedback auto-advance, ADVANCE, PAUSE, RESUME, ABANDON, finished), score/correctCount, `feedback` kind, in `libs/game-core/src/round/reducer.ts`; make T039 and T042 pass
-- [ ] T046 [US1] Implement selectors `remainingMs`, `feedbackRemainingMs`, `currentQuestion` in `libs/game-core/src/round/selectors.ts`; make T040 pass
-- [ ] T047 [US1] Implement `validateNickname` with `obscenity` English preset in `libs/game-core/src/nickname.ts`; make T041 pass
-- [ ] T048 [US1] Export new functions from `libs/game-core/src/index.ts` and verify `nx lint game-core` passes boundary rules
+- [X] T043 [US1] Implement `generateQuestions(pool, rng, { avoidLookAlikes })` in `libs/game-core/src/questions.ts`; make T038 pass
+- [X] T044 [US1] Implement `pointsFor(correct, remainingMs, relaxed)` returning `BASE_POINTS` for correct and 0 otherwise (speed bonus added in US2) in `libs/game-core/src/scoring.ts`
+- [X] T045 [US1] Implement `createRound` and `roundReducer` (START, ANSWER, TICK timeout + feedback auto-advance, ADVANCE, PAUSE, RESUME, ABANDON, finished), score/correctCount, `feedback` kind, in `libs/game-core/src/round/reducer.ts`; make T039 and T042 pass
+- [X] T046 [US1] Implement selectors `remainingMs`, `feedbackRemainingMs`, `currentQuestion` in `libs/game-core/src/round/selectors.ts`; make T040 pass
+- [X] T047 [US1] Implement `validateNickname` with `obscenity` English preset in `libs/game-core/src/nickname.ts`; make T041 pass
+- [X] T048 [US1] Export new functions from `libs/game-core/src/index.ts` and verify `nx lint game-core` passes boundary rules
 
 ### Implementation for User Story 1 — web
 
-- [ ] T049 [P] [US1] Create `useRound` hook: holds RoundState via `useReducer(roundReducer)`, 100 ms ticker dispatching TICK with `Date.now()`, `visibilitychange` → PAUSE/RESUME, in `apps/web/src/features/solo/useRound.ts`
-- [ ] T050 [P] [US1] Create round context provider (in-memory round shared by `/play` and `/play/summary`) in `apps/web/src/features/solo/RoundProvider.tsx` and wrap in `apps/web/src/app/layout.tsx`
-- [ ] T051 [P] [US1] Create `AnswerButton` (≥64px, icon + label states: idle / correct-highlight / picked-neutral outline, no red X) in `apps/web/src/features/solo/components/AnswerButton.tsx`
-- [ ] T052 [P] [US1] Create `TimerRing` (SVG ring + whole-second number, `aria-label` "N seconds left") in `apps/web/src/features/solo/components/TimerRing.tsx`
-- [ ] T053 [P] [US1] Create `FeedbackPanel` (✓ / friendly icon + `kid-copy` line naming correct country, `aria-live="polite"`, Next button) in `apps/web/src/features/solo/components/FeedbackPanel.tsx`
-- [ ] T054 [US1] Build Start screen: nickname input prefilled from ProfileStore, inline friendly validation errors, Play disabled until valid; on Play save profile, `createRound` with DEFAULT_SETTINGS and `randomSeed()`, navigate to `/play`, in `apps/web/src/app/page.tsx`
-- [ ] T055 [US1] Build Quiz screen: header "Question N of 10" + score, Flag ("Flag, question N of 10"), TimerRing, 2×2 AnswerButton grid (1 column < 360px), FeedbackPanel, Quit → ABANDON and return to `/`; redirect to `/` when no active round, in `apps/web/src/app/play/page.tsx`
-- [ ] T056 [US1] Build minimal end screen showing nickname and total score with Play Again (same settings) in `apps/web/src/app/play/summary/page.tsx`
-- [ ] T057 [P] [US1] Component tests for Start validation, AnswerButton states and FeedbackPanel copy in `apps/web/src/features/solo/__tests__/solo.spec.tsx`
-- [ ] T058 [US1] Playwright e2e: full round with defaults (mix of correct, wrong, timeout via fake clock `page.clock`), no repeated flags, auto-advance after 3 s, nickname prefilled after reload, in `apps/web-e2e/src/solo-round.spec.ts`
+- [X] T049 [P] [US1] Create `useRound` hook: holds RoundState via `useReducer(roundReducer)`, 100 ms ticker dispatching TICK with `Date.now()`, `visibilitychange` → PAUSE/RESUME, in `apps/web/src/features/solo/useRound.ts`
+- [X] T050 [P] [US1] Create round context provider (in-memory round shared by `/play` and `/play/summary`) in `apps/web/src/features/solo/RoundProvider.tsx` and wrap in `apps/web/src/app/layout.tsx`
+- [X] T051 [P] [US1] Create `AnswerButton` (≥64px, icon + label states: idle / correct-highlight / picked-neutral outline, no red X) in `apps/web/src/features/solo/components/AnswerButton.tsx`
+- [X] T052 [P] [US1] Create `TimerRing` (SVG ring + whole-second number, `aria-label` "N seconds left") in `apps/web/src/features/solo/components/TimerRing.tsx`
+- [X] T053 [P] [US1] Create `FeedbackPanel` (✓ / friendly icon + `kid-copy` line naming correct country, `aria-live="polite"`, Next button) in `apps/web/src/features/solo/components/FeedbackPanel.tsx`
+- [X] T054 [US1] Build Start screen: nickname input prefilled from ProfileStore, inline friendly validation errors, Play disabled until valid; on Play save profile, `createRound` with DEFAULT_SETTINGS and `randomSeed()`, navigate to `/play`, in `apps/web/src/app/page.tsx`
+- [X] T055 [US1] Build Quiz screen: header "Question N of 10" + score, Flag ("Flag, question N of 10"), TimerRing, 2×2 AnswerButton grid (1 column < 360px), FeedbackPanel, Quit → ABANDON and return to `/`; redirect to `/` when no active round, in `apps/web/src/app/play/page.tsx`
+- [X] T056 [US1] Build minimal end screen showing nickname and total score with Play Again (same settings) in `apps/web/src/app/play/summary/page.tsx`
+- [X] T057 [P] [US1] Component tests for Start validation, AnswerButton states and FeedbackPanel copy in `apps/web/src/features/solo/__tests__/solo.spec.tsx`
+- [X] T058 [US1] Playwright e2e: full round with defaults (mix of correct, wrong, timeout via fake clock `page.clock`), no repeated flags, auto-advance after 3 s, nickname prefilled after reload, in `apps/web-e2e/src/solo-round.spec.ts`
 
 ### Implementation for User Story 1 — mobile
 
-- [ ] T059 [P] [US1] Create `useRound` hook (useReducer, 100 ms ticker, `AppState` → PAUSE/RESUME) in `apps/mobile/src/features/solo/useRound.ts` and round context in `apps/mobile/src/features/solo/RoundProvider.tsx` wrapped in `apps/mobile/app/_layout.tsx`
-- [ ] T060 [P] [US1] Create `AnswerButton`, `TimerRing` (react-native-svg ring + number), `FeedbackPanel` (announces via `announce()`) in `apps/mobile/src/features/solo/components/`
-- [ ] T061 [US1] Build Start screen (nickname prefilled from AsyncStorage, validation, Play) in `apps/mobile/app/index.tsx`
-- [ ] T062 [US1] Build Quiz screen (header, Flag with a11y label, TimerRing, answers grid, FeedbackPanel, Quit) in `apps/mobile/app/play.tsx`
-- [ ] T063 [US1] Build minimal end screen (nickname, score, Play Again) in `apps/mobile/app/summary.tsx`
-- [ ] T064 [P] [US1] RNTL tests for Start validation and Quiz answer/feedback flow with fake timers in `apps/mobile/src/features/solo/__tests__/solo.spec.tsx`
+- [X] T059 [P] [US1] Create `useRound` hook (useReducer, 100 ms ticker, `AppState` → PAUSE/RESUME) in `apps/mobile/src/features/solo/useRound.ts` and round context in `apps/mobile/src/features/solo/RoundProvider.tsx` wrapped in `apps/mobile/app/_layout.tsx`
+- [X] T060 [P] [US1] Create `AnswerButton`, `TimerRing` (react-native-svg ring + number), `FeedbackPanel` (announces via `announce()`) in `apps/mobile/src/features/solo/components/`
+- [X] T061 [US1] Build Start screen (nickname prefilled from AsyncStorage, validation, Play) in `apps/mobile/app/index.tsx`
+- [X] T062 [US1] Build Quiz screen (header, Flag with a11y label, TimerRing, answers grid, FeedbackPanel, Quit) in `apps/mobile/app/play.tsx`
+- [X] T063 [US1] Build minimal end screen (nickname, score, Play Again) in `apps/mobile/app/summary.tsx`
+- [X] T064 [P] [US1] RNTL tests for Start validation and Quiz answer/feedback flow with fake timers in `apps/mobile/src/features/solo/__tests__/solo.spec.tsx`
 
 **Checkpoint**: MVP — a child can play a full 10-question round on web and mobile, offline.
 

@@ -23,3 +23,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   local profile.
 - `kid-copy`: all player-facing English text with tests that ban shaming words.
 - Web: offline-ready solo quiz (Start, Play, end screens) with a precaching service worker.
+- Mobile: Expo Router solo quiz (Start, Play, end screens) with bundled SVG flags, background
+  pause and screen-reader announcements.

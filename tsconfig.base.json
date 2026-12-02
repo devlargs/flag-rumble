@@ -29,6 +29,9 @@
       ],
       "@flag-rumble/kid-copy": [
         "./libs/kid-copy/src/index.ts"
+      ],
+      "@flag-rumble/flag-data/flags/*": [
+        "./libs/flag-data/assets/flags/*"
       ]
     }
   },
