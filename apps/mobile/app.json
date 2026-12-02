@@ -40,6 +40,12 @@
     ],
     "experiments": {
       "typedRoutes": false
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "5dcd8add-6844-4dec-9ffc-ec8efcb39977"
+      }
+    },
+    "owner": "devlargs"
   }
 }

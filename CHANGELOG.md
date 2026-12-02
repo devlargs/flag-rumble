@@ -57,6 +57,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - README with setup, run and test commands.
 - `pnpm app` launcher (menu) plus `pnpm web`, `pnpm web:prod`, `pnpm ios` and `pnpm android`
   shortcuts.
+- Mobile app linked to its EAS project (`extra.eas.projectId`, owner `devlargs`).
 
 ### Changed
 
