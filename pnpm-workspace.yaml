@@ -9,3 +9,7 @@ allowBuilds:
   "@swc/core": false
   lefthook: true
   esbuild: true
+overrides:
+  'query-string@7>decode-uri-component': 0.5.1
+patchedDependencies:
+  query-string@7.1.3: patches/query-string@7.1.3.patch

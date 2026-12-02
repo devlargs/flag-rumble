@@ -20,5 +20,11 @@ module.exports = {
       'jest-expo/src/preset/assetFileTransformer.js'
     ),
   },
+  // decode-uri-component@0.5 (pnpm override, #5) is ESM-only and is loaded by
+  // expo-router's query-string, so Jest must transform it like expo packages.
+  transformIgnorePatterns: require('jest-expo/jest-preset').transformIgnorePatterns.map(
+    (pattern: string, i: number) =>
+      i === 0 ? pattern.replace('(?!(.pnpm|', '(?!(.pnpm|decode-uri-component|') : pattern
+  ),
   coverageDirectory: '../../coverage/apps/mobile'
 };

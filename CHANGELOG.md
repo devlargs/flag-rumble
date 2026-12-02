@@ -126,6 +126,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Security (mobile): deep-link parsing in expo-router no longer ships the vulnerable
+  `decode-uri-component@0.2.2`. A pnpm override moves it to 0.5.1, and a small `query-string`
+  patch loads its ESM export, so a crafted invite link can no longer freeze the app on iPhone or
+  Android (#5).
 - Battle: a failed answer request (offline, server error, busy) no longer locks the player out
   of the question; their pick is cleared so they can tap again (#4).
 - Battle: a failed Realtime broadcast no longer turns a saved room change into a 500 or drops
