@@ -52,6 +52,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Constitution v2.0.0: Principle III now allows optional email/password accounts (email used only
+  for sign-in, never shown to others) while guests stay nickname-only; audience is kids and adults.
 - Web redesign (Hallmark · playful / Hum): cream paper, pear / sky-blue / mint / coral accents
   with one job each, self-hosted Plus Jakarta Sans, chunky press-down buttons, a waving CSS
   mascot flag, split Start screen with a tilted flag stack, flag "stage" with an overlapping

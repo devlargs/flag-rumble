@@ -1,36 +1,34 @@
 <!--
 Sync Impact Report
 ==================
-Version change: (unversioned template) → 1.0.0
-Bump rationale: Initial ratification of the Flag Rumble constitution; all placeholders replaced.
+Version change: 1.0.0 → 2.0.0
+Bump rationale: MAJOR. Principle III (NON-NEGOTIABLE) is redefined: the "nickname is the only
+personal data" rule is replaced by a guest/account split that allows optional accounts with an
+email and password. The stated audience changes from "primary player is a child" to kids and adults.
 
-Modified principles (template placeholder → new title):
-  - [PRINCIPLE_1_NAME] → I. Nx Monorepo, Strict TypeScript
-  - [PRINCIPLE_2_NAME] → II. Shared, Platform-Agnostic Game Core
-  - [PRINCIPLE_3_NAME] → III. Kid-First Safety & Privacy (NON-NEGOTIABLE)
-  - [PRINCIPLE_4_NAME] → IV. Supabase Backend & Realtime Multiplayer
-  - [PRINCIPLE_5_NAME] → V. Offline-Capable Solo Play
-Added principles:
-  - VI. Accessible & Readable for Young Kids
-  - VII. Tested Game Logic (NON-NEGOTIABLE)
-  - VIII. Git Discipline: Conventional Commits, Branches & Changelog
-Added sections:
-  - Technology Constraints (was [SECTION_2_NAME])
-  - Development Workflow & Quality Gates (was [SECTION_3_NAME])
+Modified principles:
+  - III. Kid-First Safety & Privacy (NON-NEGOTIABLE) → III. Kid-Safe Privacy for Guests and Accounts
+    (NON-NEGOTIABLE): guests stay nickname-only; optional accounts may hold an email + password
+    used only for sign-in, never shown to other players, never used for marketing; account data
+    is deletable; all other III rules unchanged.
+  - Preamble: audience is kids and adults; the product stays safe for a child at all times.
+Added sections: none
 Removed sections: none
 
 Templates requiring updates (read constitution at runtime; not modified by this command):
-  ⚠ .specify/templates/plan-template.md — "Constitution Check" gates should reflect Principles I–VIII
-  ⚠ .specify/templates/tasks-template.md — tests for shared game logic are mandatory, not optional
-  ⚠ .specify/templates/spec-template.md — consider a kid-safety / accessibility requirements prompt
+  ✅ .specify/templates/plan-template.md — no change needed (Constitution Check reads principles)
+  ✅ .specify/templates/tasks-template.md — no change needed
+  ✅ .specify/templates/spec-template.md — no change needed
+  ⚠ specs/002-1v1-flag-battle/plan.md — Constitution Check row III and "BLOCKED" result predate
+    this amendment and should be re-checked (now passes).
 
 Deferred TODOs: none
 -->
 
 # Flag Rumble Constitution
 
-Flag Rumble is a flag quiz game that ships as both a website and a mobile app. Its primary
-player is a child. This constitution defines the non-negotiable rules every feature, plan and
+Flag Rumble is a flag quiz game that ships as both a website and a mobile app. It is played by
+kids and adults, and every part of it MUST stay safe for a child to use. This constitution defines the non-negotiable rules every feature, plan and
 change MUST follow.
 
 ## Core Principles
@@ -63,20 +61,28 @@ mistakes before a child ever sees them.
 **Rationale**: A single source of truth for rules guarantees both platforms play the same game
 and that a fix lands everywhere at once.
 
-### III. Kid-First Safety & Privacy (NON-NEGOTIABLE)
+### III. Kid-Safe Privacy for Guests and Accounts (NON-NEGOTIABLE)
 
 - The product MUST contain no advertising and no third-party ad or tracking SDKs.
 - There MUST be no open or free-text chat with strangers. Any in-game communication, if ever
   added, MUST be limited to predefined, safe phrases or emotes.
-- The only personal data collected from a player MUST be a nickname. Nicknames MUST be
-  filtered for inappropriate content and MUST NOT be required to be a real name. No email,
-  location, photos, contacts, or precise age may be collected from a child player.
+- **Guests**: a player MUST be able to play every mode without an account. The only personal
+  data collected from a guest MUST be a nickname.
+- **Accounts (optional)**: an account MAY collect an email address and a password (or a future
+  sign-in method of the same kind). That email MUST be used only to sign in and to manage the
+  account, MUST NOT be shown to any other player, and MUST NOT be used for marketing. Game data
+  linked to an account (e.g. nickname, stats, battle history) MUST be visible only to its owner
+  and MUST be deleted when the account is deleted.
+- Nicknames MUST be filtered for inappropriate content and MUST NOT be required to be a real
+  name. No location, photos, contacts, or precise age may be collected from any player.
 - Multiplayer with other people MUST happen only through an invite link or room code. There
   MUST be no public matchmaking, public lobbies, or discoverable player profiles.
-- Analytics, if any, MUST be anonymous and aggregate, and MUST NOT identify a child.
+- Analytics, if any, MUST be anonymous and aggregate, and MUST NOT identify a player.
 
-**Rationale**: The main player is a child; safety and privacy outweigh growth or engagement
-features (and align with children's privacy expectations such as COPPA/GDPR-K).
+**Rationale**: Children and adults both play. Guests (often children) stay fully anonymous, while
+optional accounts give returning players saved progress with the least data needed to sign in.
+Safety and privacy outweigh growth or engagement features (and align with children's privacy
+expectations such as COPPA/GDPR-K).
 
 ### IV. Supabase Backend & Realtime Multiplayer
 
@@ -162,7 +168,8 @@ platforms predictable and reviewable.
   tests for affected projects (`nx affected`), with shared game-logic tests required.
 - Every PR MUST be checked against this constitution, in particular:
   - no game rules added to an app layer (Principle II),
-  - no new personal data, ads, trackers or open communication (Principle III),
+  - no new personal data beyond Principle III's guest/account rules, and no ads, trackers or open
+    communication (Principle III),
   - solo play still works offline (Principle V),
   - accessibility requirements met for any new UI (Principle VI),
   - `CHANGELOG.md` updated under Unreleased (Principle VIII).
@@ -183,4 +190,4 @@ platforms predictable and reviewable.
   principles may only be deviated from with written justification approved in review.
 - Compliance is reviewed on every PR and during `/speckit-plan` Constitution Checks.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
+**Version**: 2.0.0 | **Ratified**: 2026-12-02 | **Last Amended**: 2026-12-02
