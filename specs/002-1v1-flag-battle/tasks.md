@@ -165,7 +165,7 @@ player for 15 s (rejoins) and for 35 s (forfeit), and drop both for 35 s (cancel
 - [X] T058 [US2] Add `start` and `answer` actions to `libs/battle-client/src/store.ts`, measuring `clientElapsedMs` from local render at `showAt` (via `serverNow()`), and add away/cancelled/forfeit state mapping
 - [X] T059 [P] [US2] Build the web battle screen `apps/web/src/app/battle/[roomId]/page.tsx` + `apps/web/src/features/battle/BattleScreen.tsx`, reusing the solo Flag, timer and answer-button components: countdown, two score chips, locked pick with "Waiting for <friend>…", ✓ "Answered" badge, away banner, reveal with icon + words per player, auto-advance (screen-reader aware), Leave confirm sheet
 - [X] T060 [P] [US2] Build the mobile battle screen `apps/mobile/app/battle/[roomId].tsx` + `apps/mobile/src/features/battle/BattleScreen.tsx` with the same behavior, reusing the solo components and announcing state changes with `AccessibilityInfo`
-- [ ] T061 [US2] Write Playwright e2e `apps/web-e2e/src/battle-play.spec.ts`: full 10-question battle on two contexts (same question and reveal on both), one time-out, a 15 s offline rejoin, a 35 s offline forfeit, and both offline → cancelled after `/sweep`
+- [X] T061 [US2] Write Playwright e2e `apps/web-e2e/src/battle-play.spec.ts`: full 10-question battle on two contexts (same question and reveal on both), one time-out, a 15 s offline rejoin, a 35 s offline forfeit, and both offline → cancelled after `/sweep`
 - [X] T062 [P] [US2] Write Maestro flow `apps/mobile/.maestro/battle-background.yaml`: background the app for 10 s mid-question, return and continue, on iOS and Android
 
 **Checkpoint**: US1 + US2 is a complete, playable guest MVP on web, iPhone and Android.
@@ -191,7 +191,7 @@ Rematch on both and a new battle starts with new flags; if one leaves, the other
 - [X] T066 [US3] Implement `POST /rooms/:id/rematch` in `supabase/functions/battle/handlers.ts` and the `rematch` action in `libs/battle-client/src/store.ts`
 - [X] T067 [P] [US3] Build the web results view `apps/web/src/features/battle/ResultsScreen.tsx`: nicknames, scores, "X out of 10", winner/tie celebration (reduced motion → static badge), encouraging copy, forfeit and cancelled messages, "Flags to learn", Rematch with "Wants a rematch!" badge, Home and New battle
 - [X] T068 [P] [US3] Build the mobile results view `apps/mobile/src/features/battle/ResultsScreen.tsx` with the same behavior
-- [ ] T069 [US3] Write Playwright e2e `apps/web-e2e/src/battle-results.spec.ts`: same result on both contexts, tie case via a seeded test helper, rematch starts a new battle, a friend leaving during rematch is shown
+- [X] T069 [US3] Write Playwright e2e `apps/web-e2e/src/battle-results.spec.ts`: same result on both contexts, tie case via a seeded test helper, rematch starts a new battle, a friend leaving during rematch is shown
 
 **Checkpoint**: Battles have a clear ending and quick rematch.
 
@@ -214,7 +214,7 @@ in the battle is European.
 - [X] T071 [US4] Implement the `SET_SETTINGS` reducer case in `libs/game-core/src/battle/reducer.ts`, `POST /rooms/:id/settings` in `supabase/functions/battle/handlers.ts` (`BAD_SETTINGS` validation) and the `setSettings` action in `libs/battle-client/src/store.ts`
 - [X] T072 [P] [US4] Add region and difficulty pickers (host editable, guest read-only with "Your friend picks") to `apps/web/src/features/battle/WaitingRoom.tsx`, reusing the solo picker components
 - [X] T073 [P] [US4] Add the same pickers to `apps/mobile/src/features/battle/WaitingRoom.tsx`
-- [ ] T074 [US4] Extend `apps/web-e2e/src/battle-join.spec.ts` with a settings case: host picks Europe/Hard, guest sees it, all flags in the battle are European
+- [X] T074 [US4] Extend `apps/web-e2e/src/battle-join.spec.ts` with a settings case: host picks Europe/Hard, guest sees it, all flags in the battle are European
 
 **Checkpoint**: All four spec user stories work for guests.
 
@@ -246,7 +246,7 @@ history, then delete the account (wrong password refused; right password removes
 - [X] T084 [P] [US5] Build the web confirmation landing `apps/web/src/app/account/confirmed/page.tsx` and show the confirm-email banner on Home in `apps/web/src/features/solo/` start screen
 - [X] T085 [P] [US5] Build the mobile account screen `apps/mobile/app/account.tsx` + `apps/mobile/src/features/account/AccountScreen.tsx` and the confirmation route `apps/mobile/app/account/confirmed.tsx`, with the same behavior as T083–T084
 - [X] T086 [US5] Show Guest/Player badges and the "Saved to your battles" / "Confirm your email to save battles" line on results in `apps/web/src/features/battle/ResultsScreen.tsx` and `apps/mobile/src/features/battle/ResultsScreen.tsx`
-- [ ] T087 [US5] Write Playwright e2e `apps/web-e2e/src/accounts.spec.ts` using Inbucket (`http://localhost:54324`): checkbox gate, play before confirming (not saved), confirm, play (saved), logged-in vs guest battle, history shows the opponent nickname and no email, delete with a wrong then right password
+- [X] T087 [US5] Write Playwright e2e `apps/web-e2e/src/accounts.spec.ts` using Inbucket (`http://localhost:54324`): checkbox gate, play before confirming (not saved), confirm, play (saved), logged-in vs guest battle, history shows the opponent nickname and no email, delete with a wrong then right password
 
 **Checkpoint**: Accounts work end to end; guests are unaffected.
 

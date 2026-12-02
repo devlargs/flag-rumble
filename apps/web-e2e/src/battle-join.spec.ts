@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
-import { battleEnabled, createRoom, joinRoom, newPlayer } from './battle-support';
+import { COUNTRIES } from '@flag-rumble/flag-data';
+import { battleEnabled, createRoom, joinRoom, newPlayer, playBattle } from './battle-support';
 
 test.describe('1v1 battle: rooms (Story 1, 4)', () => {
   test.skip(!battleEnabled, 'needs local Supabase (BATTLE_E2E=1)');
@@ -46,5 +47,27 @@ test.describe('1v1 battle: rooms (Story 1, 4)', () => {
     // host leaves → guest told
     await host.getByRole('button', { name: 'Leave' }).click();
     await expect(third.getByText('The battle was closed.')).toBeVisible();
+  });
+
+  test('host picks Europe / Hard; the guest sees it and every flag is European', async ({ browser }) => {
+    test.setTimeout(180_000);
+    const european = new Set(COUNTRIES.filter((c) => c.region === 'Europe').map((c) => c.code));
+    const host = await newPlayer(browser);
+    const guest = await newPlayer(browser);
+    const code = await createRoom(host, 'Ana');
+    await joinRoom(guest, code, 'Mia');
+    await expect(host.getByText('Mia is here!')).toBeVisible();
+
+    await host.locator('button[data-region="Europe"]').click();
+    await host.locator('button[data-difficulty="hard"]').click();
+    await expect(host.locator('button[data-difficulty="hard"]')).toHaveAttribute('aria-pressed', 'true');
+    await expect(guest.getByText('Europe · Hard')).toBeVisible({ timeout: 10_000 });
+    await expect(guest.getByText('Your friend picks')).toBeVisible();
+
+    await host.getByRole('button', { name: 'Start battle!' }).click();
+    const seen: string[] = [];
+    await playBattle(host, guest, () => true, () => true, (flag) => seen.push(flag));
+    expect(seen).toHaveLength(10);
+    for (const flag of seen) expect(european.has(flag)).toBe(true);
   });
 });

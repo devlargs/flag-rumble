@@ -87,6 +87,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - "Confirm your email" banner on the web and mobile Home screens, Guest/Player badges on battle
   results, and a README section on running battles locally (Supabase in Docker, no CLI login),
   the env var names and the values the project owner supplies.
+- Battle e2e tests (run with `BATTLE_E2E=1` against local Supabase): a time-out, a 15 s offline
+  rejoin, a 35 s offline forfeit, both players offline cancelled by the sweep, a tie, rematch and
+  a friend leaving, host settings (Europe/Hard flags only), and accounts (13+ gate, play before
+  confirming, email confirmation via Mailpit, saved history, delete with wrong then right password).
 
 ### Changed
 
