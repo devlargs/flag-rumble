@@ -77,6 +77,9 @@ jobs:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
     steps:
       - uses: actions/checkout@v4
+      # The container runs as root, so git (lefthook's `prepare`) rejects the
+      # runner-owned checkout unless it is marked safe.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
         with:

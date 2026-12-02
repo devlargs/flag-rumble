@@ -99,7 +99,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - CI `e2e-web` job now runs inside the official Playwright container (no more ~6 min
   `playwright install --with-deps` apt step) and uses every runner core instead of 1 worker.
-  `@playwright/test` is pinned to 1.65.1 to match the container image.
+  `@playwright/test` is pinned to 1.65.1 to match the container image, and the checkout is
+  marked as a safe git directory so `pnpm install` works as root in the container.
 - Mobile secondary buttons are now at least 48 pt tall (was 44 pt), matching the battle
   screens' touch-target size.
 - `.gitignore`: ignore the local `credentials-for-claude.md` handover file, the generated Supabase
